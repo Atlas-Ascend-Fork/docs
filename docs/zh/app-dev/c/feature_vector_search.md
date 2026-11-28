@@ -41,7 +41,7 @@ void *inputData = featureData;
 std::shared_ptr<void> inputDataPtr = nullptr;
 
 // 如果运行模式为ACL_HOST，则需要申请内存，再通过aclrtMemcpy接口将Host的随机特征数据传输到Device；否则直接将随机特征数据读入Device内存
-if (aclrtGetRunMode(&runMode) == ACL_HOST) {
+if (aclrtGetRunMode(&runMode) == ACL_SUCCESS && runMode == ACL_HOST) {
       // 为inputData申请内存
       ret = aclrtMalloc(&inputData, featureLen * featureCount, 
                         ACL_MEM_MALLOC_HUGE_FIRST);
@@ -83,7 +83,7 @@ std::shared_ptr<void> inputDataPtr(inputData, [](void *p){(void)aclrtFree(p);});
 aclrtMemcpyKind kind = ACL_MEMCPY_DEVICE_TO_DEVICE;
 
 // 如果运行模式是ACL_HOST,将特征数据拷贝到Device侧，否则无需拷贝，其中dataLen为featureData指针申请的内存长度
-if (aclrtGetRunMode(&runMode) == ACL_HOST) {
+if (aclrtGetRunMode(&runMode) == ACL_SUCCESS && runMode == ACL_HOST) {
         kind = ACL_MEMCPY_HOST_TO_DEVICE;
 }
 aclrtMemcpy(inputData, 36, featureData, dataLen, kind);
@@ -183,7 +183,7 @@ uint32_t *resultOffset= (uint32_t *)resultOffsetDev.get();
 float *resultDistance = (float *)resultDistanceDev.get();
 
 // 如果运行模式为ACL_HOST，则需要通过aclrtMemcpy接口将Device的检索结果回传到Host侧；否则无需回传
-if (aclrtGetRunMode(&runMode) == ACL_HOST) {
+if (aclrtGetRunMode(&runMode) == ACL_SUCCESS && runMode == ACL_HOST) {
         // 从Device侧拷贝数据到Host侧
         id0 = (uint32_t *)malloc(dataLen);
         id0Ptr.reset(id0);

@@ -43,7 +43,7 @@ void *inputData = featureData;
 std::shared_ptr<void> inputDataPtr = nullptr;
 
 // If the running mode is ACL_HOST, allocate memory and then use aclrtMemcpy to transfer the random feature data from the host to the device. Otherwise, directly read the random feature data into the device memory.
-if (aclrtGetRunMode(&runMode) == ACL_HOST) {
+if (aclrtGetRunMode(&runMode) == ACL_SUCCESS && runMode == ACL_HOST) {
       // Allocate memory for inputData.
       ret = aclrtMalloc(&inputData, featureLen * featureCount, 
                         ACL_MEM_MALLOC_HUGE_FIRST);
@@ -85,7 +85,7 @@ std::shared_ptr<void> inputDataPtr(inputData, [](void *p){(void)aclrtFree(p);});
 aclrtMemcpyKind kind = ACL_MEMCPY_DEVICE_TO_DEVICE;
 
 // If the running mode is ACL_HOST, copy the feature data to the device side. Otherwise, no copy is required. dataLen indicates the memory length requested by the featureData pointer.
-if (aclrtGetRunMode(&runMode) == ACL_HOST) {
+if (aclrtGetRunMode(&runMode) == ACL_SUCCESS && runMode == ACL_HOST) {
         kind = ACL_MEMCPY_HOST_TO_DEVICE;
 }
 aclrtMemcpy(inputData, 36, featureData, dataLen, kind);
@@ -185,7 +185,7 @@ uint32_t *resultOffset= (uint32_t *)resultOffsetDev.get();
 float *resultDistance = (float *)resultDistanceDev.get();
 
 // If the running mode is ACL_HOST, call aclrtMemcpy to copy the search result from the device to the host. Otherwise, no copy is required.
-if (aclrtGetRunMode(&runMode) == ACL_HOST) {
+if (aclrtGetRunMode(&runMode) == ACL_SUCCESS && runMode == ACL_HOST) {
         // Copy data from the device to the host.
         id0 = (uint32_t *)malloc(dataLen);
         id0Ptr.reset(id0);
@@ -196,7 +196,7 @@ if (aclrtGetRunMode(&runMode) == ACL_HOST) {
         resultDistance = (float *)malloc(dataLen);
         resultDistancePtr.reset(resultDistance);
         aclrtMemcpy(id0, dataLen, id0Dev.get(), dataLen, ACL_MEMCPY_DEVICE_TO_HOST);
-        aclrtMemcpy(id1, dataLen, id0Dev.get(), dataLen, ACL_MEMCPY_DEVICE_TO_HOST);
+        aclrtMemcpy(id1, dataLen, id1Dev.get(), dataLen, ACL_MEMCPY_DEVICE_TO_HOST);
         aclrtMemcpy(resultOffset, dataLen, resultOffsetDev.get(), dataLen, ACL_MEMCPY_DEVICE_TO_HOST);
         aclrtMemcpy(resultDistance, dataLen, resultDistanceDev.get(), dataLen, ACL_MEMCPY_DEVICE_TO_HOST);
 }
