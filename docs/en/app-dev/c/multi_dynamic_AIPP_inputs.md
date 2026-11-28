@@ -35,7 +35,7 @@ int  ModelSetDynamicAIPP()
         size_t dynamicAttachedDataIndex;
         ret = aclmdlGetAippType(modelId_, index, &aippType, &dynamicAttachedDataIndex);
         if (aippType == ACL_DATA_WITH_DYNAMIC_AIPP) {
-            dataNeedDynamicAipp.push_back(index);
+            dataNeedDynamicAipp.push_back(dynamicAttachedDataIndex);
         }
     }
 
