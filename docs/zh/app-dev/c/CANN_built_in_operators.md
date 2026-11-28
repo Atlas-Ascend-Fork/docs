@@ -56,9 +56,9 @@ CANN算子主要包含如下几类：
     如果需要将Host上数据传输到Device，则需要调用aclrtMemcpy接口（同步接口）或aclrtMemcpyAsync接口（异步接口）通过内存复制的方式实现数据传输。
 
 4. **计算workspace并执行算子**。
-    1. 调用aclxx_XxxGetWorkspaceSize接口获取算子入参，并计算该算子执行时需要的workspace大小。
+    1. 调用aclnnXxxGetWorkspaceSize接口获取算子入参，并计算该算子执行时需要的workspace大小。
     2. 调用aclrtMalloc接口，根据workspace大小申请Device侧内存。
-    3. 调用aclxxXxx_接口执行计算并得到结果。
+    3. 调用aclnnXxx接口执行计算并得到结果。
 
 5. 调用aclrtSynchronizeStream接口**阻塞应用运行**，直到指定Stream中的所有任务都完成。
 6. 调用aclrtFree接口**释放内存**。

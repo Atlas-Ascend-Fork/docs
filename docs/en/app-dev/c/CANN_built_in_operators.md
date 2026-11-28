@@ -60,9 +60,9 @@ The key APIs are described as follows. For details about the **acl**-prefixed AP
     If data on the host needs to be transferred to the device, call **aclrtMemcpy** (synchronous API) or **aclrtMemcpyAsync** (asynchronous API) to transfer data through memory copy.
 
 4. **Calculate the workspace and execute the operator.**
-    1. Call the **acl_xx__Xxx_GetWorkspaceSize** API to obtain the operator input parameters and calculate the workspace size required for executing the operator.
+    1. Call the **aclnnXxxGetWorkspaceSize** API to obtain the operator input parameters and calculate the workspace size required for executing the operator.
     2. Call the **aclrtMalloc** API to allocate memory on the device side based on the workspace size.
-    3. Call the **acl_xx__Xxx_** API to execute the computation and obtain the result.
+    3. Call the **aclnnXxx** API to execute the computation and obtain the result.
 
 5. Call the **aclrtSynchronizeStream** API to **block the application** until all tasks in the specified stream are complete.
 6. Call the **aclrtFree** API to **release the memory**.
