@@ -155,7 +155,7 @@ for (size_t index = 0; index < sizeof(testFile) / sizeof(testFile[0]); ++index) 
     // 4.1 自定义函数ReadBinFile，调用C++标准库std::ifstream中的函数读取图片文件，输出图片文件占用的内存大小inputBuffSize以及图片文件存放在内存中的地址inputBuff
     void *inputBuff = nullptr;
     uint32_t inputBuffSize = 0;
-    auto ret1 = Utils::ReadBinFile(fileName, inputBuff, inputBuffSize);
+    auto ret1 = Utils::ReadBinFile(testFile[index], inputBuff, inputBuffSize);
     
     // 4.2 准备模型推理的输入数据
     // 在申请运行时资源时调用aclrtGetRunMode接口获取软件栈的运行模式

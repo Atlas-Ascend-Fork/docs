@@ -157,7 +157,7 @@ for (size_t index = 0; index < sizeof(testFile) / sizeof(testFile[0]); ++index) 
     // 4.1 Custom function ReadBinFile: call the functions in the C++ standard library std::ifstream to read the image file, and output the memory size inputBuffSize occupied by the image file and the address inputBuff where the image file is stored in memory.
     void *inputBuff = nullptr;
     uint32_t inputBuffSize = 0;
-    auto ret1 = Utils::ReadBinFile(fileName, inputBuff, inputBuffSize);
+    auto ret1 = Utils::ReadBinFile(testFile[index], inputBuff, inputBuffSize);
     
     // 4.2 Prepare the input data for model inference.
     // Call aclrtGetRunMode to obtain the run mode of the software stack when allocating for runtime resources.
