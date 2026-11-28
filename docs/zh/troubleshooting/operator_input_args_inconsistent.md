@@ -59,7 +59,7 @@ npu.open().as_default()
 
 其中，gm\_debug.cfg文件信息为：
 
-```py
+```text
 op_debug_config = ccec_O0,ccec_g,oom
 ```
 

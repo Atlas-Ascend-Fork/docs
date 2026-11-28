@@ -42,7 +42,7 @@
 
     本例中，训练脚本存在如下设置环境变量的代码，该方式实际调用的是C语言的putenv函数，putenv函数与算子编译时的getenv函数存在环境变量访问冲突。
 
-    ```text
+    ```python
     os.environ["xxxxxxxxx"] = "xxxxxxxxx"
     ```
 
