@@ -277,6 +277,10 @@ def crawl_document(doc, state, workspace, src_dir, declared_entries, errors, edg
                         add_error("cross-target-missing", repo, tgt_path, "submenu子索引文件不存在")
                     elif depth < max_depth:
                         queue.append((repo, tgt_path, depth + 1))
+                    else:
+                        add_error("truncated", repo, tgt_path,
+                                  "串接深度达到上限%d, 该分支不再展开" % max_depth)
+                        add_edge(kind, "depth-truncated", repo, path, tgt_repo, tgt_path)
                 elif os.path.isfile(os.path.join(workspace[repo], tgt_path)):
                     # 仓内正文 → 纳入受检集
                     add_file(repo, tgt_path)
