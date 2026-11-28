@@ -533,7 +533,7 @@ def parse_args(argv):
             keep_temp = True
         elif a == "--branch":
             i += 1
-            if i >= len(argv) or not argv[i]:
+            if i >= len(argv) or not argv[i] or argv[i].startswith("--"):
                 print("[error] --branch 缺少分支名")
                 sys.exit(2)
             branch = argv[i]
