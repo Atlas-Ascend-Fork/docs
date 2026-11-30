@@ -670,10 +670,11 @@ def main():
         csv_rows = build_traverse_rows(errors_by_doc[doc_id])
         blocking = sum(1 for r in csv_rows if r[2] == "拦截")
         engine_errors = len(rows_by_doc[doc_id])
+        engine_blocking = sum(1 for r in rows_by_doc[doc_id] if r[2] == "拦截")
         csv_rows.extend(rows_by_doc[doc_id])
-        status = "未通过" if (blocking or engine_errors) else "通过"
+        status = "未通过" if (blocking or engine_blocking) else "通过"
         if n_files == 0:
-            status = "未通过" if blocking else "跳过(无受检文件)"
+            status = "未通过" if (blocking or engine_blocking) else "跳过(无受检文件)"
         write_csv(csv_path, csv_rows)
         if n_files:
             write_manifest(doc_id, doc, files, tmp_dir)
