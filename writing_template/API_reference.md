@@ -36,6 +36,7 @@
       ## 接口名2
       ......
     ```
+
    - 若涉及类，还需在介绍接口前，增加一节介绍类的作用、使用场景、继承/派生关系、涉及的头文件以及Public成员函数等。其中，继承/派生关系为可选内容，存在继承关系时需要列出继承关系图，图中应包含基类及其所有派生类，继承关系通过箭头表示（子类指向父类），当前类用主题色突出显示。可参考[简介](https://gitcode.com/cann/metadef/blob/master/docs/zh/api/gert_namespace/extendedkernelcontext/introduction.md)。
 
 - 自定义数据类型介绍
