@@ -128,9 +128,7 @@
 export ASCEND_WORK_PATH=/repo/task001/172.16.1.12_01_03
 ```
 
-配置的路径需要为已存在目录，且执行用户具有读、写、执行权限，该路径的最后一段字段需要可唯一标识当前机器。
-
-建议此唯一标识通过machineID、vmID与dockerID拼接组成，如：“machineID_vmID_dockerID”。
+该路径的最后一段字段需要可唯一标识当前机器，建议此唯一标识通过machineID、vmID与dockerID拼接组成，如：“machineID_vmID_dockerID”。
 
 - machineID：当前机器的IP地址。
 - vmID：虚拟机ID。
