@@ -21,15 +21,15 @@ ret = acl.op.infer_shape(op_type, self.in_desc_list, self.in_list, num_outputs, 
 
 tensor_dims = []
 # 循环算子的每一个输出，推导或预估Shape值：
-for i in range(len(infer_desc_list)):
-    dim_nums = acl.get_tensor_desc_num_dims(infer_desc_list[i])
+for i in range(len(self.out_desc_list)):
+    dim_nums = acl.get_tensor_desc_num_dims(self.out_desc_list[i])
     dim_size = []
     for j in range(dim_nums):
-        dim, ret = acl.get_tensor_desc_dim_v2(infer_desc_list[i], j)
+        dim, ret = acl.get_tensor_desc_dim_v2(self.out_desc_list[i], j)
         # 表示动态Shape场景下维度值是动态的。
         if dim == -1:
             # 获取Shape范围，使用该范围的Shape最大值来构造输出tensor_desc，作为acl.op.execute_v2的输入。
-            dim_range, ret = acl.get_tensor_desc_dim_range(infer_desc_list[i], j, 2)
+            dim_range, ret = acl.get_tensor_desc_dim_range(self.out_desc_list[i], j, 2)
             dim = dim_range[1]
         dim_size.append(dim)
     tensor_dims.append(dim_size)
