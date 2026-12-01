@@ -21,7 +21,7 @@
 
     - 在模型执行时，准备a输入的数据结构请参见[准备模型执行的输入/输出数据结构](model_execute.md#准备模型执行的输入输出数据结构)。
 
-        由于输入tensor数据的Shape支持多种档位，在模型执行前才能确定，因此该输入和输出所需的内存大小建议用户调用`acl.mdl.get_input_size_by_index`、`acl.mdl.get_output_size_by_index`接口获取，该接口获取的是最大档位的内存，确保内存够用。模型执行完成后，可以调用`acl.mdl.get_output_dims`接口获取模型输出tensor的实际维度信息。
+        由于输入tensor数据的Shape支持多种档位，在模型执行前才能确定，因此该输入和输出所需的内存大小建议用户调用`acl.mdl.get_input_size_by_index`、`acl.mdl.get_output_size_by_index`接口获取，该接口获取的是最大档位的内存，确保内存够用。模型执行完成后，可以调用`acl.mdl.get_cur_output_dims`接口获取模型输出tensor的实际维度信息。
 
     - 准备b输入的数据结构、设置b输入的数据请参见第二步。
 

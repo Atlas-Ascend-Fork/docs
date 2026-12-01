@@ -131,7 +131,7 @@ if ret == 0:
     else: # Decode fail
         print("Chn %u GetFrame Success, Decode Fail \n"%channel_id)
 
-# 9.2 如果运行模式为ACL_HOST，且Host上需要展示JPEGD输出的图片数据，则需要申请Host内存，通过aclrtMemcpy接口将Device的输出图片数据传输到Host。
+# 9.2 如果运行模式为ACL_HOST，且Host上需要展示JPEGD输出的图片数据，则需要申请Host内存，通过acl.rt.memcpy接口将Device的输出图片数据传输到Host。
 # 获取JPEGD的输出图片数据。
 
 if run_mode == ACL_HOST:
