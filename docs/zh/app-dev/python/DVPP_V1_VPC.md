@@ -210,11 +210,9 @@ ret = acl.media.dvpp_destroy_pic_desc(input_desc)
 ret = acl.media.dvpp_destroy_pic_desc(output_desc)
 
 np_output = np.zeros(out_buffer_size, dtype=np.byte)
-bytes_data = np_output.tobytes()
-np_output_ptr = acl.util.bytes_to_ptr(bytes_data)
-# 将Device的处理结果数据传输到Host。
-ret = acl.rt.memcpy(np_output_ptr, out_buffer_size, out_dev_buffer,
-                     out_buffer_size, ACL_MEMCPY_DEVICE_TO_HOST)
+# 将Device的处理结果数据传输到Host侧的NumPy数组。
+ret = acl.rt.memcpy(np_output.ctypes.data, out_buffer_size, out_dev_buffer,
+                    out_buffer_size, ACL_MEMCPY_DEVICE_TO_HOST)
 ret = acl.media.dvpp_free(in_dev_buffer)
 ret = acl.media.dvpp_free(out_dev_buffer)
 
@@ -349,10 +347,8 @@ assert ret == 0
 
 # 10.将输出数据拷贝到Host侧。
 np_output = np.zeros(out_buffer_size, dtype=np.byte)
-bytes_data = np_output.tobytes()
-np_output_ptr = acl.util.bytes_to_ptr(bytes_data)
-ret = acl.rt.memcpy(np_output_ptr, out_buffer_size, self.dev_buffer["output_0"],
-                      out_buffer_size, ACL_MEMCPY_DEVICE_TO_HOST)
+ret = acl.rt.memcpy(np_output.ctypes.data, out_buffer_size, self.dev_buffer["output_0"],
+                    out_buffer_size, ACL_MEMCPY_DEVICE_TO_HOST)
 assert ret == 0
 
 # 11.释放资源，包括输入/输出图片的描述信息、输入/输出内存、通道描述信息、通道等。

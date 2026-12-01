@@ -126,12 +126,10 @@ ret = acl.himpi.vpc_get_process_result(channel_id, task_id, -1)
 # 6.6 如果运行模式为ACL_HOST，且Host上需要展示VPC输出的图片数据，则需要申请Host内存，通过acl.rt.memcpy接口将Device的输出图片数据传输到Host；如果Host上不需要展示VPC输出的图片数据，则VPC的输出图片数据可以直接作为模型推理的输入。
 # VPC的输出图片数据可以直接作为模型推理的输入。
 if run_mode == ACL_HOST:
-        np_output = np.zeros(output_pic.get('picture_buffer_size'), dtype=np.byte)
-
-        bytes_data = np_output.tobytes()
-        np_output_ptr = acl.util.bytes_to_ptr(bytes_data)
-        ret = acl.rt.memcpy(np_output_ptr, output_pic.get('picture_buffer_size'), output_pic.get("picture_address"),
-                            output_pic.get('picture_buffer_size'), ACL_MEMCPY_DEVICE_TO_HOST)
+        output_size = output_pic.get('picture_buffer_size')
+        np_output = np.zeros(output_size, dtype=np.byte)
+        ret = acl.rt.memcpy(np_output.ctypes.data, output_size, output_pic.get("picture_address"),
+                            output_size, ACL_MEMCPY_DEVICE_TO_HOST)
         # ......
 else:
     # 可以直接使用VPC的输出图片数据，在outputPic.picture_address指向的内存中。
@@ -234,12 +232,10 @@ ret = acl.himpi.vpc_get_process_result(channel_id, task_id, -1)
 # 6.6 如果运行模式为ACL_HOST，且Host上需要展示VPC输出的图片数据，则需要申请Host内存，通过acl.rt.memcpy接口将Device的输出图片数据传输到Host；如果Host上不需要展示VPC输出的图片数据，则VPC的输出图片数据可以直接作为模型推理的输入。
 # VPC的输出图片数据可以直接作为模型推理的输入。
 if run_mode == ACL_HOST:
-    np_output = np.zeros(output_pic.get('picture_buffer_size'), dtype=np.byte)
-
-    bytes_data = np_output.tobytes()
-    np_output_ptr = acl.util.bytes_to_ptr(bytes_data)
-    ret = acl.rt.memcpy(np_output_ptr, output_pic.get('picture_buffer_size'), output_pic.get("picture_address"),
-                        output_pic.get('picture_buffer_size'), ACL_MEMCPY_DEVICE_TO_HOST)
+    output_size = output_pic.get('picture_buffer_size')
+    np_output = np.zeros(output_size, dtype=np.byte)
+    ret = acl.rt.memcpy(np_output.ctypes.data, output_size, output_pic.get("picture_address"),
+                        output_size, ACL_MEMCPY_DEVICE_TO_HOST)
     # ......
 else:
     # 可以直接使用VPC的输出图片数据，在outputPic.picture_address指向的内存中。

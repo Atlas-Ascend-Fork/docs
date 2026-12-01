@@ -92,12 +92,8 @@ def get_stream_data(self, stream_desc):
     print("[info] stream_data size", stream_data_size)
     # stream memcpy d2h
     np_data = np.zeros(stream_data_size, dtype=np.byte)
-
-    bytes_data = np_data.tobytes()
-    np_data_ptr = acl.util.bytes_to_ptr(bytes_data)
-    ret = acl.rt.memcpy(np_data_ptr, stream_data_size,
-                         stream_data, stream_data_size,
-                         memcpy_kind.get("ACL_MEMCPY_DEVICE_TO_HOST"))
+    ret = acl.rt.memcpy(np_data.ctypes.data, stream_data_size, stream_data, stream_data_size,
+                        memcpy_kind.get("ACL_MEMCPY_DEVICE_TO_HOST"))
     assert ret == 0
     return np_data
 # 3.2 回调函数将视频流保存文件。
@@ -205,7 +201,7 @@ ret = acl.finalize()
 
 如果调用`acl.media.venc_set_channel_desc_param`接口设置通道描述信息的属性，调用`acl.media.venc_get_channel_desc_param`接口获取通道描述信息中的属性值，示例代码如下：
 
-```bash
+```python
 ACL_VENC_THREAD_ID_UINT64 = 0          #回调线程ID。
 ACL_VENC_CALLBACK_PTR = 1              #回调函数。
 ACL_VENC_PIXEL_FORMAT_UINT32 = 2       #输入图像格式。
