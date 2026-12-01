@@ -45,7 +45,7 @@
       - [音频获取&音频播放](audio_obtaining_and_playback.md)
 
     - [媒体数据处理V1](DVPP_V1.md)
-      - [VPC图像处理典型功能](DVPP_V1_VPC.md)
+      - [VPC图片处理典型功能](DVPP_V1_VPC.md)
       - [JPEGD图像解码](DVPP_V1_JPEGD.md)
       - [JPEGE图片编码](DVPP_V1_JPEGE.md)
       - [PNGD图片解码](DVPP_V1_PNGD.md)
