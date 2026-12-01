@@ -50,9 +50,7 @@ self.dvpp_channel_desc = acl.media.dvpp_create_channel_desc()
 # 4.创建图片数据处理的通道。
 ret = acl.media.dvpp_create_channel(self.dvpp_channel_desc)
 
-# 5.申请内存。
-# 5.1 输入内存。
-#  加载 YUV格式的图片数据,将通过acl.rt.memcpy接口将Host的图片数据传输到Device。
+# 5. 申请输入内存，将 YUV 图片数据从 Host 复制到 Device。
 np_jpg = np.fromfile(self.path, dtype=np.byte)
 self.in_buffer_size = np_jpg.itemsize * np_jpg.size
 bytes_data = np_jpg.tobytes()
@@ -60,13 +58,6 @@ np_jpg_ptr = acl.util.bytes_to_ptr(bytes_data)
 self.in_buffer_dev, ret = acl.media.dvpp_malloc(self.in_buffer_size)
 ret = acl.rt.memcpy(self.in_buffer_dev, self.in_buffer_size, np_jpg_ptr,
                     self.in_buffer_size, 1)
-
-# 5.2 输出内存，按16对齐方式计算并申请Device内存self.out_buffer_dev,存放编码后的输出数据。
-height_stride = ((h + 1) // 2) * 2
-width_stride = ((w + 15) // 16) * 16
-# malloc for output
-self.out_buffer_size = (width_stride * height_stride * 3) // 2
-self.out_buffer_dev, ret = acl.media.dvpp_malloc(self.out_buffer_size)
 
 # 6. 创建编码输入图片的描述信息，并设置各属性值。
 # jpeg 编码设置输入yuv图片数据及size到图片描述。
@@ -76,6 +67,8 @@ ret = acl.media.dvpp_set_pic_desc_size(self.pic_desc, self.in_buffer_size)
 ret = acl.media.dvpp_set_pic_desc_format(self.pic_desc, PIXEL_FORMAT_YUV_SEMIPLANAR_420)
 ret = acl.media.dvpp_set_pic_desc_width(self.pic_desc, w)
 ret = acl.media.dvpp_set_pic_desc_height(self.pic_desc, h)
+width_stride = ((w + 15) // 16) * 16
+height_stride = ((h + 1) // 2) * 2
 ret = acl.media.dvpp_set_pic_desc_width_stride(self.pic_desc, width_stride)
 ret = acl.media.dvpp_set_pic_desc_height_stride(self.pic_desc, height_stride)
 
