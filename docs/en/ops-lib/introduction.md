@@ -65,7 +65,7 @@ Different products support different operator invocation methods. Please refer t
 This chapter provides comprehensive guidance for your operator call journey. As a beginner, you are advised to read the following sections in order:
 
 - <span style="display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;background:#0057D9;color:#FFF;font-size:13px">1</span> **Environment Setup**: First read [Header Files and Library Files](header_and_library.md) to learn how to install the CANN package and the header or library files that operator call depends on.
-- <span style="display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;background:#0057D9;color:#FFF;font-size:13px">2</span> **Concept Understanding**: Learn [Basic Concepts](https://gitcode.com/cann/ops-math/blob/master/docs/en/context/basic_concept.md) to become familiar with the basic terms and key features of operators (such as determinism and quantization modes).
+- <span style="display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;background:#0057D9;color:#FFF;font-size:13px">2</span> **Concept Understanding**: Learn [Basic Concepts](https://gitcode.com/cann/ops-math/blob/9.3.0-beta.2/docs/en/context/basic_concept.md) to become familiar with the basic terms and key features of operators (such as determinism and quantization modes).
 - <span style="display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;background:#0057D9;color:#FFF;font-size:13px">3</span> **API Call**: Select an appropriate operator call method based on your service scenario. Refer to the following table to find the operator or operator API.
 
     **Table 1**  Operator list
@@ -79,37 +79,37 @@ This chapter provides comprehensive guidance for your operator call journey. As 
     <tbody>
       <tr>
         <td><b>Common APIs</b></td>
-        <td><a href="https://gitcode.com/cann/opbase/blob/master/docs/en/api/nnopbase/aclnn/00_aclnn_api_list.md">Common APIs</a></td>
+        <td><a href="https://gitcode.com/cann/opbase/blob/9.3.0-beta.2/docs/en/api/nnopbase/aclnn/00_aclnn_api_list.md">Common APIs</a></td>
         <td>Common Meta APIs that aclnn API calls depend on, such as creating **aclTensor**, **aclScalar**, and **aclIntArray**.</td>
       </tr>
       <tr>
         <td rowspan="5"><b>Operator API (aclnn)</b></td>
-        <td><a href="https://gitcode.com/cann/ops-math/blob/master/docs/zh/menu_aclnn_api.md">Math APIs</a></td>
+        <td><a href="https://gitcode.com/cann/ops-math/blob/9.3.0-beta.2/docs/zh/menu_aclnn_api.md">Math APIs</a></td>
         <td>C APIs corresponding to mathematical computation operators, such as Add and Abs.</td>
       </tr>
       <tr>
-        <td><a href="https://gitcode.com/cann/ops-nn/blob/master/docs/en/menu_aclnn_api.md">NN APIs</a></td>
+        <td><a href="https://gitcode.com/cann/ops-nn/blob/9.3.0-beta.2/docs/en/menu_aclnn_api.md">NN APIs</a></td>
         <td>C APIs corresponding to Neural Network (NN) operators, such as Matmul. Currently, NN operators account for the largest proportion of the entire operator library.</td>
       </tr>
       <tr>
-        <td><a href="https://gitcode.com/cann/ops-cv/blob/master/docs/zh/menu_aclnn_api.md">CV APIs</a></td>
+        <td><a href="https://gitcode.com/cann/ops-cv/blob/9.3.0-beta.2/docs/zh/menu_aclnn_api.md">CV APIs</a></td>
         <td>C APIs corresponding to Computer Vision (CV) operators, such as GridSample.</td>
       </tr>
       <tr>
-        <td><a href="https://gitcode.com/cann/ops-transformer/blob/master/docs/en/menu_aclnn_api.md">Transformer APIs</a></td>
+        <td><a href="https://gitcode.com/cann/ops-transformer/blob/9.3.0-beta.2/docs/en/menu_aclnn_api.md">Transformer APIs</a></td>
         <td>C APIs corresponding to large model computation operators, such as FlashAttention, MC2 (merged compute and communication), and MoE (Mixture of Experts).</td>
       </tr>
       <tr>
-        <td><a href="https://gitcode.com/cann/ops-ras/blob/master/docs/en/menu_aclnn_api.md">RAS APIs</a></td>
+        <td><a href="https://gitcode.com/cann/ops-ras/blob/9.3.0-beta.2/docs/en/menu_aclnn_api.md">RAS APIs</a></td>
         <td>C APIs corresponding to security maintenance and testing operators.</td>
       </tr>
       <tr>
         <td rowspan="2"><b>Operator APIs (torch_extension)</b></td>
-        <td><a href="https://gitcode.com/cann/ops-nn/blob/master/docs/zh/menu_torch_api.md">NN APIs</a></td>
+        <td><a href="https://gitcode.com/cann/ops-nn/blob/9.3.0-beta.2/docs/zh/menu_torch_api.md">NN APIs</a></td>
         <td>PyTorch APIs for common neural network operators that are not native to PyTorch, such as Matmul.</td>
       </tr>
       <tr>
-        <td><a href="https://gitcode.com/cann/ops-transformer/blob/master/docs/en/menu_torch_api.md">Transformer APIs</a></td>
+        <td><a href="https://gitcode.com/cann/ops-transformer/blob/9.3.0-beta.2/docs/en/menu_torch_api.md">Transformer APIs</a></td>
         <td>PyTorch APIs for common large model operators that are not native to PyTorch, such as FlashAttention, MC2 (merged compute and communication), and MoE.</td>
       </tr>
       <tr>
