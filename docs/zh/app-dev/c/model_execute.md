@@ -35,19 +35,11 @@
         调用aclmdlExecute接口执行同步推理。
         <!-- end id2 -->
 
-        <!-- npu="IPV350" id3 -->
-        调用aclmdlExecuteV2接口执行同步推理。
-        <!-- end id3 -->
-
     - 异步推理
 
         <!-- npu="950,A3,910b,910,310p,310b" id4 -->
         调用aclmdlExecuteAsync接口执行异步推理。
         <!-- end id4 -->
-
-        <!-- npu="IPV350" id5 -->
-        调用aclmdlExecuteAsyncV2接口执行异步推理。
-        <!-- end id5 -->
 
         但对于异步接口，还需调用aclrtSynchronizeStream接口阻塞应用程序运行，直到指定Stream中的所有任务都完成。
 
@@ -106,7 +98,7 @@
 以下是关键步骤的代码示例，不能直接拷贝编译运行，仅供参考。调用接口后，需增加异常处理的分支，并记录报错日志、提示日志，此处不一一列举。
 
 <!-- npu="950,A3,910b,910,310p,310b" id7 -->
-您可以单击[resnet50\_imagenet\_classification](https://gitcode.com/cann/ge/tree/master/examples/acl/1_sample_resnet50_imagenet_classification)获取样例。
+您可以单击[resnet50\_imagenet\_classification](https://gitcode.com/cann/ge/tree/9.3.0-beta.2/examples/acl/1_sample_resnet50_imagenet_classification)获取样例。
 <!-- end id7 -->
 
 ```cpp
