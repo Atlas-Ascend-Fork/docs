@@ -7,21 +7,21 @@
 
 各组件详细的头文件和库文件列表如下。
 
--   [Ascend C](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/920/API/ascendcopapi/docs/api/api_list.md)
--   [Runtime运行时](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/920/API/runtimeapi/aclcppdevg_03_1952.html)
+-   [Ascend C](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930beta2/API/ascendcopapi/docs/api/api_list.md)
+-   [Runtime运行时](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930beta2/API/runtimeapi/aclcppdevg_03_1952.html)
 -   GE图引擎
-    -   [图开发](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/920/API/ascendgraphapi/docs/zh/api/graph_engine_api/header_and_library_files_description.md)
-    -   [DataFlow](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/920/others/dataflowdevg/docs/zh/user_guides/dflow/dflow_api/cpp/dflow_header_files_and_library_files.md)
-    -   [UDF](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/920/others/dataflowdevg/docs/zh/user_guides/dflow/dflow_api/cpp/udf_header_files_and_library_files.md)
-    -   [LLM-DataDist](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/920/others/llmdatadistdev/docs/zh/user_guides/llm_datadist/llm_datadist_api/cpp/header_files_and_library_files.md)
+    -   [图开发](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930beta2/API/ascendgraphapi/docs/zh/api/graph_engine_api/header_and_library_files_description.md)
+    -   [DataFlow](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930beta2/others/dataflowdevg/docs/zh/user_guides/dflow/dflow_api/cpp/dflow_header_files_and_library_files.md)
+    -   [UDF](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930beta2/others/dataflowdevg/docs/zh/user_guides/dflow/dflow_api/cpp/udf_header_files_and_library_files.md)
+    -   [LLM-DataDist](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930beta2/others/llmdatadistdev/docs/zh/user_guides/llm_datadist/llm_datadist_api/cpp/header_files_and_library_files.md)
 
--   [算子库](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/920/API/aolapi/docs/zh/ops-lib/header_and_library.md)
+-   [算子库](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930beta2/API/aolapi/docs/zh/ops-lib/header_and_library.md)
 -   通信库
-    -   [HCCL](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/920/commlib/hcclug/docs/zh/api_ref/hccl_header_and_lib.md)
-    -   [HCOMM](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/920/commlib/hcclug/docs/zh/api_ref/hcomm_header_and_lib.md)
-    -   [HIXL](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/920/commlib/hixlug/docs/zh/api/cpp/header_files_and_library_files.md)
+    -   [HCCL](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930beta2/commlib/hcclug/docs/zh/api_ref/hccl_header_and_lib.md)
+    -   [HCOMM](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930beta2/commlib/hcclug/docs/zh/api_ref/hcomm_header_and_lib.md)
+    -   [HIXL](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930beta2/commlib/hixlug/docs/zh/api/cpp/header_files_and_library_files.md)
 
--   [ATB加速库](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/920/acce/ascendtb/ascendtb_01_0005.html)
--   [SiP加速库](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/920/acce/SiP/docs/header_files_library_files.md)
--   [DVPP媒体库](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/920/acce/dvpp/dvpp_03_0001.html)
--   [PTO-ISA](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/920/compiler/ptoisa/docs/PTO-ISA-Header-and-Library-Description_zh.md)
+-   [ATB加速库](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930beta2/acce/ascendtb/ascendtb_01_0005.html)
+-   [SiP加速库](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930beta2/acce/SiP/docs/header_files_library_files.md)
+-   [DVPP媒体库](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930beta2/acce/dvpp/dvpp_03_0001.html)
+-   [PTO-ISA](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930beta2/compiler/ptoisa/docs/PTO-ISA-Header-and-Library-Description_zh.md)
