@@ -65,5 +65,5 @@ op_debug_config = ccec_O0,ccec_g,oom
 
 >**说明：**
 >
->- --op\_debug\_config调测选项的详细介绍请参考[《ATC离线模型编译工具》](https://hiascend.com/document/redirect/cannCommunityATC)。
+>- --op\_debug\_config调测选项的详细介绍请参考[《ATC离线模型编译工具》](https://gitcode.com/cann/ge/blob/9.3.0/docs/zh/user_guides/atc_tools/README.md)。
 >- npu.global\_options\(\).op\_debug\_config配置项的详细介绍请参考[《TensorFlow 2.6.5模型迁移》](https://hiascend.com/document/redirect/canncommercial-tfmigr26)。

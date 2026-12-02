@@ -22,7 +22,7 @@
 
     如果模型输入数据的Shape不确定，则不能调用aclmdlQuerySize接口查询内存大小，在加载模型时，就无法由用户管理内存，因此需选择由系统管理内存的模型加载接口（例如aclmdlLoadFromFile）。
 
-    若在构建模型时，调用构图接口自行构建自己的网络，且没有生成om离线模型文件、只是将模型数据存放在内存中，则无法通过aclmdlQuerySize接口查询内存大小。关于构图的详细说明请参见《[图开发](https://gitcode.com/cann/ge/blob/master/docs/zh/user_guides/graph_dev/README.md)》。
+    若在构建模型时，调用构图接口自行构建自己的网络，且没有生成om离线模型文件、只是将模型数据存放在内存中，则无法通过aclmdlQuerySize接口查询内存大小。关于构图的详细说明请参见《[图开发](https://gitcode.com/cann/ge/blob/9.3.0/docs/zh/user_guides/graph_dev/README.md)》。
 
 - 支持以下方式**加载模型**，模型加载成功后，返回标识模型的模型ID：
     - 使用aclmdlSetConfigOpt接口、aclmdlLoadWithConfig接口时，是通过配置对象中的属性来区分，在加载模型时是从文件加载，还是从内存加载，以及内存是由系统内部管理，还是由用户管理。
@@ -39,7 +39,7 @@
 以下是关键步骤的代码示例，不能直接拷贝编译运行，仅供参考。调用接口后，需增加异常处理的分支，并记录报错日志、提示日志，此处不一一列举。
 
 <!-- npu="950,A3,910b,910,310p,310b" id1 -->
-您可以单击[resnet50\_imagenet\_classification](https://gitcode.com/cann/ge/tree/master/examples/acl/1_sample_resnet50_imagenet_classification)获取样例。
+您可以单击[resnet50\_imagenet\_classification](https://gitcode.com/cann/ge/tree/9.3.0/examples/acl/1_sample_resnet50_imagenet_classification)获取样例。
 <!-- end id1 -->
 
 ```cpp

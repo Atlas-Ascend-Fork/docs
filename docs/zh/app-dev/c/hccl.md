@@ -48,7 +48,7 @@ HCCL包含HCCL集合通信库与HCOMM（Huawei Communication）通信基础库�
 
 - 样例介绍
 
-    用户可以点击[Link](https://gitcode.com/cann/hcomm/tree/master/examples/01_communicators/03_one_device_per_pthread)获取完整样例代码，该样例基于root节点信息创建通信域，在一个进程中管理一个AI Server，其中每个NPU设备由一个线程进行管理，主要包含以下功能点：
+    用户可以点击[Link](https://gitcode.com/cann/hcomm/tree/9.3.0/examples/01_communicators/03_one_device_per_pthread)获取完整样例代码，该样例基于root节点信息创建通信域，在一个进程中管理一个AI Server，其中每个NPU设备由一个线程进行管理，主要包含以下功能点：
 
     1. 设备检测，通过aclrtGetDeviceCount\( \)接口查询可用设备数量。
     2. 将rank0作为root节点，通过HcclGetRootInfo\( \)接口生成root节点的rootInfo标识信息。
