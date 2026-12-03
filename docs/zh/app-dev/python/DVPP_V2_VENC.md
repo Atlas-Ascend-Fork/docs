@@ -111,7 +111,7 @@ ret = acl.himpi.sys_init()
 # 5.设置VENC模块参数。
 param = {'mod_type':HI_VENC_MOD_H265}
 param, ret = acl.himpi.venc_get_mod_param(param)
-param['jpeg_mod_param']['one_stream_buf'] = 1
+param['h265_mod_param']['one_stream_buf'] = 1
 ret = acl.himpi.venc_set_mod_param(param)
 
 # 6.创建通道。
