@@ -8,6 +8,8 @@ Replaces the DropOutDoMaskV3D operator with DropOutDoMask.
 
 After fusion, the DropOutDoMaskV3D operator is replaced with the DropOutDoMask operator. The DropOutDoMask operator can be implemented through the DSL branch using the Elemwise template and supports UB fusion.
 
+Before:
+
 ![](../figures/DropOutDoMaskFusionPass_1.png)
 
 After:

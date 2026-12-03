@@ -4,7 +4,7 @@
 
 ## Description
 
-Fuses the structure that meets the following patterns into the MatmulLayerNormReduce+LayerNormUpdate operator.
+Fuses the structure that meets the following patterns into the MatmulLayerNormReduce and LayerNormUpdate operators.
 
 ![](../figures/MatmulLayerNormReduceFusionPass_1.png)
 

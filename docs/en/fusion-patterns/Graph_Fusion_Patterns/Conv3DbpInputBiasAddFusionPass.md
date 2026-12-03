@@ -10,4 +10,4 @@ Fuses the Conv3DBackpropInput+BiasAdd operators into the Conv3DTransposeD operat
 
 ## Constraints
 
-The output format of the Conv3DTransposeD operator is FLOAT16.
+The output data type of the Conv3DTransposeD operator is FLOAT16.

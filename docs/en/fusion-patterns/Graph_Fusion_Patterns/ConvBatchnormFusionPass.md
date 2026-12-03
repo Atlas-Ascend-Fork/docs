@@ -10,7 +10,7 @@ Fuses the Conv2d+batchnorm or Conv3d+batchnorm operators into one operator; or f
 
 Fused into
 
-![](../figures/ConvBatchnormFusionPass_1.png)
+![](../figures/ConvBatchnormFusionPass_2.png)
 
 ## Constraints
 

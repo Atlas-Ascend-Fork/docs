@@ -58,19 +58,19 @@
 
 - 场景七：
 
- ![](../figures/GeluFusionPass_14.png)
+    ![](../figures/GeluFusionPass_14.png)
  
- 融合为
+    融合为
  
- ![](../figures/GeluFusionPass_15.png)
+    ![](../figures/GeluFusionPass_15.png)
 
 - 场景八：
 
-![](../figures/GeluFusionPass_16.png)
+    ![](../figures/GeluFusionPass_16.png)
 
-融合为
+    融合为
 
-![](../figures/GeluFusionPass_17.png)
+    ![](../figures/GeluFusionPass_17.png)
 
 ## 使用约束
 

@@ -60,19 +60,19 @@ The formula is as follows:
 
 - Scenario 7:
 
- ![](../figures/GeluFusionPass_14.png)
+    ![](../figures/GeluFusionPass_14.png)
  
- After:
+    After:
  
- ![](../figures/GeluFusionPass_15.png)
+    ![](../figures/GeluFusionPass_15.png)
 
 - Scenario 8:
 
-![](../figures/GeluFusionPass_16.png)
+    ![](../figures/GeluFusionPass_16.png)
 
-After:
+    After:
 
-![](../figures/GeluFusionPass_17.png)
+    ![](../figures/GeluFusionPass_17.png)
 
 ## Constraints
 
