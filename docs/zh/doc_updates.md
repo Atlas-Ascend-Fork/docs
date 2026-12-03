@@ -2,6 +2,99 @@
 
 本文介绍了CANN文档的最新上线新增、变更动态，欢迎体验。
 
+## 9.3.0
+
+<table>
+  <colgroup>
+    <col style="width: 6%">
+    <col style="width: 18%">
+    <col style="width: 52%">
+    <col style="width: 24%">
+  </colgroup>
+  <thead>
+    <tr>
+      <th>序号</th>
+      <th>更新点</th>
+      <th>更新说明</th>
+      <th>相关文档</th>
+    </tr>
+  </thead>
+  <tbody style="font-size:14px">
+    <tr>
+      <td style="font-size:14px">1</td>
+      <td style="font-size:14px">xxx</td>
+      <td style="font-size:14px">xxx</td>
+      <td style="white-space: nowrap; font-size:14px">xxx</td>
+    </tr>
+    <tr>
+      <td style="font-size:14px">2</td>
+      <td style="font-size:14px">xxx</td>
+      <td style="font-size:14px">xxx</td>
+      <td style="white-space: nowrap; font-size:14px">xxx</td>
+    </tr>
+    <tr>
+      <td style="font-size:14px">3</td>
+      <td style="font-size:14px">xxx</td>
+      <td style="font-size:14px">xxx</td>
+      <td style="white-space: nowrap; font-size:14px">xxx</td>
+    </tr>
+    <tr>
+      <td style="font-size:14px">4</td>
+      <td style="font-size:14px">xxx</td>
+      <td style="font-size:14px">xxx</td>
+      <td style="white-space: nowrap; font-size:14px">xxx</td>
+    </tr>
+    <tr>
+      <td style="font-size:14px">5</td>
+      <td style="font-size:14px">xxx</td>
+      <td style="font-size:14px">xxx</td>
+      <td style="white-space: nowrap; font-size:14px">xxx</td>
+    </tr>
+    <tr>
+      <td style="font-size:14px">6</td>
+      <td style="font-size:14px">xxx</td>
+      <td style="font-size:14px">xxx</td>
+      <td style="white-space: nowrap; font-size:14px">xxx</td>
+    </tr>
+    <tr>
+      <td style="font-size:14px">7</td>
+      <td style="font-size:14px">xxx</td>
+      <td style="font-size:14px">xxx</td>
+      <td style="white-space: nowrap; font-size:14px">xxx</td>
+    </tr>
+    <tr>
+      <td style="font-size:14px">8</td>
+      <td style="font-size:14px">xxx</td>
+      <td style="font-size:14px">xxx</td>
+      <td style="white-space: nowrap; font-size:14px">xxx</td>
+    </tr>
+    <tr>
+      <td style="font-size:14px">9</td>
+      <td style="font-size:14px">xxx</td>
+      <td style="font-size:14px">xxx</td>
+      <td style="white-space: nowrap; font-size:14px">xxx</td>
+    </tr>
+    <tr>
+      <td style="font-size:14px">10</td>
+      <td style="font-size:14px">xxx</td>
+      <td style="font-size:14px">xxx</td>
+      <td style="white-space: nowrap; font-size:14px">xxx</td>
+    </tr>
+    <tr>
+      <td style="font-size:14px">11</td>
+      <td style="font-size:14px">xxx</td>
+      <td style="font-size:14px">xxx</td>
+      <td style="white-space: nowrap; font-size:14px">xxx</td>
+    </tr>
+    <tr>
+      <td style="font-size:14px">12</td>
+      <td style="font-size:14px">xxx</td>
+      <td style="font-size:14px">xxx</td>
+      <td style="white-space: nowrap; font-size:14px">xxx</td>
+    </tr>
+  </tbody>
+</table>
+
 ## 9.2.0
 
 <table>
