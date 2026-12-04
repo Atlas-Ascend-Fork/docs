@@ -22,15 +22,15 @@
   <tbody style="font-size:14px">
     <tr>
       <td style="font-size:14px">1</td>
-      <td style="font-size:14px">xxx</td>
-      <td style="font-size:14px">xxx</td>
-      <td style="white-space: nowrap; font-size:14px">xxx</td>
+      <td style="font-size:14px">新增/优化Ascend C算子开发章节</td>
+      <td style="font-size:14px"><ul><li style="font-size:14px">算子实践参考CV融合编程新增基于SSBuffer的核间通信介绍。</li><li style="font-size:14px">新增SIMT算子性能优化手段：指令优化——原地加法指令优化、控制流——分支处理predicate优化、内存访问——使用SoA布局提升哈希表查找效率。</li><li style="font-size:14px">新增SIMD算子性能优化手段：使用hifloat8_t实现Matmul性能优化。</li><li style="font-size:14px">新增“Device侧C++语言支持”章节，介绍C++11、C++14、C++17语言特性、Lambda表达式等在Ascend C Device侧的支持情况。</li><li style="font-size:14px">补充优化“Double Buffer场景”、“开启Double Buffer”、“Double Buffer”章节。</li><li style="font-size:14px">技术附录新增“浮点计算”章节。</li><li style="font-size:14px">“msobjdump工具”章节补充反汇编中的源码定位信息说明等内容。</li></ul></td>
+      <td style="white-space: nowrap; font-size:14px"><a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/programug/Ascendcopdevg/asc-devkit/docs/zh/guide/getting_started/ascend_c_overview_and_learning_path.md">Ascend C算子开发</a></td>
     </tr>
     <tr>
       <td style="font-size:14px">2</td>
-      <td style="font-size:14px">xxx</td>
-      <td style="font-size:14px">xxx</td>
-      <td style="white-space: nowrap; font-size:14px">xxx</td>
+      <td style="font-size:14px">新增/优化Ascend C API章节</td>
+      <td style="font-size:14px"><ul><li style="font-size:14px">增强SIMT VF编程场景的ascendc_asssert接口能力。</li><li style="font-size:14px">新增SIMT API：asc_uintdiv、asc_get_uintdiv_magic_and_shift、__fmaf_ieee_rn、__mul_i32toi64、__dp2a_lo、__dp2a_hi、__dp4a、__asc_bswap16、__asc_bswap32、__asc_bswap64、__funnelshift_l、__funnelshift_lc、__funnelshift_r、__funnelshift_rc、asc_uni。</li><li style="font-size:14px">SIMT API在调用示例中增加输入输出数据示例。</li></ul></td>
+      <td style="white-space: nowrap; font-size:14px"><a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/API/ascendcopapi/docs/zh/api/api_list.md">Ascend C API</a></td>
     </tr>
     <tr>
       <td style="font-size:14px">3</td>
