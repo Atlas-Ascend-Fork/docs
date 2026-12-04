@@ -52,3 +52,12 @@ The documentation processing skills are as follows:
 ## cann-docs-raw Package
 
 The [cann-docs-raw](https://ascend.devcloud.huaweicloud.com/artifactory/cann-run-mirror/cann-docs/) package collects the Markdown source files, header files, and samples of the product documentation. The Markdown source files are tag-cleaned to facilitate Agent reading and usage.
+
+## Precautions
+
+The Chinese versions are authoritative for the documents in the following product documentation directory. A professional team translates and reviews the English versions before release. Because of translation and release cycles, the English versions may lag behind the Chinese versions. If the Chinese and English versions differ, use the Chinese versions.
+
+- [docs/zh/app-dev](./docs/zh/app-dev/)
+- [docs/zh/troubleshooting](./docs/zh/troubleshooting/)
+- [docs/en/app-dev（translate from docs/zh/app-dev）](./docs/en/app-dev/)
+- [docs/en/troubleshooting（translate from docs/zh/troubleshooting）](./docs/en/troubleshooting/)

@@ -65,3 +65,12 @@ cann_docs/
 ## cann-docs-raw包
 
 [cann-docs-raw](https://ascend.devcloud.huaweicloud.com/artifactory/cann-run-mirror/cann-docs/) 包汇总了产品文档的Markdown源文件、头文件和样例，并对Markdown源文件进行了标签清洗，便于Agent读取和使用。
+
+## 注意事项
+
+以下产品文档目录中的文档以中文版本为准。英文版本由专业团队翻译和审校后发布，受翻译与发布周期影响，可能滞后于中文版本。如中英文版本存在差异，请以中文版本为准。
+
+- [docs/zh/app-dev](./docs/zh/app-dev/)
+- [docs/zh/troubleshooting](./docs/zh/troubleshooting/)
+- [docs/en/app-dev（译自docs/zh/app-dev）](./docs/en/app-dev/)
+- [docs/en/troubleshooting（译自docs/zh/troubleshooting）](./docs/en/troubleshooting/)
