@@ -29,4 +29,4 @@
 | [https://gitcode.com/cann/ops-ras](https://gitcode.com/cann/ops-ras) | / | 同opbase仓 |
 | [https://gitcode.com/cann/docs](https://gitcode.com/cann/docs) | 暂不拦截 | / |
 | [https://gitcode.com/cann/pypto-vscode](https://gitcode.com/cann/pypto-vscode) | 是，已完成拦截 | **产品文档：**<br>docs/zh <br>AGENTS.md |
-| [https://gitcode.com/cann/asc-comm](https://gitcode.com/cann/asc-comm) | 是，已完成拦截 | **产品文档：**<br>docs/zh/api <br>docs/zh/guide <br>docs/zh/programming_model <br>docs/zh/index.md <br>docs/en/api <br>docs/en/guide <br>docs/en/programming_model <br>docs/en/index.md |
+| [https://gitcode.com/cann/asc-comm](https://gitcode.com/cann/asc-comm) | 是，已完成拦截 | **产品文档：**<br>docs/zh/api <br>docs/zh/guide <br>docs/zh/experimental <br>docs/en/api <br>docs/en/guide |
