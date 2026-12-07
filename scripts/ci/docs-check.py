@@ -434,7 +434,9 @@ def check_tags(files, repo_path, repo_name, build_dir):
                         build_dir, repo_name], capture_output=True, timeout=30)
         if not os.path.isfile(result_json):
             continue
-        for item in json.load(open(result_json, encoding="utf-8")):
+        with open(result_json, encoding="utf-8") as f:
+            items = json.load(f)
+        for item in items:
             rows.append([
                 "StaticCheck_compliance", "不通过", "拦截",
                 item.get("rule_level", "严重"),
@@ -454,7 +456,8 @@ def check_encoding(full_path):
         if f.read(3) == b"\xef\xbb\xbf":
             return "文件含UTF-8 BOM, 请转换为无BOM的纯UTF-8格式"
     try:
-        open(full_path, encoding="utf-8").read()
+        with open(full_path, encoding="utf-8") as f:
+            f.read()
     except UnicodeDecodeError:
         return "文件编码不是UTF-8, 请转换为纯UTF-8格式"
     return None
