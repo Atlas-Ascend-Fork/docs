@@ -15,7 +15,6 @@
 关键目录结构如下：
 
 ```txt
-cann_docs/
 ├── .gitcode/                   # CI工作流配置
 │   └── workflows/              # PR流水线与静态检查配置
 ├── docs/                       # 文档源文件
