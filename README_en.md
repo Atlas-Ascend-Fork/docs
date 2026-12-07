@@ -15,7 +15,6 @@ You are welcome to contribute to the documentation! For details, see the [Contri
 The key directory structure is as follows:
 
 ```txt
-cann_docs/
 ├── .gitcode/                   # CI workflow configurations
 │   └── workflows/              # PR pipeline and static check configurations
 ├── docs/                       # Documents

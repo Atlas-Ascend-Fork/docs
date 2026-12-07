@@ -13,6 +13,7 @@
 
 - 《[Ascend C算子开发](https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/index.md)》
 - 《[PyPTO算子开发](https://gitcode.com/cann/pypto/blob/master/docs/zh/guide/index_hiascend.md)》
+- 《[CANNBot-DSL算子开发](https://gitcode.com/cann/cannbot-dsl/blob/master/docs/zh/guide/README.md)》
 - 《[通信算子开发](https://gitcode.com/cann/hcomm/blob/master/docs/zh/comm_op_dev_guide/README.md)》
 - 《[应用开发](https://gitcode.com/cann/docs/blob/master/docs/zh/app-dev/README.md)》
 - 《[图开发](https://gitcode.com/cann/ge/blob/master/docs/zh/user_guides/graph_dev/README.md)》
@@ -21,6 +22,7 @@
 
 - 《[Ascend C API](https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/README.md)》
 - 《[PyPTO API](https://gitcode.com/cann/pypto/blob/master/docs/zh/api/index_hiascend.md)》
+- 《[CANNBot-DSL API](https://gitcode.com/cann/cannbot-dsl/blob/master/docs/zh/api/README.md)》
 - 《[Runtime运行时API](https://gitcode.com/cann/runtime/blob/master/docs/zh/api_ref/README.md)》
 - 《[图引擎API](https://gitcode.com/cann/ge/blob/master/docs/zh/api/graph_engine_api/README.md)》
 - 《[算子库](https://gitcode.com/cann/docs/blob/master/docs/zh/ops-lib/0_README.md)》
