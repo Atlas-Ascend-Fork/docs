@@ -92,12 +92,6 @@
       "id": "oam-tools_docs_zh_user_guide_hccl_test_README"
     },
     {
-      "name": "PTO虚拟指令集",
-      "repo": "pto-isa",
-      "entry": "docs/menu_ops_development_zh.md",
-      "id": "pto-isa_docs_menu_ops_development_zh"
-    },
-    {
       "name": "故障处理",
       "repo": "docs",
       "entry": "docs/zh/troubleshooting/00_troubleshooting.md",
@@ -138,6 +132,42 @@
       "repo": "ge",
       "entry": "docs/zh/user_guides/dflow/index.md",
       "id": "ge_docs_zh_user_guides_dflow_index"
+    },
+    {
+      "name": "TensorFlow 1.15模型迁移",
+      "repo": "tensorflow",
+      "entry": "docs/zh/tfadapter_1/migration/README.md",
+      "id": "tensorflow_docs_zh_tfadapter_1_migration_README"
+    },
+    {
+      "name": "TensorFlow 2.6.5模型迁移",
+      "repo": "tensorflow",
+      "entry": "docs/zh/tfadapter_2/migration/README.md",
+      "id": "tensorflow_docs_zh_tfadapter_2_migration_README"
+    },
+    {
+      "name": "msnpureport工具",
+      "repo": "driver",
+      "entry": "docs/zh/msnpureport/README.md",
+      "id": "driver_docs_zh_msnpureport_README"
+    },
+    {
+      "name": "算子编译工具",
+      "repo": "asc-tools",
+      "entry": "docs/zh/operator_compilation_tool/README.md",
+      "id": "asc-tools_docs_zh_operator_compilation_tool_README"
+    },
+    {
+      "name": "Ascend C算子开发（通算融合类）",
+      "repo": "asc-comm",
+      "entry": "docs/zh/guide/index.md",
+      "id": "asc-comm_docs_zh_guide_index"
+    },
+    {
+      "name": "Ascend C API（通算融合类）",
+      "repo": "asc-comm",
+      "entry": "docs/zh/api/index.md",
+      "id": "asc-comm_docs_zh_api_index"
     }
   ],
   "traverse": {
