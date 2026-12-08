@@ -84,9 +84,10 @@ ret = acl.rt.memcpy(feature_info_device, feature_count * feature_len, feature_in
 # 创建特征描述信息。
 id0 = 0
 id1 = 0
-feature_info = acl.fv.create_feature_info(id0, id1, offset, 36, 1, feature_info_buffer, 36)
+feature_info = acl.fv.create_feature_info(id0, id1, offset, 36, 1, feature_info_device, 36)
 
 #  删除1个特征。
+ret = acl.fv.delete(feature_info)
 acl.fv.destroy_feature_info(feature_info)
 
 # 4.3 增加特征到其它底库,其中一级底库为1，二级底库为1。
