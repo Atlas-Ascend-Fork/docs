@@ -114,9 +114,7 @@ vdecChannelDesc = aclvdecCreateChannelDesc();
 aclError ret = aclvdecSetChannelDescChannelId(vdecChannelDesc, 10);
 ret = aclvdecSetChannelDescThreadId(vdecChannelDesc, threadId);
 ret = aclvdecSetChannelDescCallback(vdecChannelDesc, callback);
-// 示例中使用的是H265_MAIN_LEVEL视频编码协议
 ret = aclvdecSetChannelDescEnType(vdecChannelDesc, static_cast<acldvppStreamFormat>(H265_MAIN_LEVEL));
-// 示例中使用的是PIXEL_FORMAT_YVU_SEMIPLANAR_420
 ret = aclvdecSetChannelDescOutPicFormat(vdecChannelDesc, static_cast<acldvppPixelFormat>(PIXEL_FORMAT_YUV_SEMIPLANAR_420));
 
 // 3. 创建视频码流处理的通道

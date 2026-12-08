@@ -190,11 +190,12 @@ for (size_t index = 0; index < sizeof(testFile) / sizeof(testFile[0]); ++index) 
         outData = reinterpret_cast<float*>(data);
         
         // 屏显每张图片的top5置信度的类别编号
-        map<float, int, greater<float> > resultMap;
+        multimap<float, int, greater<float> > resultMap;
         for (int j = 0; j < len / sizeof(float); ++j) {
-            resultMap[*outData] = j;
+            resultMap.insert(make_pair(*outData, j));
             outData++;
         }
+
         int cnt = 0;
         for (auto it = resultMap.begin(); it != resultMap.end(); ++it) {
             // print top 5

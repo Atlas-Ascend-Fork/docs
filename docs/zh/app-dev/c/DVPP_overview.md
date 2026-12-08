@@ -32,10 +32,10 @@ Atlas 200I/500 A2 推理产品上还支持以下功能：
 | 展示视频数据 | HIFB（Hisilicon Framebuffer） | HIFB用于管理叠加图形层，它不仅提供Linux Framebuffer的基本功能，还在Linux Framebuffer的基础上增加图层显示起始位置修改、层间Alpha等扩展功能。 |
 | 区域管理 | Region | 叠加在视频上的OSD (On Screen Display)和遮挡在视频上的色块统称为区域。区域管理模块，用于统一管理这些区域资源，用于在视频上显示一些特定信息（如通道号、时间戳等）、或在视频中填充色块用于遮挡，当前该功能需配合VPSS一起使用。 |
 | 图像/视频数据处理 | VPSS（Video Process Sub-System） | VPSS模块支持对输入图像进行统一预处理，如去噪、去隔行、裁剪等，然后再对各通道分别进行处理，如缩放、加边框等。 |
-| 音频数据获取和输出 | AI（Audio Input） | AI模块捕获音频数据。 |
-| AO（Audio Output） | 通过ADEC模块解码后的音频数据，AO模块支持播放音频。 |  |
-| 音频数据编解码 | AENC（Audio Encoder） | 通过AI模块获取的音频数据，AENC模块支持对其进行编码，输出音频码流。 |
-| 音频数据编解码 | ADEC（Audio Decoder） | ADEC支持解码G.711a、G.711u等协议的音频码流，再通过AO模块播放音频。 |
+| 音频数据获取 | AI（Audio Input） | AI模块捕获音频数据。 |
+| 音频数据输出 | AO（Audio Output）| 通过ADEC模块解码后的音频数据，AO模块支持播放音频。 |  |
+| 音频数据编码 | AENC（Audio Encoder） | 通过AI模块获取的音频数据，AENC模块支持对其进行编码，输出音频码流。 |
+| 音频数据解码 | ADEC（Audio Decoder） | ADEC支持解码G.711a、G.711u等协议的音频码流，再通过AO模块播放音频。 |
 <!-- end id2 -->
 
 ## DVPP图像/视频数据处理的典型使用场景

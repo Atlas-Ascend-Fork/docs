@@ -27,6 +27,7 @@
 │   │   ├── profiling           # 性能调优
 │   │   └── troubleshooting     # 故障处理
 │   └── en/                     # 英文文档
+        ├── app-dev             # 应用开发
 │       ├── common-ref          # 公共参考（术语表、头文件与库等）
 │       ├── env-vars            # 环境变量参考
 │       ├── fusion-patterns     # 图融合和UB融合规则参考

@@ -10,11 +10,7 @@
     msprof --output=/home/HwHiAiUser/profiling_output /home/HwHiAiUser/HIAI_PROJECTS/MyAppname/out/main
     ```
 
-    **表 1**  参数说明
-
-| 参数 | 描述 | 可选/必选 |
-| --- | --- | --- |
-| --output | 收集到的Profiling数据的存放路径，默认为AI任务文件所在目录。路径中不能包含特殊字符："\n", "\f", "\r", "\b", "\t", "\v", "\u007F"。 | 可选 |
+    output参数用于指定收集到的Profiling数据的存放路径，默认为AI任务文件所在目录。路径中不能包含特殊字符："\n", "\f", "\r", "\b", "\t", "\v", "\u007F"。 output为可选参数。
 
     命令执行完成后，在output指定的目录下生成PROF_\__XXX目录，存放自动解析后的性能数据（以下仅展示性能数据）。
 

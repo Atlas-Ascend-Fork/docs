@@ -5,7 +5,7 @@
 此处以转换ONNX模型为例给出命令示例，执行命令的用户需具有命令中相关路径的可读、可写权限。
 
 ```bash
-atc --model=$HOME/module/resnet50*.onnx --framework=5 --output=$HOME/module/out/onnx_resnet50 --soc_version=<soc_version>
+atc --model=$HOME/module/resnet50*.onnx --framework=5 --output=$HOME/module/out/resnet50 --soc_version=<soc_version>
 ```
 
 各参数的解释如下，详细取值说明及约束说明请参见《[ATC离线模型编译工具](https://gitcode.com/cann/ge/blob/master/docs/zh/user_guides/atc_tools/README.md)》。
