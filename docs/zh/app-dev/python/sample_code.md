@@ -38,8 +38,7 @@ data_list = []
 for image in images_list:
     # 自定义函数transfer_pic，完成以下功能：
     # 加载图片到内存，并resize成 224x224尺寸。
-    transfer_pic(image)
-    dst_im = np.fromfile(image.replace(".jpg", ".bin"), dtype=np.byte)
+    dst_im = transfer_pic(image)
     data_list.append(dst_im)
 
 # 1.资源初始化： 样例中通过Net类实现资源初始化操作。
