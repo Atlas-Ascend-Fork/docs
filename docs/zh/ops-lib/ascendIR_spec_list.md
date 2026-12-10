@@ -25,7 +25,3 @@ CANN算子是基于Ascend IR定义的算子，文档中所列出的算子仅适�
 <!-- npu="910" id3 -->
 [算子规格说明\(Atlas训练系列产品\)](https://cann-doc.obs.cn-north-4.myhuaweicloud.com/ascendir_ops_list/master/zh/atlas_train_ops_list.zip)
 <!-- end id3 -->
-
-<!-- npu="IPV350" id6 -->
-IPV350产品暂无对应算子规格清单。
-<!-- end id6 -->

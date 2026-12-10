@@ -27,7 +27,3 @@ CANN operators are defined based on Ascend IR. The operators listed in this docu
 <!-- npu="910" id3 -->
 [Operator Specifications \(Atlas Training Products\)](https://cann-doc.obs.cn-north-4.myhuaweicloud.com/ascendir_ops_list/master/en/atlas_train_ops_list.zip)
 <!-- end id3 -->
-
-<!-- npu="IPV350" id6 -->
-The IPV350 products currently have no corresponding operator specification list.
-<!-- end id6 -->
