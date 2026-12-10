@@ -84,7 +84,7 @@ This chapter provides comprehensive guidance for your operator call journey. As 
       </tr>
       <tr>
         <td rowspan="5"><b>Operator API (aclnn)</b></td>
-        <td><a href="https://gitcode.com/cann/ops-math/blob/9.3.0/docs/zh/menu_aclnn_api.md">Math APIs</a></td>
+        <td><a href="https://gitcode.com/cann/ops-math/blob/9.3.0/docs/en/menu_aclnn_api.md">Math APIs</a></td>
         <td>C APIs corresponding to mathematical computation operators, such as Add and Abs.</td>
       </tr>
       <tr>
@@ -92,7 +92,7 @@ This chapter provides comprehensive guidance for your operator call journey. As 
         <td>C APIs corresponding to Neural Network (NN) operators, such as Matmul. Currently, NN operators account for the largest proportion of the entire operator library.</td>
       </tr>
       <tr>
-        <td><a href="https://gitcode.com/cann/ops-cv/blob/9.3.0/docs/zh/menu_aclnn_api.md">CV APIs</a></td>
+        <td><a href="https://gitcode.com/cann/ops-cv/blob/9.3.0/docs/en/menu_aclnn_api.md">CV APIs</a></td>
         <td>C APIs corresponding to Computer Vision (CV) operators, such as GridSample.</td>
       </tr>
       <tr>
@@ -105,7 +105,7 @@ This chapter provides comprehensive guidance for your operator call journey. As 
       </tr>
       <tr>
         <td rowspan="2"><b>Operator APIs (torch_extension)</b></td>
-        <td><a href="https://gitcode.com/cann/ops-nn/blob/9.3.0/docs/zh/menu_torch_api.md">NN APIs</a></td>
+        <td><a href="https://gitcode.com/cann/ops-nn/blob/9.3.0/docs/en/menu_torch_api.md">NN APIs</a></td>
         <td>PyTorch APIs for common neural network operators that are not native to PyTorch, such as Matmul.</td>
       </tr>
       <tr>
