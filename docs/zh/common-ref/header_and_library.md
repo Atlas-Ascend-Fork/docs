@@ -21,8 +21,8 @@
 
 -   [算子库](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/920/API/aolapi/docs/zh/ops-lib/header_and_library.md)
 -   通信库
-    -   [HCCL](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/920/commlib/hcclug/docs/zh/api_ref/hccl_header_and_lib.md)
-    -   [HCOMM](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/920/commlib/hcclug/docs/zh/api_ref/hcomm_header_and_lib.md)
+    -   [HCCL](https://gitcode.com/cann/hccl/blob/master/docs/zh/api_ref/hccl_header_and_lib.md)
+    -   [HCOMM](https://gitcode.com/cann/hcomm/blob/master/docs/zh/api_ref/hcomm_header_and_lib.md)
     -   [HIXL](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/920/commlib/hixlug/docs/zh/api/cpp/header_files_and_library_files.md)
 
 -   [ATB加速库](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/920/acce/ascendtb/ascendtb_01_0005.html)

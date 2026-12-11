@@ -17,8 +17,8 @@ The following table lists the header files and library files of each component.
 
 -   [Operator libraries](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/910/API/aolapi/operatorlist_00533.html)
 -   Communication libraries
-    -   [HCCL](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/910/commlib/hcclug/docs/zh/api_ref/hccl_header_and_lib.md)
-    -   [HCOMM](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/910/commlib/hcclug/docs/zh/api_ref/header_and_lib.md)
+    -   [HCCL](https://gitcode.com/cann/hccl/blob/master/docs/en/api_ref/hccl_header_and_lib.md)
+    -   [HCOMM](https://gitcode.com/cann/hcomm/blob/master/docs/en/api_ref/hcomm_header_and_lib.md)
     -   [HIXL](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/910/commlib/hixlug/llmcrv2_42_03.html)
 
 -   [Ascend Transformer Boost ATB](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/910/acce/ascendtb/ascendtb_01_0005.html)
