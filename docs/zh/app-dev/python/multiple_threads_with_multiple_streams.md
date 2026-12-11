@@ -17,6 +17,7 @@ def run_thread():
     # ....
 
     # 释放资源。
+    ret = acl.rt.synchronize_stream(stream)
     ret = acl.rt.destroy_stream(stream)
 
 
