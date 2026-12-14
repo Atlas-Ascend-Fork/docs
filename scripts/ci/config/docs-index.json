@@ -168,6 +168,18 @@
       "repo": "asc-comm",
       "entry": "docs/zh/api/index.md",
       "id": "asc-comm_docs_zh_api_index"
+    },
+    {
+      "name": "CANNBot-DSL算子开发",
+      "repo": "cannbot-dsl",
+      "entry": "docs/zh/guide/README.md",
+      "id": "cannbot-dsl_docs_zh_guide_README"
+    },
+    {
+      "name": "CANNBot-DSL API",
+      "repo": "cannbot-dsl",
+      "entry": "docs/zh/api/README.md",
+      "id": "cannbot-dsl_docs_zh_api_README"
     }
   ],
   "traverse": {
