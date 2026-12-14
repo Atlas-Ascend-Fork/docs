@@ -114,7 +114,6 @@ ret = hi_mpi_vdec_send_stream(chnId, &stream, &outPicInfo, 0);
 // 6.接收解码结果
 // 6.1 获取解码结果
 hi_video_frame_info frame;    
-hi_vdec_stream stream;
 hi_vdec_supplement_info stSupplement;
 ret = hi_mpi_vdec_get_frame(chnId, &frame, &stSupplement, &stream, 0);
 if (ret == HI_SUCCESS) {

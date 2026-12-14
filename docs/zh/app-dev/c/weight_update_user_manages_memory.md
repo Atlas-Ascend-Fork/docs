@@ -83,9 +83,9 @@ aclmdlSetDatasetTensorDesc(update_mdl_input, tensorDesc, no_need_refresh_index);
 
 // 9. 若需要更新某一个权重，此处以更新第1个权重为例
 size_t need_refresh_index = 1;
-std::vector<int64_t> dims{1, 3, 224, 224};
-auto tensorDesc = aclCreateTensorDesc(ACL_FLOAT, dims.size(), dims.data(), ACL_FORMAT_ND);
-aclmdlSetDatasetTensorDesc(update_mdl_input, tensorDesc, need_refresh_index);
+std::vector<int64_t> refresh_dims{1, 3, 224, 224};
+auto refresh_tensor_desc = aclCreateTensorDesc(ACL_FLOAT, refresh_dims.size(), refresh_dims.data(), ACL_FORMAT_ND);
+aclmdlSetDatasetTensorDesc(update_mdl_input, refresh_tensor_desc, need_refresh_index);
 
 // 10. 执行权重更新图，准备模型输入、输出请参见模型推理下其它推理特性章节的示例代码
 aclmdlExecute(update_id, update_mdl_input, update_mdl_output);

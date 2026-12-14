@@ -10,8 +10,8 @@ VPSS必须配合VI模块一起使用，本节介绍其接口调用流程及注�
 1. **初始化**：
     1. 调用hi\_mpi\_sys\_init接口完成媒体系统初始化。
     2. 调用hi\_mpi\_rgn\_create创建区域。
-    3. VPSS模块只能作为被绑定方，被动接收视频流数据并处理，所以需要调用hi\_mpi\_sys\_bind接口，将规划好的VI通道绑定到VPSS组上。
-    4. 调用hi\_mpi\_vpss\_create\_grp接口创建VPSS组，作为hi\_mpi\_sys\_bind接口的被绑定方。
+    3. 调用hi\_mpi\_vpss\_create\_grp接口创建VPSS组，作为hi\_mpi\_sys\_bind接口的被绑定方。
+    4. VPSS模块只能作为被绑定方，被动接收视频流数据并处理，所以需要调用hi\_mpi\_sys\_bind接口，将规划好的VI通道绑定到VPSS组上。
     5. 按需开启VPSS上功能：
         - 如果需要做组裁剪，则调用hi\_mpi\_vpss\_set\_grp\_crop接口，设置裁剪相关配置。
         - 如果需要开启3DNR，则除了在hi\_mpi\_vpss\_create\_grp接口时，打开nr开关并配置nr属性，还可通过hi\_mpi\_vpss\_set\_grp\_param接口设置NR高级参数。

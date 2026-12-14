@@ -28,6 +28,7 @@ cann_docs/
 │   │   ├── profiling           # Performance profiling
 │   │   └── troubleshooting     # Troubleshooting
 │   └── en/                     # English documents
+        ├── app-dev             # Application development
 │       ├── common-ref          # Common references (glossary, headers and libraries, etc.)
 │       ├── env-vars            # Environment variable reference
 │       ├── fusion-patterns     # Graph fusion and UB fusion rule reference

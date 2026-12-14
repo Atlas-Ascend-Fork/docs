@@ -37,8 +37,8 @@
         - [VENC视频编码](DVPP_V2_VENC.md)
 
       - [Camera场景视频数据获取和处理](Camera_video_obtaining_and_processing.md)
-      - [视频数据获取功能](video_obtaining.md)
-      - [视频数据获取+VPSS视频处理功能](video_obtaining_VPSS_processing.md)
+        - [视频数据获取功能](video_obtaining.md)
+        - [视频数据获取+VPSS视频处理功能](video_obtaining_VPSS_processing.md)
 
       - [NVR场景视频解码、处理和显示](NVR_video_decoding_processing_displaying.md)
       - [NVR场景语音对讲](NVR_voice_intercom.md)
