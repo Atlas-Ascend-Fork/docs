@@ -11,7 +11,7 @@ Compiler Error check failed. Reason: %s
 报错示例如下：
 
 ```text
-Compiler Error check failed. Reason: %s
+Compiler Error check failed. Reason: Already bind thread axis.
 ```
 
 ## 可能原因

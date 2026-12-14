@@ -11,7 +11,7 @@ Insn check failed. Reason: %s
 报错示例如下：
 
 ```text
-Insn check failed. Reason: %s
+Insn check failed. Reason: intrinsic rule must always return vaild Expr.
 ```
 
 ## 可能原因

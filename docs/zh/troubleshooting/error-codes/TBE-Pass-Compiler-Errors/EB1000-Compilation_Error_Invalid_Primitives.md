@@ -11,7 +11,7 @@ Primitives check failed. Reason: %s
 报错示例如下：
 
 ```text
-Primitives check failed. Reason: %s
+Primitives check failed. Reason: Input and output dtype mismatch: input is Float32, output is Int32.
 ```
 
 ## 可能原因

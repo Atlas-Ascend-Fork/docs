@@ -11,7 +11,7 @@ Memory allocation check failed. Reason: %s
 Error example:
 
 ```text
-Memory allocation check failed. Reason: %s
+Memory allocation check failed. Reason: Invaild input stride: negative stride detected.
 ```
 
 ## Possible Cause
