@@ -4,7 +4,7 @@
 
 ## 基本原理
 
-您需要按顺序**依次申请**如下运行时资源：Device、Stream，确保可以使用这些资源执行运算、管理任务。所有数据处理都结束后，需要按顺序依次**释放**Stream、Device等运行时资源。
+您需要按顺序**依次申请**如下运行时资源：Device、Stream，确保可以使用这些资源执行运算、管理任务。所有数据处理都结束后，需要依次**释放**Stream、Device等运行时资源。
 
 其中，创建Stream的方式分为隐式创建和显式创建，其适用场景有所不同：
 
@@ -28,7 +28,7 @@
 
 关键接口的说明如下：
 
-**申请运行时资源**时，需按顺序依次申请：Device、Stream。
+**申请运行时资源**时，需依次申请：Device、Stream。
 
 1. 调用`acl.rt.set_device`接口**指定用于运算的Device**，同时该接口也会隐式创建默认Context、默认Stream。但需遵循以下约束：
     - 一个Device对应一个默认Context，默认Context无需显式调用`acl.rt.destroy_context`接口释放。
@@ -49,7 +49,7 @@
 
 关键接口的说明如下：
 
-释放运行时资源时，需按顺序依次释放：Stream、Device。
+释放运行时资源时，需依次释放：Stream、Device。
 
 1. 若调用`acl.rt.create_stream`接口显式创建Stream，需调用`acl.rt.destroy_stream`接口释放Stream；否则，无需调用acl.rt.destroy\_stream接口。
 2. 调用`acl.rt.reset_device`接口释放Device上的资源，同时该接口也会隐式释放默认Context、默认Stream，无需额外单独释放默认Context、默认Stream。
