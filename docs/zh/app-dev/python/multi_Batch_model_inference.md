@@ -33,7 +33,8 @@ for i in range(len(files_list)):
         # 申请Device上的内存。
         p_batch_dst, ret = acl.rt.malloc(model_input_size, ACL_MEM_MALLOC_NORMAL_ONLY)
 
-    # TODO: 从某个目录下读入文件，计算文件大小file_size。
+    # 从某个目录下读入文件，计算文件大小file_size。
+    file_size = len(file_data)
 
     # 根据文件大小，申请Host上的内存，存放文件数据。
     p_img_buf, ret = acl.rt.malloc_host(file_size)
@@ -48,14 +49,14 @@ for i in range(len(files_list)):
     cnt += 1
     # 每8Batch的输入数据送给模型进行推理。
     if cnt % batch_size == 0:
-        # TODO: 创建aclmdlDataset、aclDataBuffer类型的数据，用于描述模型的输入、输出数据。
-        # TODO: 调用acl.mdl.execute接口执行模型推理。
-        # TODO: 推理结束后，调用acl.rt.free接口释放Device上的内存。
+        # 创建aclmdlDataset、aclDataBuffer类型的数据，用于描述模型的输入、输出数据。
+        # 调用acl.mdl.execute接口执行模型推理。
+        # 推理结束后，调用acl.rt.free接口释放Device上的内存。
 
 # 如果最后循环遍历所有的输入数据后，仍不满足多Batch的要求，则直接将剩余数据作为模型推理的输入。
 if cnt % batch_size != 0:
-    # TODO: 创建aclmdlDataset、aclDataBuffer类型的数据，用于描述模型的输入、输出数据。
-    # TODO: 调用acl.mdl.execute接口执行模型推理。
-    # TODO: 推理结束后，调用acl.rt.free接口释放Device上的内存。
+    # 创建aclmdlDataset、aclDataBuffer类型的数据，用于描述模型的输入、输出数据。
+    # 调用acl.mdl.execute接口执行模型推理。
+    # 推理结束后，调用acl.rt.free接口释放Device上的内存。
 # ......
 ```
