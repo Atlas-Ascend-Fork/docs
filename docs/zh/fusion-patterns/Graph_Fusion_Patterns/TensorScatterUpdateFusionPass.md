@@ -14,7 +14,7 @@
 <!-- npu="950" id3 -->
 Ascend 950PR&950DT系列产品场景下，还存在如下使用约束。
 
-- 由于ScatterNdUpdate算子aicore实现支持的数据类型为：int64、int8、float32、float16、bfloat16和bool。因此融合成功后，只有这六种数据类型执行aicore，其他类型执行aicpu。
+- 由于ScatterNdUpdate算子AI Core实现支持的数据类型为：int64、int8、float32、float16、bfloat16和bool。因此融合成功后，只有这六种数据类型执行AI Core，其他类型执行AI CPU。
 - String和complex128类型在tensormove/ScatterNdUpdate上不支持时，该融合规则不生效。
 
 <!-- end id3 -->

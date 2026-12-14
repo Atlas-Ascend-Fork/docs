@@ -2,7 +2,7 @@
 
 ## 融合模式
 
-在RealDiv算子的第二个输入的数据类型为scalar时，该融合规则会将其转换为调用Muls算子，且第二个输入变为原输入的倒数。
+在RealDiv算子的第二个输入的数据类型为scalar时，该融合规则会将其转换为Muls算子，且第二个输入变为原输入的倒数。
 
 ![](../figures/RealDiv2MulsFusionPass_1.png)
 

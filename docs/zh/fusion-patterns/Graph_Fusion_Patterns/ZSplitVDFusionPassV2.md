@@ -2,7 +2,7 @@
 
 ## 融合模式
 
-该融合模式用在SplitV的size\_splits和split\_dim为常量时，将其融合成SplitVD，同时删除了size\_splits和split\_dim节点，将其变成SplitVD的属性，用于提升算子性能。
+该融合模式用在SplitV的size\_splits和split\_dim为常量时，将其融合成SplitVD，同时删除size\_splits和split\_dim节点，将其变成SplitVD的属性，用于提升算子性能。
 
 ![](../figures/ZSplitVDFusionPassV2_1.png)
 

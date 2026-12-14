@@ -19,12 +19,12 @@
 - 仅支持动态场景。
 - Elemwise1必须有且数量为1。
 - CommReduce必须有且数量为1。
-- Elemwise2、Elemwise3数量可无，最多分别不超过5个。
+- Elemwise2、Elemwise3数量可无，分别不超过5个。
 - Elemwise2、Elemwise3不支持为多输入节点。
 
 **模式二的约束如下：**
 
 - 仅支持动态场景。
 - CommReduce必须有且数量为1。
-- Elemwise4数量至少含有一个，最多不超过5。
+- Elemwise4数量至少含有一个，不超过5。
 - Elemwise4不能为多输入节点。

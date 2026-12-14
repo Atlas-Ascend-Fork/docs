@@ -2,7 +2,7 @@
 
 ## 融合模式
 
-该融合将符合图融合pattern的Pad算子，在输入paddings为const节点时，将图中的Pad算子改为PadD算子，并将输入转换为属性。
+该融合将符合图融合pattern的Pad算子，在输入paddings为const节点时，改为PadD算子，并将输入转换为属性。
 
 ![](../figures/PadFusionPass_1.png)
 

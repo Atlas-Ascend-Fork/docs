@@ -2,7 +2,7 @@
 
 ## 融合模式
 
-将符合如下模式中的Mul，Add，Reshape，Softmax融合成MaskedSoftmaxWithRelPosBias算子。
+将符合如下模式的Mul，Add，Reshape，Softmax融合成MaskedSoftmaxWithRelPosBias算子。
 
 **模式一：**
 

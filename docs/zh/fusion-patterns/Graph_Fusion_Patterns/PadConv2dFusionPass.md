@@ -20,7 +20,7 @@
 - 不支持Pad/PadV3算子连接多个Conv2D结构，融合前的结构的第一个节点仅与后一个节点连接，不会连接多个节点，如pad输出仅给一个Conv2D节点，不会给其他节点。
 - 不支持paddings值<0。
 - PadV3算子只支持mode为constant且constant\_values为0（dtype为fp32）的场景下进行融合。
-- Pad/PadV3算子N/C维度pad只支持为0，支持在Conv2D的H/W维度补pad，融合后的pad大小要在\[0, 255\]区间内，融合后的pad\_top和pad\_bottom均小于kernel\_h。
+- Pad/PadV3算子N/C维度pad只支持0，支持在Conv2D的H/W维度补pad，融合后的pad大小要在\[0, 255\]区间内，融合后的pad\_top和pad\_bottom均小于kernel\_h。
 
 ## 支持的型号
 
