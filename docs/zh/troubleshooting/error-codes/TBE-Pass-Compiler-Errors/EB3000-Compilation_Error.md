@@ -11,7 +11,7 @@ Memory allocation check failed. Reason: %s
 报错示例如下：
 
 ```text
-Memory allocation check failed. Reason: %s
+Memory allocation check failed. Reason: Invaild input stride: negative stride detected.
 ```
 
 ## 可能原因

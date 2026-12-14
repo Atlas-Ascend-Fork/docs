@@ -11,7 +11,7 @@ Failed to compile the operator. Reason:%s, %s
 Error example:
 
 ```text
-Failed to compile the operator. Reason:%s, %s
+Failed to compile the operator. Reason: The axis argument of compute_align must be a root IterVar, but a leaf IterVar was provided.
 ```
 
 ## Possible Cause

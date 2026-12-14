@@ -11,7 +11,7 @@ Compiler Error check failed. Reason: %s
 Error example:
 
 ```text
-Compiler Error check failed. Reason: %s
+Compiler Error check failed. Reason: list index out of range.
 ```
 
 ## Possible Cause

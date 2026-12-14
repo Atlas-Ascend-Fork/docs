@@ -11,7 +11,7 @@ Insn check failed. Reason: %s
 Error example:
 
 ```text
-Insn check failed. Reason: %s
+Insn check failed. Reason: intrinsic rule must always return vaild Expr.
 ```
 
 ## Possible Cause
