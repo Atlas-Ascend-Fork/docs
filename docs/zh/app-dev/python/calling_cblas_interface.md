@@ -16,6 +16,8 @@
 
 本章以`acl.blas.gemm_ex`接口为例，该示例中矩阵乘的计算公式为：C = αAB + βC，表示矩阵A和矩阵B相乘后得到矩阵C，α和β表示乘积的系数。
 
+α和β的标量类型应与矩阵C一致。
+
 调用接口后，需增加异常处理的分支，并记录报错日志、提示日志，此处不一一列举。以下是关键步骤的代码示例，不可以直接拷贝运行，仅供参考。
 
 ```python
@@ -39,7 +41,7 @@ device_id = 0
 ret = acl.rt.set_device(device_id)
 
 # 4.申请内存。
-# 4.1 申请Device上的内存存放执行算子的输入数据。
+# 4.1 申请Device上的内存存放矩阵A、B和C。
 # 对于该矩阵乘示例，size_a表示矩阵A数据的大小，size_b表示矩阵B数据的大小，size_c表示矩阵C数据的大小。
 in_dtype, out_dtype = 1, 1
 size_a = m * k * acl.data_type_size(in_dtype)
@@ -56,10 +58,12 @@ host_matrix_b, ret = acl.rt.malloc_host(size_b)
 host_matrix_c, ret = acl.rt.malloc_host(size_c)
 
 # 5.准备输入数据。
-# 从文件读入到host_matrix_a和host_matrix_b中。
-# 对于该矩阵乘示例，将矩阵A和矩阵B的数据从Host复制到Device。
+# 从文件读取矩阵A和B，分别写入host_matrix_a和host_matrix_b，再将它们从Host复制到Device。
 ret = acl.rt.memcpy(dev_matrix_a, size_a, host_matrix_a, size_a, ACL_MEMCPY_HOST_TO_DEVICE)
 ret = acl.rt.memcpy(dev_matrix_b, size_b, host_matrix_b, size_b, ACL_MEMCPY_HOST_TO_DEVICE)
+# β非零时，如果矩阵C的初值在Host上，先将其读入host_matrix_c，再执行以下拷贝。
+# β为0时，Device侧仍需为矩阵C分配输出内存，可跳过以下拷贝。
+ret = acl.rt.memcpy(dev_matrix_c, size_c, host_matrix_c, size_c, ACL_MEMCPY_HOST_TO_DEVICE)
 
 # 6.执行单算子。
 stream, ret = acl.rt.create_stream()
@@ -68,7 +72,7 @@ ret = acl.blas.gemm_ex(ACL_TRANS_N, ACL_TRANS_N, ACL_TRANS_N, m, n, k, dev_alpha
 # 调用acl.rt.synchronize_stream接口阻塞Host运行，直到指定Stream中的所有任务都完成。
 ret = acl.rt.synchronize_stream(stream)
 
-# 7.将算子的输出数据从Device复制到Host。
+# 7.无论β是否为0，Stream同步完成后都可将矩阵C的计算结果从Device复制到Host。
 ret = acl.rt.memcpy(host_matrix_c, size_c, dev_matrix_c, size_c, ACL_MEMCPY_DEVICE_TO_HOST)
 
 # 8.释放运行时资源。
