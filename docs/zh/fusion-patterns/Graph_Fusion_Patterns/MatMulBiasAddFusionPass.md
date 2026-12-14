@@ -12,7 +12,7 @@
 
 ## 使用约束
 
-- add算子的两个输入必须得有一个的维度为1。
+- add算子的两个输入中，必须有一个输入的维度为1。
 - bias的数值大小与MatMul或MatMulV2/BatchMatMul/BatchMatMulV2输出的倒数第一维的数值大小保持一致。
 - MatMul/MatMulV2的输出维度为2。
 - 不支持broadcast。（broadcast是让两个shape不同的Tensor自动扩展成相同的shape，从而可以进行元素级的运算。broadcast的规则是从右往左检查两个Tensor的shape。如果某一边的维度是 1，那么它会自动扩展为与另一边相同。）
