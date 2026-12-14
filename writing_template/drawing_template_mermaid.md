@@ -8,7 +8,7 @@
     "lineColor": "#686D75",
     "edgeStrokeWidth": "1px",
     "fontSize": "14px",
-    "fontFamily": "HarmonyOS Sans, sans-serif"
+    "fontFamily": "HarmonyOS Sans SC, sans-serif"
   },
   "flowchart": { "padding": 6, "htmlLabels": true, "useMaxWidth": false, "rankSpacing": 24, "nodeSpacing": 24 }
 }}%%
@@ -21,7 +21,7 @@ flowchart TD
     E["<div style='width:148px;display:flex;align-items:center;justify-content:center'>流程5</div>"]:::blue
     End(("<div style='width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#ffffff'>结束</div>")):::circle
 
-    classDef blue   fill:#C2D5FE,stroke-width:0,rx:4px,ry:4px;
+    classDef blue   fill:#C2D5FE,stroke-width:0,rx:4px,ry:4px,color:#202329;
     classDef circle fill:#686D75,stroke-width:0,color:#ffffff;
 
     Start --> A --> B --> C --> D --> E --> End
@@ -36,7 +36,7 @@ flowchart TD
     "lineColor": "#686D75",
     "edgeStrokeWidth": "1px",
     "fontSize": "14px",
-    "fontFamily": "HarmonyOS Sans, sans-serif"
+    "fontFamily": "HarmonyOS Sans SC, sans-serif"
   },
   "flowchart": { "padding": 6, "htmlLabels": true, "useMaxWidth": false, "rankSpacing": 24, "nodeSpacing": 24 }
 }}%%
@@ -47,7 +47,7 @@ flowchart LR
     D["<div style='width:148px;display:flex;align-items:center;justify-content:center'>流程4</div>"]:::blue
     E["<div style='width:148px;display:flex;align-items:center;justify-content:center'>流程5</div>"]:::blue
 
-    classDef blue   fill:#C2D5FE,stroke-width:0,rx:4px,ry:4px;
+    classDef blue   fill:#C2D5FE,stroke-width:0,rx:4px,ry:4px,color:#202329;
 
     A --> B --> C --> D --> E
 
@@ -68,10 +68,11 @@ flowchart LR
     "actorBkg": "#C2D5FE",
     "actorBorder": "#C2D5FE",
     "actorLineColor": "#686D75",
+    "actorTextColor": "#202329",
     "activationBkgColor": "#C2D5FE",
     "activationBorderColor": "#C2D5FE",
     "signalColor": "#686D75",
-    "fontFamily": "HarmonyOS Sans, sans-serif",
+    "fontFamily": "HarmonyOS Sans SC, sans-serif",
     "fontSize": "14px"
   }
 }}%%
@@ -89,14 +90,22 @@ sequenceDiagram
 
 ## 时序图-不带激活条（遵从图形规范）
 
+<style>
+.mermaid .actor-line {
+  stroke-width: 0.75px;
+  stroke-dasharray: 5 5;
+}
+</style>
+
 ```mermaid
 %%{init: {
   "themeVariables": {
     "actorBkg": "#C2D5FE",
     "actorBorder": "#C2D5FE",
     "actorLineColor": "#686D75",
+    "actorTextColor": "#202329",
     "signalColor": "#686D75",
-    "fontFamily": "HarmonyOS Sans, sans-serif",
+    "fontFamily": "HarmonyOS Sans SC, sans-serif",
     "fontSize": "14px"
   }
 }}%%

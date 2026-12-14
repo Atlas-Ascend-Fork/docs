@@ -5,6 +5,7 @@
 | 时间 | 变更说明 |
 | -------- | --------------------------- |
 | 2026-11-12 | 新增绘图规范，涵盖字体、绘图色彩、线条与箭头、图形节点以及层级嵌套等绘图要求。 |
+| 2026-12-14 | 字体由HarmonyOS Sans调整为HarmonyOS Sans SC，同步更新绘图模板。 |
 
 ## 概述
 
@@ -19,7 +20,7 @@
 
 - 字体字号
 
-  中、英文统一使用HarmonyOS Sans字体，[《HarmonyOS Sans字体》下载地址](https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/font-0000001828772001)。  
+  中、英文统一使用HarmonyOS Sans SC字体，[《HarmonyOS Sans SC字体》下载地址](https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/font-0000001828772001)。  
   一般文本，如注释文本、框图中的文本等，14px。  
   突出文本，如网络结构图中需要突出的内容，16px。  
   字号下限，需要缩小字号才能放下的情况，不能小于10px。
