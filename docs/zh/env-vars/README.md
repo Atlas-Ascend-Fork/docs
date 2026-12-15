@@ -7,7 +7,7 @@
   - [ASCEND_WORK_PATH](./ASCEND_WORK_PATH.md)
   - [ASCEND_CUSTOM_OPP_PATH](./ASCEND_CUSTOM_OPP_PATH.md)
   - [CANN_KNOWLEDGE_BANK_PROCESS_NUM](./CANN_KNOWLEDGE_BANK_PROCESS_NUM.md)
-<!-- npu="950,A3,910b,910,310p,310b" id5 -->
+<!-- npu="960,950,A3,910b,910,310p,310b" id5 -->
 - [资源配置](./_dump_resource_config.md)
   <!-- npu="950,A3,910b,910,310p,310b" id4 -->
   - [ASCEND_RT_VISIBLE_DEVICES](https://gitcode.com/cann/runtime/blob/master/docs/zh/env_vars/ASCEND_RT_VISIBLE_DEVICES.md)
@@ -21,6 +21,9 @@
   <!-- npu="950" id13 -->
   - [CANN_RT_ENABLE_CUSTOM_AICPU_KERNEL_SYSTEM_PRIVILEGE](https://gitcode.com/cann/runtime/blob/master/docs/zh/env_vars/CANN_RT_ENABLE_CUSTOM_AICPU_KERNEL_SYSTEM_PRIVILEGE.md)
   <!-- end id13 -->
+  <!-- npu="960" id14 -->
+  - [ASCEND_OP_COMPATIBILITY_MODE](https://gitcode.com/cann/runtime/blob/master/docs/zh/env_vars/ASCEND_OP_COMPATIBILITY_MODE.md)
+  <!-- end id14 -->
   <!-- npu="910b" id2 -->
   - [RESOURCE_CONFIG_PATH](./RESOURCE_CONFIG_PATH.md)
   <!-- end id2 -->
