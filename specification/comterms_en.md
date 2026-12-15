@@ -16,7 +16,7 @@ This document lists the paths of product documents under the CANN organization a
 - [Ascend C Operator Development Guide](https://gitcode.com/cann/asc-devkit/blob/master/docs/en/guide/index.md)
 - [PyPTO Operator Development Guide](https://gitcode.com/cann/pypto/blob/master/docs/en/guide/index_hiascend.md)
 - [Communication Operator Development Guide](https://gitcode.com/cann/hcomm/blob/master/docs/en/comm_op_dev_guide/README.md)
-- [Application Development Guide](https://gitcode.com/cann/docs/blob/master/docs/zh/app-dev/README.md)
+- [Application Development Guide](https://gitcode.com/cann/docs/blob/master/docs/en/app-dev/README.md)
 - [Graph Development Guide](https://gitcode.com/cann/ge/blob/master/docs/en/user_guides/graph_dev/README.md)
 
 ## API Reference
