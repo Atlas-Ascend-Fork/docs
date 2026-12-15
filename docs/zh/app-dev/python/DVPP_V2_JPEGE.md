@@ -130,8 +130,7 @@ ret = acl.himpi.venc_send_frame(channel_id, frame, 0)
 fd = acl.himpi.venc_get_fd(channel_id)
 epoll_fd, ret = acl.himpi.sys_create_epoll(10)
 
-event['data'] = fd
-event['events'] = HI_DVPP_EPOLL_IN
+event = {'data': fd, 'events': HI_DVPP_EPOLL_IN}
 ret = acl.himpi.sys_ctl_epoll(epoll_fd, HI_DVPP_EPOLL_CTL_ADD, fd, event)
 
 # 编码完成前，会超时阻塞在这里，一旦完成，才会往下执行。
