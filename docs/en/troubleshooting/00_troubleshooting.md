@@ -161,6 +161,7 @@
   - [FE Errors<a name="sub_menu"></a>](https://gitcode.com/cann/runtime/blob/master/docs/en/error_code_ref/FE-Errors/FE-Errors.md)
   - [AI CPU Errors<a name="sub_menu"></a>](error-codes/AI-CPU-Errors/AI-CPU-Errors.md)
   - [TEFusion Errors<a name="sub_menu"></a>](https://gitcode.com/cann/runtime/blob/master/docs/en/error_code_ref/TEfusion-Errors/TEFusion-Errors.md)
+  - [TBE Pass Compiler Errors<a name="sub_menu"></a>](error-codes/TBE-Pass-Compiler-Errors/TBE-Pass-Compiler-Errors.md)
   - [RTS Errors<a name="sub_menu"></a>](https://gitcode.com/cann/runtime/blob/master/docs/en/error_code_ref/RTS-Errors/RTS-Errors.md)
   - [ACL Errors<a name="sub_menu"></a>](https://gitcode.com/cann/runtime/blob/master/docs/en/error_code_ref/ACL-Errors/ACL-Errors.md)
   - [HCCL Errors<a name="sub_menu"></a>](https://gitcode.com/cann/hcomm/blob/master/docs/en/error_codes/README.md)
