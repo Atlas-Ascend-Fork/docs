@@ -72,7 +72,7 @@ int  ModelSetDynamicAIPP()
     ret = aclmdlSetAIPPDtcPixelMean(aippDynamicSet, 0, 0, 0, 0, 0);
     ret = aclmdlSetAIPPDtcPixelMin(aippDynamicSet, 0, 0, 0, 0, 0);
     ret = aclmdlSetAIPPPixelVarReci(aippDynamicSet, 1.0, 1.0, 1.0, 1.0, 0);
-    ret = aclmdlSetAIPPCropParams(aippDynamicSet, 1, 2, 2, 224, 224, 0);
+    ret = aclmdlSetAIPPCropParams(aippDynamicSet, 1, 2, 0, 224, 224, 0);
     ret = aclmdlSetInputAIPP(modelId_, input_, index, aippDynamicSet);
     ret = aclmdlDestroyAIPP(aippDynamicSet);
         

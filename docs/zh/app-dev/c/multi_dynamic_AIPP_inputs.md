@@ -33,7 +33,7 @@ int  ModelSetDynamicAIPP()
         size_t dynamicAttachedDataIndex;
         ret = aclmdlGetAippType(modelId_, index, &aippType, &dynamicAttachedDataIndex);
         if (aippType == ACL_DATA_WITH_DYNAMIC_AIPP) {
-            dataNeedDynamicAipp.push_back(dynamicAttachedDataIndex);
+            dataNeedDynamicAipp.push_back(index);
         }
     }
 
@@ -51,7 +51,7 @@ int  ModelSetDynamicAIPP()
     ret = aclmdlSetAIPPDtcPixelMean(aippDynamicSet1, 0, 0, 0, 0, 0);
     ret = aclmdlSetAIPPDtcPixelMin(aippDynamicSet1, 0, 0, 0, 0, 0);
     ret = aclmdlSetAIPPPixelVarReci(aippDynamicSet1, 1.0, 1.0, 1.0, 1.0, 0);
-    ret = aclmdlSetAIPPCropParams(aippDynamicSet1, 1, 2, 2, 224, 224, 0);
+    ret = aclmdlSetAIPPCropParams(aippDynamicSet1, 1, 2, 0, 224, 224, 0);
     // 设置模型推理时的动态aipp参数值
     ret = aclmdlSetAIPPByInputIndex(modelId_, input_, dataNeedDynamicAipp[0], aippDynamicSet1);
     ret = aclmdlDestroyAIPP(aippDynamicSet1);

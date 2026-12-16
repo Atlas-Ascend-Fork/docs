@@ -8,7 +8,7 @@
 aclError NormalFloatAsync(
     float mean, float stddev, uint64_t seed, uint64_t num, void *counterDevAddr, void *devOutput, aclrtStream stream)
 {
-    aclrtRandomNumTaskInfo taskInfo = {};
+    aclrtRandomNumTaskInfo taskInfo = {0};
     taskInfo.dataType = ACL_FLOAT;
     taskInfo.randomNumFuncParaInfo.funcType = ACL_RT_RANDOM_NUM_FUNC_TYPE_NORMAL_DIS;
     taskInfo.randomParaAddr = NULL;

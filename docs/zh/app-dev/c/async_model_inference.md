@@ -148,7 +148,7 @@ for (uint32_t cnt = 0; cnt < g_executeTimes; ++cnt) {
         }
         (*dataMap)[input] = output;
         callbackCnt++;
-        if ((callbackCnt % g_callbackInterval) == 0) {
+        if ((callbackCnt % g_callbackInterval) == 0 || cnt + 1 == g_executeTimes) {
             // 在Stream的任务队列中增加一个需要执行的回调函数
             ret = aclrtLaunchCallback(CallBackFunc, (void *)dataMap, ACL_CALLBACK_BLOCK, stream_);
             if (ret != ACL_SUCCESS) {
