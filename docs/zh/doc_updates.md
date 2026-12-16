@@ -34,9 +34,9 @@
     </tr>
     <tr>
       <td style="font-size:14px">3</td>
-      <td style="font-size:14px">xxx</td>
-      <td style="font-size:14px">xxx</td>
-      <td style="white-space: nowrap; font-size:14px">xxx</td>
+      <td style="font-size:14px">重构op_common接口章节</td>
+      <td style="font-size:14px">op_common模块新增特性后，原有接口分类不再适用。现将math、platform、infershape三个子章节合入op_host章节，并新增op_graph接口章节。</td>
+      <td style="white-space: nowrap; font-size:14px"><a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/API/aolapi/docs/zh/ops-lib/introduction.md">算子库API</a></td>
     </tr>
     <tr>
       <td style="font-size:14px">4</td>
