@@ -58,7 +58,7 @@ aclmdlBundleInitFromFile("./bundle.om", var_p, variableWeightSize, &bundle_id);
 
 // 5. 根据索引按需加载图
 uint32_t infer_id= 0;
-// 如果系统内部申请，则aclmdlBundleLoadModelWithMem(bundle_id, 0, nullptr, 0, nullptr, 0, &init_id);
+// 如果系统内部申请推理图内存，则用 aclmdlBundleLoadModelWithMem(bundle_id, 0, nullptr, 0, nullptr, 0, &infer_id) 替换下一行。
 aclmdlBundleLoadModelWithMem(bundle_id, 0, inferWorkPtr, inferWorkSize,inferConstWeightPtr, inferConstWeightSize, &infer_id);
 uint32_t init_id= 0;
 aclmdlBundleLoadModelWithMem(bundle_id, 1, nullptr, 0, nullptr, 0, &init_id);
