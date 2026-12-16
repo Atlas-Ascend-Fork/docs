@@ -116,7 +116,7 @@ ret = acl.himpi.venc_set_mod_param(param)
 
 # 6.创建通道。
 channel_id = 0
-venc_attr = {'type': HI_VENC_MOD_H265, 'profile': 0,
+venc_attr = {'type': HI_PT_H265, 'profile': 0,
              'max_pic_width': 128, 'pic_width': 128,
              'max_pic_height': 128, 'pic_height': 128,
              'buf_size': 1024 * 1024 * 2, 'is_by_frame': 1}
