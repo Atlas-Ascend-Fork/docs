@@ -14,7 +14,7 @@
 
 静态Kernel编译的优势如下：
 
-- 编译时已知所有tensor的大小，存储空间利用率高。
+- 编译时已知所有Tensor的大小，存储空间利用率高。
 - 编译时可以针对实际的shape大小做针对性优化。
 - AI处理器擅长并行指令运行，不擅长逻辑计算，如果有太多的Scalar操作可能会打断并行指令的运行，从而导致性能下降。静态编译可以在编译时完成标量的计算，一定程度上可以提升性能。
 - 编译工具在编译时知道确切的操作数据大小，不会额外插入同步，不会导致并行执行多个指令变成串行执行，一定程度上可以提升性能。
@@ -37,7 +37,7 @@
 
 ## 整体流程
 
-**图 1**  使用静态Kernel提升性能的原理图
+**图1** 使用静态Kernel提升性能的原理图
 
 ![使用静态Kernel提升性能的原理图](../figures/staticKernel_flowchart.png "使用静态Kernel提升性能的原理图")
 
@@ -47,8 +47,8 @@
 
     算子调优前，需要先获取网络模型中的算子信息。
 
-    - **方式1**：若采用PyTorch的Python接口编程，通过Ascend PyTorch Profiler接口Dump算子json文件。
-    - **方式2**：若采用acl接口，直接调用aclopStartDumpArgs和aclopStopDumpArgs接口Dump算子json文件。
+    - **方式1**：若采用PyTorch的Python接口编程，通过Ascend PyTorch Profiler接口Dump算子JSON文件。
+    - **方式2**：若采用acl接口，直接调用aclopStartDumpArgs和aclopStopDumpArgs接口Dump算子JSON文件。
 
 2. 编译静态Kernel包。
 

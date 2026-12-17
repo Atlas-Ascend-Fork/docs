@@ -4,7 +4,7 @@
 
     算子调优前，需要先获取模型中算子信息统计文件（\*.json），包括算子的shape、dtype、format等信息。目前支持两种方式Dump算子信息统计文件，请根据实际情况选择合适的方式。
 
-    - **使用PyTorch的Python接口编程时**，可通过Ascend PyTorch Profiler接口dump算子信息统计文件，具体介绍参见《[性能调优工具](https://hiascend.com/document/redirect/CannCommunityToolProfiling)》中“性能数据其他采集方式 \> Ascend PyTorch Profiler”。
+    - **使用PyTorch的Python接口编程时**，可通过Ascend PyTorch Profiler接口Dump算子信息统计文件，具体介绍参见《[性能调优工具](https://hiascend.com/document/redirect/CannCommunityToolProfiling)》中“性能数据其他采集方式 \> Ascend PyTorch Profiler”。
 
         1. 在训练前，开启扩展参数experimental\_config中“算子信息统计功能”，即参数**record\_op\_args**置为True。
 

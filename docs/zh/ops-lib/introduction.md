@@ -24,7 +24,7 @@ CANN内置算子的源码已在GitCode [CANN>算子库](https://gitcode.com/cann
 - **RAS库**：安全维测类算子（Reliability, Availability and Serviceability），提供可靠性、可用性和可维护性等能力，包含安全、加密以及维测相关算子。
 - **Opbase库**：所有算子库依赖的基础框架库，提供基础调度能力（如aclTensor创建/释放、workspace复用等）和公共依赖能力。
 
-**图 1**  算子库架构图 <a id="fig1"></a>
+**图1** 算子库架构图 <a id="fig1"></a>
 
 ![算子库架构图](figures/ops_lib_architecture.png "算子库架构图")
 
@@ -50,7 +50,7 @@ CANN算子支持如下调用方式，请根据实际情况选择。
 - **PyTorch API**：针对非PyTorch原生但常见的算子（例如神经网络、大模型类算子），提供了一套兼容PyTorch原生风格的torch\_extension API。该API借助JIT机制（torch.utils.cpp\_extension.load）在首次调用时即时编译C++ Kernel Wrapper，将PyTorch函数桥接到aclnn API。同时，它还通过GE Converter支持TorchAir图模式。
 - **Ascend IR**（Intermediate Representation）：以构图方式实现算子调用，通过GE（Graph Engine）图引擎将主流AI框架算子统一转换为Ascend IR定义，实现计算图在AI处理器上加速执行。图模式调用原理参见《[图开发指南](https://hiascend.com/document/redirect/CannCommunityGraphguide)》中“编程指南”。
 
-**图 2**  aclnn API调用流程 <a id="fig2"></a>
+**图2** aclnn API调用流程 <a id="fig2"></a>
 
 ![aclnn调用流程](figures/aclnn_call_flowchart.png "aclnn调用流程")
 
@@ -66,7 +66,7 @@ CANN算子支持如下调用方式，请根据实际情况选择。
 - <span style="display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;background:#0057D9;color:#FFF;font-size:13px">2</span> **概念理解**：通过学习[基本概念](https://gitcode.com/cann/ops-math/blob/master/docs/zh/context/basic_concept.md)熟悉算子的基础术语和关键特性（例如确定性、量化模式等）。
 - <span style="display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;background:#0057D9;color:#FFF;font-size:13px">3</span> **接口调用**：根据您的业务场景，选择合适的算子调用方式，算子或算子API可参见下表查找。
 
-    **表 1**  算子列表
+    **表1** 算子列表
 
     <table><thead>
       <tr>
@@ -95,7 +95,7 @@ CANN算子支持如下调用方式，请根据实际情况选择。
       </tr>
       <tr>
         <td><a href="https://gitcode.com/cann/ops-transformer/blob/master/docs/zh/menu_aclnn_api.md">Transformer类接口</a></td>
-        <td>大模型计算类算子对应的C API，例如FlashAttention、MC2（通算融合）、MoE（Mixture of Experts）等算子。</td>
+        <td>大模型计算类算子对应的C API，例如Flash Attention、MC2（通算融合）、MoE（Mixture-of-Experts）等算子。</td>
       </tr>
       <tr>
         <td><a href="https://gitcode.com/cann/ops-ras/blob/master/docs/zh/menu_aclnn_api.md">RAS类接口</a></td>
@@ -108,7 +108,7 @@ CANN算子支持如下调用方式，请根据实际情况选择。
       </tr>
       <tr>
         <td><a href="https://gitcode.com/cann/ops-transformer/blob/master/docs/zh/menu_torch_api.md">Transformer类接口</a></td>
-        <td>针对非PyTorch原生但常见的大模型类算子，提供PyTorch API，例如FlashAttention、MC2（通算融合）、MoE等算子。</td>
+        <td>针对非PyTorch原生但常见的大模型类算子，提供PyTorch API，例如Flash Attention、MC2（通算融合）、MoE等算子。</td>
       </tr>
       <tr>
         <td><b>Ascend IR算子原型</b></td>
@@ -130,5 +130,5 @@ CANN算子支持如下调用方式，请根据实际情况选择。
 - **V版本演进**：算子或算子API可能存在多个V版本，**请优先选择最高V版本**（高版本兼容低版本）。
 - **未支持场景**：对于文档中**未声明支持**的场景（如特定产品型号、数据类型、维度等），不推荐开发者使用，暂不能保证调用效果。
 <!-- npu="910b,910,310p" id8 -->
-- **虚拟化实例**：融合类算子暂不支持该功能。融合类算子是指由多个独立基础“小算子”（如向量Vector、矩阵Cube等）融合而成的复杂算子，其功能与多个小算子等效，而性能通常更优，例如FlashAttention算子。
+- **虚拟化实例**：融合类算子暂不支持该功能。融合类算子是指由多个独立基础“小算子”（如向量Vector、矩阵Cube等）融合而成的复杂算子，其功能与多个小算子等效，而性能通常更优，例如Flash Attention算子。
 <!-- end id8 -->

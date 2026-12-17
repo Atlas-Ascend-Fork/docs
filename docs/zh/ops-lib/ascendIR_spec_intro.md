@@ -111,7 +111,7 @@ struct TensorType {
 > **说明：**
 >
 >- 为方便描述，表格中使用的数据类型是简写形式，代表的含义：DT\_FLOAT\(f32\)、DT\_FLOAT16\(f16\)、DT\_BF16\(bf16\)、DT\_INT8\(s8\)、DT\_UINT8\(u8\)、DT\_INT16\(s16\)、DT\_UINT16\(u16\)、DT\_INT32\(s32\)、DT\_UINT32\(u32\)、DT\_INT64\(s64\)、DT\_UINT64\(u64\)、DT\_BOOL\(bool\)、DT\_COMPLEX32\(c32\)、DT\_COMPLEX64\(c64\)。
->- 当前AI Core引擎的算子精度提升暂不支持DT\_DOUBLE类型与DT\_COMPLEX128类型。示例：当Mul算子输入参数的数据类型分别为\(float32, double\)，无法提升成双double的输入走AI Core引擎，会分配到AI CPU引擎。
+>- 当前AI Core引擎的算子精度提升暂不支持DT\_DOUBLE类型与DT\_COMPLEX128类型。示例：当Mul算子输入参数的数据类型分别为\(float32, double\)，无法提升成double的输入走AI Core引擎，会分配到AI CPU引擎。
 >- 表格中表头和最左侧一列分别表示待推导的两个输入数据类型，表格对应位置表示推导出的数据类型。
 >- ×表示两种数据类型不能进行推导计算。
 
