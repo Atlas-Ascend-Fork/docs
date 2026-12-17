@@ -615,3 +615,15 @@
 <!-- npu="950" id132 -->
 - [ConcatToConcatDPrepareFusionPass](https://gitcode.com/cann/ops-math/blob/9.3.0/conversion/concat_d/docs/ConcatToConcatDPrepareFusionPass.md)
 <!-- end id132 -->
+
+<!-- npu="950" id82 -->
+- [BatchmatmulV2QuantProcessFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/matmul/batch_mat_mul_v3/docs/BatchmatmulV2QuantProcessFusionPass.md)
+<!-- end id82 -->
+
+<!-- npu="950,A3,910b" id133 -->
+- [FusedMatMulFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/matmul/fused_mat_mul/docs/FusedMatMulFusionPass.md)
+<!-- end id133 -->
+
+<!-- npu="950" id134 -->
+- [MatmulV2QuantProcessFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/matmul/mat_mul_v3/docs/MatmulV2QuantProcessFusionPass.md)
+<!-- end id134 -->
