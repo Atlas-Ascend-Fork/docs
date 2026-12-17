@@ -155,7 +155,6 @@ def venc_process(self, venc_channel_desc, input_mem, input_size, frame_config):
    # 设置为非结束帧。
     self.venc_set_frame_config(frame_config, 0, 0)
     print("[INFO] set frame config")
-    self.test_get_frame_config(frame_config)
 
     # set picture description
     dvpp_pic_desc = acl.media.dvpp_create_pic_desc()
