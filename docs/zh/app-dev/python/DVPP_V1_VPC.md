@@ -392,6 +392,7 @@ self.out_batch_pic_desc = acl.media.dvpp_create_batch_pic_desc(self.out_batch_si
 self.in_batch_pic_desc = acl.media.dvpp_create_batch_pic_desc(self.in_batch_size)
 # 3.1 指定批量抠图区域的位置、指定批量贴图区域的位置。
 # 3.2 设置输入输出图片描述:如果抠图贴图的输出图片作为模型推理的输入，则输出图片的宽高要与模型要求的宽高保持一致。
+roiList = []
 for i in range(self.in_batch_size):
     input_desc = acl.media.dvpp_get_pic_desc(self.in_batch_pic_desc, i)
     assert input_desc is not None

@@ -396,6 +396,8 @@ self.out_batch_pic_desc = acl.media.dvpp_create_batch_pic_desc(self.out_batch_si
 self.in_batch_pic_desc = acl.media.dvpp_create_batch_pic_desc(self.in_batch_size)
 # 3.1 Set the crop ROIs and paste ROIs.
 # 3.2 If the cropped and pasted output image is used as the input for model inference, the width and height of the output image must meet the requirements of the model.
+
+roiList = []
 for i in range(self.in_batch_size):
     input_desc = acl.media.dvpp_get_pic_desc(self.in_batch_pic_desc, i)
     assert input_desc is not None
