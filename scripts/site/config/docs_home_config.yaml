@@ -1,182 +1,260 @@
 # 开源文档中心首页配置文件
 # 用于管理文档分类、名称、URL及关联字段映射
+# 自适应首页（分层 Bento 布局）说明：
+# - 分类 tier 取值：featured（重点卡，2 列）/ standard（常规卡，6 列栅格自动合列与铺满）/ strip（速查通栏，5 列）
+# - important: true 时该分类渲染为通栏重点卡（忽略 tier 的列数限制，内部按 groups / itemColumns 布局）
+# - groups：通栏重点卡内部分组定义（[{id, title}]），文档通过 group 字段归属对应分组
+# - itemColumns：通栏重点卡无分组时条目列数
+# - icon 白名单：code | database | network | wifi | pulse | tool | doc | beaker | grid | book | cube | shield
+# - accent 白名单：blue | indigo | sky | emerald | purple | amber | rose | slate
+# - 文档可选字段：group（重要卡内分组归属，需与分类 groups 的 id 一致）
 
 # ============================================================
 # 首页 Banner 配置
 # ============================================================
 banner:
-  title: "CANN开源文档"
+  title: "CANN 开源文档"
   description: "CANN开源文档中心，汇聚编程指南、API参考、通信库等各类技术文档，为开发者提供一站式参考。"
 
 # ============================================================
 # 免责声明
 # ============================================================
-disclaimer: "免责声明：本站内容基于[CANN开源社区](https://gitcode.com/cann)master分支的文档自动编译生成，属于持续开发版本，可能存在缺陷，仅供预览与参考。如需稳定发布文档，请查阅[昇腾社区-CANN产品文档](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/latest/index/index.html)。"
+disclaimer: "本站内容基于[CANN开源社区](https://gitee.com/ascend/CANN)master分支的文档自动编译生成，属于持续开发版本，可能存在缺陷，仅供预览与参考。如需稳定发布文档，请查阅[昇腾社区-CANN产品文档](https://support.huawei.com/enterprise/zh/cann)。"
 
 # ============================================================
-# 文档大类定义
+# 首页底部版权信息
+# ============================================================
+footer:
+  copyright: "Copyright © 2026 Huawei Technologies Co., Ltd. All Rights Reserved."
+  copyrightZh: "版权所有 © 2026 华为技术有限公司 保留一切权利"
+
+# ============================================================
+# 文档大类定义（顺序即首页展示顺序）
 # ============================================================
 categories:
-  - id: "cat_proglang"
-    name: "编程语言"
+  - id: "cat_ops"
+    name: "算子库"
+    tier: "standard"
+    icon: "cube"
+    accent: "indigo"
 
-  - id: "cat_api"
-    name: "API参考"
-
-  - id: "cat_commib"
+  - id: "cat_comm"
     name: "通信库"
+    tier: "standard"
+    icon: "wifi"
+    accent: "sky"
 
-  - id: "cat_devtools"
+  - id: "cat_graph"
+    name: "图引擎"
+    tier: "standard"
+    icon: "network"
+    accent: "purple"
+
+  - id: "cat_programming"
+    name: "算子编程"
+    tier: "standard"
+    icon: "code"
+    accent: "blue"
+    important: true
+    groups:
+      - id: "ascendc"
+        title: "Ascend C"
+      - id: "cannbotdsl"
+        title: "CANNBot-DSL"
+      - id: "pypto"
+        title: "PyPTO"
+
+  - id: "cat_runtime"
+    name: "运行时"
+    tier: "standard"
+    icon: "pulse"
+    accent: "emerald"
+    important: true
+    itemColumns: 2
+
+  - id: "cat_tools"
     name: "调试与分析工具"
+    tier: "standard"
+    icon: "tool"
+    accent: "amber"
 
-  - id: "cat_compiler"
-    name: "编译器"
-
-  - id: "cat_ref"
+  - id: "cat_reference"
     name: "参考"
-
-  - id: "cat_others"
-    name: "更多"
+    tier: "standard"
+    icon: "doc"
+    accent: "slate"
 
 # ============================================================
 # 文档列表
 # ============================================================
 documents:
-  # ---------- 编程语言 ----------
-  - id: "doc_ascendcopdev"
-    category_id: "cat_proglang"
-    name: "Ascend C算子开发"
-    url: "https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/index.md"
-    # 相关文档
-    relations:
-      - field: "related_docs"
-        value: ["doc_ascendcapi"]
+  # ---------- 算子库 ----------
+  - id: "doc_aolapi"
+    category_id: "cat_ops"
+    name: "算子库API"
+    url: "https://gitcode.com/cann/docs/blob/master/docs/zh/ops-lib/0_README.md"
 
-  - id: "doc_pyptoopdev"
-    category_id: "cat_proglang"
-    name: "PyPTO算子开发"
-    url: "https://gitcode.com/cann/pypto/blob/master/docs/zh/guide/index_hiascend.md"
-    relations:
-      - field: "related_docs"
-        value: ["doc_pyptoapi"]
+  # ---------- 通信库 ----------
+  - id: "doc_hcclug"
+    category_id: "cat_comm"
+    name: "HCCL集合通信库"
+    url: "https://gitcode.com/cann/hccl/blob/master/docs/zh/user_guide/README.md"
 
+  - id: "doc_hixlug"
+    category_id: "cat_comm"
+    name: "HIXL单边通信库"
+    url: "https://gitcode.com/cann/hixl/blob/master/docs/zh/guide/README.md"
+
+  - id: "doc_commopdev"
+    category_id: "cat_comm"
+    name: "通信算子开发"
+    url: "https://gitcode.com/cann/hcomm/blob/master/docs/zh/comm_op_dev_guide/README.md"
+
+  # ---------- 图引擎 ----------
   - id: "doc_graphdev"
-    category_id: "cat_proglang"
+    category_id: "cat_graph"
     name: "图开发"
     url: "https://gitcode.com/cann/ge/blob/master/docs/zh/user_guides/graph_dev/README.md"
     relations:
       - field: "related_docs"
         value: ["doc_geapi"]
 
-  # ---------- API参考 ----------
-  - id: "doc_ascendcapi"
-    category_id: "cat_api"
-    name: "Ascend C API"
-    url: "https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/README.md"
-
-  - id: "doc_pyptoapi"
-    category_id: "cat_api"
-    name: "PyPTO API"
-    url: "https://gitcode.com/cann/pypto/blob/master/docs/zh/api/index_hiascend.md"
-
-  - id: "doc_aolapi"
-    category_id: "cat_api"
-    name: "算子库"
-    url: "https://gitcode.com/cann/docs/blob/master/docs/zh/ops-lib/0_README.md"
-
-  - id: "doc_runtimeapi"
-    category_id: "cat_api"
-    name: "Runtime运行时API"
-    url: "https://gitcode.com/cann/runtime/blob/master/python/docs/zh/runtime_api_ref.md"
-
   - id: "doc_geapi"
-    category_id: "cat_api"
+    category_id: "cat_graph"
     name: "GE图引擎API"
     url: "https://gitcode.com/cann/ge/blob/master/docs/zh/api/graph_engine_api/README.md"
 
-  # ---------- 通信库 ----------
-  - id: "doc_hcclug"
-    category_id: "cat_commib"
-    name: "HCCL集合通信库"
-    url: "https://gitcode.com/cann/hccl/blob/master/docs/zh/user_guide/README.md"
-
-  - id: "doc_hixlug"
-    category_id: "cat_commib"
-    name: "HIXL单边通信库"
-    url: "https://gitcode.com/cann/hixl/blob/master/docs/zh/guide/README.md"
-
-  - id: "doc_commopdev"
-    category_id: "cat_commib"
-    name: "通信算子开发"
-    url: "https://gitcode.com/cann/hcomm/blob/master/docs/zh/comm_op_dev_guide/README.md"
-
-  # ---------- 调试与分析工具 ----------
-  - id: "doc_opcompiletool"
-    category_id: "cat_devtools"
-    name: "算子编译工具"
-    url: "https://gitcode.com/cann/asc-tools/blob/master/docs/zh/operator_compilation_tool/README.md"
-
-  - id: "doc_profiling"
-    category_id: "cat_devtools"
-    name: "性能调优工具"
-    url: "https://gitcode.com/cann/oam-tools/blob/master/docs/zh/user_guide/profiling/README.md"
-
-  - id: "doc_atctool"
-    category_id: "cat_devtools"
-    name: "ATC离线模型编译工具"
-    url: "https://gitcode.com/cann/ge/blob/master/docs/zh/user_guides/atc_tools/README.md"
-
-  - id: "doc_hccltest"
-    category_id: "cat_devtools"
-    name: "HCCL性能测试工具"
-    url: "https://gitcode.com/cann/oam-tools/blob/master/docs/zh/user_guide/hccl_test/README.md"
-
-
-  # ---------- 编译器 ----------
-  - id: "doc_ptoisa"
-    category_id: "cat_compiler"
-    name: "PTO虚拟指令集"
-    url: "https://gitcode.com/cann/pto-isa/blob/master/docs/menu_ops_development_zh.md"
-
-
-  # ---------- 参考 ----------
-  - id: "doc_troubleshotting"
-    category_id: "cat_ref"
-    name: "故障处理"
-    url: "https://gitcode.com/cann/docs/blob/master/docs/zh/troubleshooting/00_troubleshooting.md"
-
-  - id: "doc_logref"
-    category_id: "cat_ref"
-    name: "日志参考"
-    url: "https://gitcode.com/cann/runtime/blob/master/docs/zh/log_ref/README.md"
-
-  - id: "doc_envvar"
-    category_id: "cat_ref"
-    name: "环境变量参考"
-    url: "https://gitcode.com/cann/docs/blob/master/docs/zh/env-vars/README.md"
-
-  - id: "doc_graphubfusion"
-    category_id: "cat_ref"
-    name: "图融合和UB融合规则参考"
-    url: "https://gitcode.com/cann/docs/blob/master/docs/zh/fusion-patterns/README.md"
-
-  - id: "doc_basicdataapi"
-    category_id: "cat_ref"
-    name: "基础数据结构和接口"
-    url: "https://gitcode.com/cann/metadef/blob/master/docs/zh/api/README.md"
-
- # ---------- 更多 ----------
-  - id: "doc_acldevg"
-    category_id: "cat_others"
-    name: "应用开发"
-    url: "https://gitcode.com/cann/docs/blob/master/docs/zh/app-dev/README.md"
-
   - id: "doc_llmdatadistdevg"
-    category_id: "cat_others"
+    category_id: "cat_graph"
     name: "LLM DataDist开发"
     url: "https://gitcode.com/cann/ge/blob/master/docs/zh/user_guides/llm_datadist/index.md"
 
   - id: "doc_dataflowdevg"
-    category_id: "cat_others"
+    category_id: "cat_graph"
     name: "DataFlow开发"
     url: "https://gitcode.com/cann/ge/blob/master/docs/zh/user_guides/dflow/index.md"
+
+  # ---------- 算子编程 ----------
+  - id: "doc_ascendcopdev"
+    category_id: "cat_programming"
+    name: "Ascend C算子开发（计算类）"
+    url: "https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/index.md"
+    group: "ascendc"
+    relations:
+      - field: "related_docs"
+        value: ["doc_ascendcapi"]
+
+  - id: "doc_ascendcapi"
+    category_id: "cat_programming"
+    name: "Ascend C API（计算类）"
+    url: "https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/README.md"
+    group: "ascendc"
+
+  - id: "doc_ascendccommdev"
+    category_id: "cat_programming"
+    name: "Ascend C算子开发（通算融合类）"
+    url: "https://gitcode.com/cann/asc-comm/blob/master/docs/zh/guide/index.md"
+    group: "ascendc"
+    relations:
+      - field: "related_docs"
+        value: ["doc_ascendccommapi"]
+
+  - id: "doc_ascendccommapi"
+    category_id: "cat_programming"
+    name: "Ascend C API（通算融合类）"
+    url: "https://gitcode.com/cann/asc-comm/blob/master/docs/zh/api/index.md"
+    group: "ascendc"
+
+  - id: "doc_cannbotdsldev"
+    category_id: "cat_programming"
+    name: "CANNBot-DSL算子开发"
+    url: "https://gitcode.com/cann/cannbot-dsl/blob/master/docs/zh/guide/README.md"
+    group: "cannbotdsl"
+    relations:
+      - field: "related_docs"
+        value: ["doc_cannbotdslapi"]
+
+  - id: "doc_cannbotdslapi"
+    category_id: "cat_programming"
+    name: "CANNBot-DSL API"
+    url: "https://gitcode.com/cann/cannbot-dsl/blob/master/docs/zh/api/README.md"
+    group: "cannbotdsl"
+
+  - id: "doc_pyptoopdev"
+    category_id: "cat_programming"
+    name: "PyPTO算子开发"
+    url: "https://gitcode.com/cann/pypto/blob/master/docs/zh/guide/index_hiascend.md"
+    group: "pypto"
+    relations:
+      - field: "related_docs"
+        value: ["doc_pyptoapi"]
+
+  - id: "doc_pyptoapi"
+    category_id: "cat_programming"
+    name: "PyPTO API"
+    url: "https://gitcode.com/cann/pypto/blob/master/docs/zh/api/index_hiascend.md"
+    group: "pypto"
+
+  - id: "doc_ptoisa"
+    category_id: "cat_programming"
+    name: "PTO虚拟指令集"
+    url: "https://gitcode.com/cann/pto-isa/blob/master/docs/zh/menu_ops_development.md"
+    group: "pypto"
+
+  # ---------- 运行时 ----------
+  - id: "doc_acldevg"
+    category_id: "cat_runtime"
+    name: "应用开发"
+    url: "https://gitcode.com/cann/docs/blob/master/docs/zh/app-dev/README.md"
+
+  - id: "doc_runtimeapi"
+    category_id: "cat_runtime"
+    name: "Runtime运行时API"
+    url: "https://gitcode.com/cann/runtime/blob/master/python/docs/zh/runtime_api_ref.md"
+
+  # ---------- 调试与分析工具 ----------
+  - id: "doc_opcompiletool"
+    category_id: "cat_tools"
+    name: "算子编译工具"
+    url: "https://gitcode.com/cann/asc-tools/blob/master/docs/zh/operator_compilation_tool/README.md"
+
+  - id: "doc_profiling"
+    category_id: "cat_tools"
+    name: "性能调优工具"
+    url: "https://gitcode.com/cann/oam-tools/blob/master/docs/zh/user_guide/profiling/README.md"
+
+  - id: "doc_atctool"
+    category_id: "cat_tools"
+    name: "ATC离线模型编译工具"
+    url: "https://gitcode.com/cann/ge/blob/master/docs/zh/user_guides/atc_tools/README.md"
+
+  - id: "doc_hccltest"
+    category_id: "cat_tools"
+    name: "HCCL性能测试工具"
+    url: "https://gitcode.com/cann/oam-tools/blob/master/docs/zh/user_guide/hccl_test/README.md"
+
+  # ---------- 参考 ----------
+  - id: "doc_troubleshotting"
+    category_id: "cat_reference"
+    name: "故障处理"
+    url: "https://gitcode.com/cann/docs/blob/master/docs/zh/troubleshooting/00_troubleshooting.md"
+
+  - id: "doc_logref"
+    category_id: "cat_reference"
+    name: "日志参考"
+    url: "https://gitcode.com/cann/runtime/blob/master/docs/zh/log_ref/README.md"
+
+  - id: "doc_envvar"
+    category_id: "cat_reference"
+    name: "环境变量参考"
+    url: "https://gitcode.com/cann/docs/blob/master/docs/zh/env-vars/README.md"
+
+  - id: "doc_graphubfusion"
+    category_id: "cat_reference"
+    name: "图融合和UB融合规则参考"
+    url: "https://gitcode.com/cann/docs/blob/master/docs/zh/fusion-patterns/README.md"
+
+  - id: "doc_basicdataapi"
+    category_id: "cat_reference"
+    name: "基础数据结构和接口"
+    url: "https://gitcode.com/cann/metadef/blob/master/docs/zh/api/README.md"

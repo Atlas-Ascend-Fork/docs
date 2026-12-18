@@ -1,0 +1,30 @@
+{
+  "name": "cann-docs-center",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CANN 开源文档中心（VitePress），由 docs/scripts/site/config/docs_home_config.yaml 驱动",
+  "type": "module",
+  "scripts": {
+    "prep:home": "node scripts/generate-home.mjs",
+    "prep:sidebars": "node scripts/generate-sidebars.mjs",
+    "prep:sync": "node scripts/sync-repos.mjs",
+    "prep:all": "npm run prep:sync && npm run prep:sidebars && npm run prep:home",
+    "docs:dev": "npm run prep:all && vitepress dev docs",
+    "docs:build": "npm run prep:all && cross-env NODE_OPTIONS=--max-old-space-size=14336 vitepress build docs",
+    "docs:preview": "vitepress preview docs"
+  },
+  "dependencies": {
+    "vue": "^3.5.13",
+    "yaml": "^2.7.0"
+  },
+  "devDependencies": {
+    "@vueuse/core": "^12.8.2",
+    "cross-env": "^10.1.0",
+    "katex": "^0.16.11",
+    "markdown-it-mathjax3": "^4.3.2",
+    "mermaid": "11.12.2",
+    "pagefind": "^1.5.2",
+    "vitepress": "1.6.4",
+    "vitepress-plugin-pagefind": "0.4.20"
+  }
+}

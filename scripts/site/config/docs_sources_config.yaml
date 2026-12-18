@@ -17,20 +17,22 @@ special_tar_repos:
   - ops-cv
   - ops-math
   - ops-transformer
+  - ops-ras
 
 repo_dirs:
 # 打包指定目录
   runtime: [docs, python/docs]
   asc-devkit: [docs]
+  asc-comm: [docs]
   asc-tools: [docs]
   hccl: [docs]
   hcomm: [docs]
   hixl: [docs]
   pypto: [docs]
   pto-isa: [docs]
+  cannbot-dsl: [docs]
   oam-tools: [docs]
   amct: [docs]
   ge: [docs]
   metadef: [docs]
   opbase: [docs]
-  tensorflow: [docs]

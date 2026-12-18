@@ -18,6 +18,7 @@ special_tar_repos:
   - ops-cv
   - ops-math
   - ops-transformer
+  - ops-ras
 
 repo_dirs:
 # 打包指定目录
@@ -33,12 +34,12 @@ repo_dirs:
   amct: [docs, examples]
   ge: [docs, examples, inc, .claude]
   metadef: [docs, example, inc, .claude]
-  opbase: [docs, examples, include]
   pypto: [docs, examples]
   pto-isa: [docs]
   tensorflow: [docs]
-  ops-ras: [docs, examples]
   sip: [docs, example]
+  opbase: [docs, examples, include]
+  ops-ras: [examples, "**/examples"]
   ops-nn: [examples, "**/examples"]
   ops-math: [examples, "**/examples"]
   ops-cv: [examples, "**/examples"]
