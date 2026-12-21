@@ -100,12 +100,14 @@ You can select either of the following solutions based on service requirements:
         For example, add the following code to line 70 in the preceding figure to trigger stack information printing at the positions where the processes are started in  **fork**  mode.
 
         ```python
+        import os
         import traceback
         import time
         timestamp = time.time()
         timestamp_str = str(int(timestamp))
         file_name = f"stack_{timestamp_str}.txt"
-        with open("/home/{}.txt".format(file_name),"a") as f:
+        stack_path = os.path.join(os.path.expanduser("~"), file_name)
+        with open(stack_path, "a") as f:
             traceback.print_stack(file=f)
         ```
 
