@@ -269,13 +269,13 @@ include_directories(
 target_link_libraries(opapi_test PRIVATE
                       ${ASCEND_PATH}/lib64/libascendcl.so
                       ${ASCEND_PATH}/lib64/libnnopbase.so
-                      ${ASCEND_PATH}/lib64/libopapi_${ops_project}.so)
+                      ${ASCEND_PATH}/lib64/libopapi_math.so)
 
 # The executable file is located in the bin directory under the directory where the CMakeLists file resides.
 install(TARGETS opapi_test DESTINATION ${CMAKE_RUNTIME_OUTPUT_DIRECTORY})
 ```
 
-Here, **$\{ops\_project\}** indicates different types of operator libraries. Reference them as required:
+The Add operator belongs to the Math operator category, so this example links `libopapi_math.so`. For other operators, select dependencies based on their operator libraries:
 
 - Math operators: reference the corresponding **libopapi\_math.so**.
 - NN operators: reference **libopapi\_math.so** and **libopapi\_nn.so**.
@@ -286,12 +286,16 @@ When calling MC2 operator APIs, multithreading and Huawei Collective Communicati
 
 ```cmake
 # Set the library file path for linking.
-find_package(Threads REQUIRED)                        
+find_package(Threads REQUIRED)
 target_link_libraries(opapi_test PRIVATE
                       ${ASCEND_PATH}/lib64/libascendcl.so
                       ${ASCEND_PATH}/lib64/libnnopbase.so
-                      ${ASCEND_PATH}/lib64/libopapi_${ops_project}.so
+                      ${ASCEND_PATH}/lib64/libopapi_math.so
+                      ${ASCEND_PATH}/lib64/libopapi_transformer.so
+                      ${ASCEND_PATH}/lib64/libc_sec.so
+                      -Wl,--no-as-needed
                       ${ASCEND_PATH}/lib64/libhccl.so      # Collective communication library file
+                      ${ASCEND_PATH}/lib64/libhccl_fwk.so
                       ${CMAKE_THREAD_LIBS_INIT})            # Library file that multithreading depends on
 ```
 
