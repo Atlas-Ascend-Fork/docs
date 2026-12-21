@@ -14,7 +14,7 @@
 # ============================================================
 banner:
   title: "CANN 开源文档"
-  description: "CANN开源文档中心，汇聚编程指南、API参考、通信库等各类技术文档，为开发者提供一站式参考。"
+  description: "CANN开源文档中心，汇聚编程指南、API参考、算子库、通信库等技术资料，为开发者提供一站式查阅体验。"
 
 # ============================================================
 # 免责声明
@@ -137,7 +137,7 @@ documents:
   # ---------- 算子编程 ----------
   - id: "doc_ascendcopdev"
     category_id: "cat_programming"
-    name: "Ascend C算子开发（计算类）"
+    name: "Ascend C算子开发"
     url: "https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/index.md"
     group: "ascendc"
     relations:
@@ -146,23 +146,8 @@ documents:
 
   - id: "doc_ascendcapi"
     category_id: "cat_programming"
-    name: "Ascend C API（计算类）"
+    name: "Ascend C API"
     url: "https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/README.md"
-    group: "ascendc"
-
-  - id: "doc_ascendccommdev"
-    category_id: "cat_programming"
-    name: "Ascend C算子开发（通算融合类）"
-    url: "https://gitcode.com/cann/asc-comm/blob/master/docs/zh/guide/index.md"
-    group: "ascendc"
-    relations:
-      - field: "related_docs"
-        value: ["doc_ascendccommapi"]
-
-  - id: "doc_ascendccommapi"
-    category_id: "cat_programming"
-    name: "Ascend C API（通算融合类）"
-    url: "https://gitcode.com/cann/asc-comm/blob/master/docs/zh/api/index.md"
     group: "ascendc"
 
   - id: "doc_cannbotdsldev"

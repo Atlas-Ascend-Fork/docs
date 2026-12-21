@@ -681,6 +681,8 @@ export default defineConfig({
     math: true,
     // 未指定语言类型的 ``` 代码块一律按纯文本渲染（仅保留代码块阴影容器，不高亮）
     defaultHighlightLang: 'txt',
+    // 关闭标题悬停时显示的 # 锚点（仅去掉 permalink 符号，标题 id 保留）
+    anchor: { permalink: false },
     config(md) {
       installMermaidFence(md)
       md.core.ruler.before('normalize', 'cann-sanitize', (state) => {
