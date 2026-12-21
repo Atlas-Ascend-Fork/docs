@@ -126,14 +126,12 @@ ret = acl.himpi.vpc_get_process_result(channel_id, task_id, -1)
 # 6.6 If the run mode is ACL_HOST and the image data output by VPC needs to be displayed on the host, allocate the host buffer and call acl.rt.memcpy to transfer the output image data from the device to the host. If the data does not need to be displayed on the host, it can be used as the input of model inference.
 # The output image data of VPC can be directly used as the input for model inference.
 if run_mode == ACL_HOST:
-        np_output = np.zeros(output_pic.get('picture_buffer_size'), dtype=np.byte)
-
-        bytes_data = np_output.tobytes()
-        np_output_ptr = acl.util.bytes_to_ptr(bytes_data)
-        ret = acl.rt.memcpy(np_output_ptr, output_pic.get('picture_buffer_size'), output_pic.get("picture_address"),
-                            output_pic.get('picture_buffer_size'), ACL_MEMCPY_DEVICE_TO_HOST)
-        # ......
-else
+    output_size = output_pic.get('picture_buffer_size')
+    np_output = np.zeros(output_size, dtype=np.byte)
+    ret = acl.rt.memcpy(np_output.ctypes.data, output_size, output_pic.get("picture_address"),
+                        output_size, ACL_MEMCPY_DEVICE_TO_HOST)
+    # ......
+else:
     # You can directly use the output image data of VPC in the buffer specified by outputPic.picture_address.
     # ......
     pass
@@ -234,12 +232,10 @@ ret = acl.himpi.vpc_get_process_result(channel_id, task_id, -1)
 # 6.6 If the run mode is ACL_HOST and the image data output by VPC needs to be displayed on the host, allocate the host buffer and call acl.rt.memcpy to transfer the output image data from the device to the host. If the data does not need to be displayed on the host, it can be used as the input of model inference.
 # The output image data of VPC can be directly used as the input for model inference.
 if run_mode == ACL_HOST:
-    np_output = np.zeros(output_pic.get('picture_buffer_size'), dtype=np.byte)
-
-    bytes_data = np_output.tobytes()
-    np_output_ptr = acl.util.bytes_to_ptr(bytes_data)
-    ret = acl.rt.memcpy(np_output_ptr, output_pic.get('picture_buffer_size'), output_pic.get("picture_address"),
-                        output_pic.get('picture_buffer_size'), ACL_MEMCPY_DEVICE_TO_HOST)
+    output_size = output_pic.get('picture_buffer_size')
+    np_output = np.zeros(output_size, dtype=np.byte)
+    ret = acl.rt.memcpy(np_output.ctypes.data, output_size, output_pic.get("picture_address"),
+                        output_size, ACL_MEMCPY_DEVICE_TO_HOST)
     # ......
 else:
     # You can directly use the output image data of VPC in the buffer specified by outputPic.picture_address.
