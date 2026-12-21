@@ -177,6 +177,7 @@ event.events = HI_DVPP_EPOLL_IN;
 event.data = (void*)(unsigned long)(fd);
 ret = hi_mpi_sys_ctl_epoll(epollFd, HI_DVPP_EPOLL_CTL_ADD, fd, &event);
 
+hi_dvpp_epoll_event events[3];
 int32_t eventCount = 0;
 // Before encoding is complete, the process blocks here until timeout. Once encoding is complete, execution continues.
 ret = hi_mpi_sys_wait_epoll(epollFd, events, 3, 1000, &eventCount);

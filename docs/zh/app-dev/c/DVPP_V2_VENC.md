@@ -175,6 +175,7 @@ event.events = HI_DVPP_EPOLL_IN;
 event.data = (void*)(unsigned long)(fd);
 ret = hi_mpi_sys_ctl_epoll(epollFd, HI_DVPP_EPOLL_CTL_ADD, fd, &event);
 
+hi_dvpp_epoll_event events[3];
 int32_t eventCount = 0;
 // 编码完成前，会超时阻塞在这里，一旦完成，才会往下执行
 ret = hi_mpi_sys_wait_epoll(epollFd, events, 3, 1000, &eventCount);
