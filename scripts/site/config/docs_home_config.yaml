@@ -19,7 +19,7 @@ banner:
 # ============================================================
 # 免责声明
 # ============================================================
-disclaimer: "本站内容基于[CANN开源社区](https://gitee.com/ascend/CANN)master分支的文档自动编译生成，属于持续开发版本，可能存在缺陷，仅供预览与参考。如需稳定发布文档，请查阅[昇腾社区-CANN产品文档](https://support.huawei.com/enterprise/zh/cann)。"
+disclaimer: "本站内容基于[CANN开源社区](https://gitcode.com/cann)master分支的文档自动编译生成，属于持续开发版本，可能存在缺陷，仅供预览与参考。如需稳定发布文档，请查阅[昇腾社区-CANN产品文档](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/latest/index/index.html)。"
 
 # ============================================================
 # 首页底部版权信息
