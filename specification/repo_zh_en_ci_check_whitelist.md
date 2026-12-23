@@ -21,12 +21,15 @@
 | [https://gitcode.com/cann/amct](https://gitcode.com/cann/amct) | 是，已完成拦截 | **产品文档：**<br>docs<br>**skill等相关目录：**<br>.claude<br>.opencode<br>AGENTS.md<br>.agent |
 | [https://gitcode.com/cann/tensorflow](https://gitcode.com/cann/tensorflow) | 是，已完成拦截 | **无放通目录，全部拦截** |
 | [https://gitcode.com/cann/pto-isa](https://gitcode.com/cann/pto-isa) | / | / |
-| [https://gitcode.com/cann/opbase](https://gitcode.com/cann/opbase) | / | master:<br>docs<br>experimental<br>aclnn*.md<br>torchapi_*.md<br>*Pass.md |
-| [https://gitcode.com/cann/ops-cv](https://gitcode.com/cann/ops-cv) | / | 同opbase仓 |
-| [https://gitcode.com/cann/ops-math](https://gitcode.com/cann/ops-math) | / | 同opbase仓 |
-| [https://gitcode.com/cann/ops-nn](https://gitcode.com/cann/ops-nn) | / | 同opbase仓 |
-| [https://gitcode.com/cann/ops-transformer](https://gitcode.com/cann/ops-transformer) | / | 同opbase仓 |
-| [https://gitcode.com/cann/ops-ras](https://gitcode.com/cann/ops-ras) | / | 同opbase仓 |
+| [https://gitcode.com/cann/opbase](https://gitcode.com/cann/opbase)<br>[https://gitcode.com/cann/ops-cv](https://gitcode.com/cann/ops-cv) <br>[https://gitcode.com/cann/ops-math](https://gitcode.com/cann/ops-math)<br>[https://gitcode.com/cann/ops-nn](https://gitcode.com/cann/ops-nn)<br>[https://gitcode.com/cann/ops-transformer](https://gitcode.com/cann/ops-transformer) <br>[https://gitcode.com/cann/ops-ras](https://gitcode.com/cann/ops-ras) | 是，已完成拦截 | **产品文档：**<br>docs<br>aclnn*.md<br>torchapi_*.md<br>*Pass.md<br>**实验性文档：**<br>experimental |
+| [https://gitcode.com/cann/catlass](https://gitcode.com/cann/catlass) | 是，已完成拦截 | **实验性文档：**<br>experimental<br>**skill等相关目录：**<br>.agent<br>AGENTS.md<br>CLAUDE.md |
+| [https://gitcode.com/cann/sip](https://gitcode.com/cann/sip) | 是，已完成拦截 | **产品文档：**<br>docs |
+| [https://gitcode.com/cann/shmem](https://gitcode.com/cann/shmem) | 是，已完成拦截 | **skill等相关目录：**<br>.agents |
+| [https://gitcode.com/cann/ascend-transformer-boost](https://gitcode.com/cann/ascend-transformer-boost) | 是，已完成拦截 | **产品文档：**<br>docs<br>example<br>**Agent知识库：**<br>.agent |
+| [https://gitcode.com/cann/ops-gnn](https://gitcode.com/cann/ops-gnn) | 是，已完成拦截 | **实验性文档：**<br>experimental |
+| [https://gitcode.com/cann/catccos](https://gitcode.com/cann/catccos) | 是，已完成拦截 | **skill等相关目录：**<br>.agent |
+| [https://gitcode.com/cann/ops-sparse](https://gitcode.com/cann/ops-sparse) | 是，已完成拦截 | **skill等相关目录：**<br>.agent |
+| [https://gitcode.com/cann/ops-blas](https://gitcode.com/cann/ops-blas) | 是，已完成拦截 | **实验性文档：**<br>experimental<br>**skill等相关目录：**<br>.agent |
 | [https://gitcode.com/cann/docs](https://gitcode.com/cann/docs) | 暂不拦截 | / |
 | [https://gitcode.com/cann/pypto-vscode](https://gitcode.com/cann/pypto-vscode) | 是，已完成拦截 | **产品文档：**<br>docs/zh <br>AGENTS.md |
 | [https://gitcode.com/cann/asc-comm](https://gitcode.com/cann/asc-comm) | 是，已完成拦截 | **产品文档：**<br>docs/zh/api <br>docs/zh/guide <br>docs/zh/experimental <br>docs/en/api <br>docs/en/guide |
