@@ -408,6 +408,9 @@
   width: 6px;
   height: 6px;
 }
+html {
+  scrollbar-gutter: stable;
+}
 ::-webkit-scrollbar-track {
   background: transparent;
 }
@@ -849,8 +852,7 @@ html.vp-sidebar-animating .VPContent {
 }
 
 /* ============================================================
- * 内页样式（左侧导航 / 中间正文 / 右侧目录）：
- * 覆盖前半部分主题基础样式中的紫色内页样式。
+ * 内页样式（左侧导航 / 中间正文 / 右侧目录）
  * ============================================================ */
 
 /* ── 1. 内页配色变量 ── */
@@ -936,10 +938,7 @@ html.vp-sidebar-animating .VPContent {
   .VPNavBar.has-sidebar .container {
     max-width: none !important;
   }
-  .VPNavBar.has-sidebar .title {
-    padding-left: var(--cann-page-pad) !important;
-    width: calc(var(--cann-page-pad) + var(--vp-sidebar-width)) !important;
-  }
+  .VPNavBar.has-sidebar .VPNavBarTitle .title,
   .VPNavBarTitle .title {
     padding-left: 0 !important;
     width: auto !important;
@@ -948,8 +947,6 @@ html.vp-sidebar-animating .VPContent {
     padding-left: var(--cann-page-pad) !important;
     padding-right: var(--cann-page-pad) !important;
   }
-  /* 底部横线铺满整行：默认只从正文起始处开始画线，左侧侧边栏顶部区域缺线，
-     导致导航栏下边缘断开、不整齐。去掉左内边距让分隔线从最左延伸到最右。 */
   .VPNavBar.has-sidebar .divider {
     padding-left: 0 !important;
   }
@@ -986,11 +983,6 @@ html.vp-sidebar-animating .VPContent {
   border-right: 1px solid rgba(0, 0, 0, .1) !important;
 }
 
-/* VitePress 默认给分组容器 `.group` 写死宽度 `var(--vp-sidebar-width) - 64px`，
-   那是按它自带侧栏内边距（左右各 32px）计算的；本站侧栏改为「页面留白 + 导航宽」，
-   实际内容宽比该值大，导致整棵目录树右侧空出约 40px 空档——深层次级条目（如
-   make_mem_ptr）明明还有空位却被压窄换行。这里让分组铺满侧栏实际内容宽度，
-   文字即可尽量贴近右侧分隔栏，间距只留几个字母的距离。 */
 .VPSidebar .nav .group {
   width: 100% !important;
 }
@@ -1045,8 +1037,7 @@ html.vp-sidebar-animating .VPContent {
   color: var(--vp-c-text-1) !important;
 }
 
-/* 侧栏条目文字自动换行：长英文 / 下划线标识符（如 make_multi_channel_handle）
-   在窄栏内折行，激活底色铺满整块文字；拖宽导航栏、空间足够时自动恢复单行
+/* 侧栏条目文字自动换行：长英文 / 下划线标识符在窄栏内折行，激活底色铺满整块文字；拖宽导航栏、空间足够时自动恢复单行
    （随可用宽度自适应，无需 JS）。 */
 .VPSidebarItem .text {
   min-width: 0;
@@ -1264,6 +1255,10 @@ html.vp-sidebar-animating .VPContent {
   vertical-align: top;
   color: #4e5969;
   line-height: 1.6;
+  /* 长英文 / 下划线标识符（如 ffn_token_info_table_shape）在单元格内自动折行，
+     避免超出单元格宽度；配合外层 .vp-table-scroll 的 overflow-x: auto 兜底。 */
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .vp-doc td:last-child { border-right: none; }
