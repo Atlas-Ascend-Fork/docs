@@ -35,7 +35,7 @@ The Atlas 200I/500 A2 inference products also support the following functions:
 | Region management | Region | The OSD (On Screen Display) overlaid on the video and the color blocks covering the video are collectively called regions. The region management module is used to manage these region resources in a unified manner, to display specific information on the video (such as channel number and timestamp), or to fill color blocks in the video for occlusion. Currently, this function must be used together with VPSS. |
 | Image/video data processing | VPSS (Video Process Sub-System) | The VPSS module supports unified preprocessing of input images, such as denoising, deinterlacing, and cropping, and then processes each channel separately, such as resizing and adding borders. |
 | Audio data obtaining and output | AI (Audio Input) | The AI module captures audio data. |
-| AO (Audio Output) | For audio data decoded by the ADEC module, the AO module supports audio playback. |  |
+| Audio data obtaining and output | AO (Audio Output) | For audio data decoded by the ADEC module, the AO module supports audio playback. |
 | Audio data encoding and decoding | AENC (Audio Encoder) | For audio data obtained by the AI module, the AENC module supports encoding it and outputting audio streams. |
 | Audio data encoding and decoding | ADEC (Audio Decoder) | ADEC supports decoding audio streams of protocols such as G.711a and G.711u, and then plays the audio through the AO module. |
 <!-- end id2 -->
