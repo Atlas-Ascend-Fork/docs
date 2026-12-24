@@ -1,6 +1,6 @@
 # Weight Update (System-Managed Memory)
 
-<!-- md-trans-meta sourceCommit=fc161aa801bc6bad9265578932803f7e008ac561 translatedAt=2026-10-16T03:36:07.636Z pushedAt=2026-10-22T08:51:02.973Z nl=2 -->
+<!-- md-trans-meta sourceCommit=04551a91196ecbee7158c0c762e8f28b12c94c5f translatedAt=2026-12-08T03:40:09.172Z pushedAt=2026-12-22T06:40:20.858Z nl=2 -->
 
 ## API Call Process
 
@@ -8,7 +8,7 @@ For the weight update scenario, to allow users to dynamically update weights dur
 
 1. Compile and save the model based on the graph construction APIs. The model contains multiple graphs, such as the inference graph, variable initialization graph, and variable update graph.
 
-    Here, call the **aclgrphBundleBuildModel** API to compile the model and the **aclgrphBundleSaveModel** API to save the model. For details, see [Graph Development](https://hiascend.com/document/redirect/CannCommunityGraphguide).
+    Here, the aclgrphBundleBuildModel API is called to compile the model, and the aclgrphBundleSaveModel API is called to save the model. For details about the APIs, see [Graph Engine API](https://gitcode.com/cann/ge/blob/9.3.0/docs/en/api/graph_engine_api/README.md).
 
     Weight initialization is an optional step. Users determine whether to include the weight initialization graph based on the service scenario. If it is not included, the device memory required for model loading can be saved.
 

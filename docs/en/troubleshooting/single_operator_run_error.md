@@ -1,5 +1,7 @@
 # Single-operator Running Error
 
+<!-- md-trans-meta sourceCommit=53df33e8f1b2b7dc15fbbc9bd9050569c614339d translatedAt=2026-12-08T03:41:14.588Z pushedAt=2026-12-22T06:40:32.751Z nl=2 -->
+
 ## Analysis Result
 
 If the following conclusion is provided in the  **info.txt**  file, an error is reported during the running of a single operator or the pass is abnormal.
@@ -22,10 +24,10 @@ In this case, you can use the single-operator reproduction method to rectify the
     stream id    : 7
     node name    : GatherV2
     kernel name  : te_gatherv2_657cb48fa1743a43209d7bc779fe8c294760a5b09b3079a3323fdf18376fc408_1
-    flip num     :
+    flip num     : 
     kernel file  : te_gatherv2_657cb48fa1743a43209d7bc779fe8c294760a5b09b3079a3323fdf18376fc408_1.o
     json file  : te_gatherv2_657cb48fa1743a43209d7bc779fe8c294760a5b09b3079a3323fdf18376fc408_1.json
-    cce file          :
+    cce file          : 
     rts_block_dim     : 8
     driver_aicore_num : 24
     ```
@@ -47,14 +49,14 @@ In this case, you can use the single-operator reproduction method to rectify the
     start   pc   : 0x1000124080064000
     current pc   : 0x124080067d2c
     Error occurred most likely at line: 3d08
-
+    
     /home/HwHiAiUser/tf/info_20230609065654/aicerror_0_20230609065534/te_gatherv2_657cb48fa1743a43209d7bc779fe8c294760a5b09b3079a3323fdf18376fc408_1.o.txt:3d08
     te_gatherv2_657cb48fa1743a43209d7bc779fe8c294760a5b09b3079a3323fdf18376fc408_1.cce:1364
     ....../opp/built-in/op_impl/ai_core/tbe/impl/dynamic/gather_v2.py:1214
     ....../opp/built-in/op_impl/ai_core/tbe/impl/dynamic/gather_v2.py:1214
-
+    
     related instructions (error occurred before the mark *):
-
+    
     3d08: <not available>
     3d0c: <not available>
     3d10: <not available>
@@ -65,7 +67,7 @@ In this case, you can use the single-operator reproduction method to rectify the
     3d24: <not available>
     3d28: <not available>
     *   3d2c: <not available>
-
+    
     For complete instructions, please view /home/tf/info_20230609065654/aicerror_0_20230609065534/te_gatherv2_657cb48fa1743a43209d7bc779fe8c294760a5b09b3079a3323fdf18376fc408_1.o.txt
     ```
 
@@ -90,5 +92,5 @@ In the  **debug\_info.txt**  file, run the command \(as shown in the following e
 Run 'export PYTHONPATH=/usr/local/Ascend/CANN-7.3/tools/msaicerr/:$PYTHONPATH;cd /usr/local/Ascend/CANN-7.3/tools/msaicerr;python3 /home/xxxxxxx/xxx/info_xxxx/aicerror_xxxx/test_single_op.py' can test op!
 ```
 
->**NOTE:**
->You need to collect the analysis result of  **msaicerr.py**  \(all files in the  **info\__timestamp_**  directory\). If the fault cannot be located or rectified based on these files, submit an issue at  [https://gitee.com/ascend](https://gitee.com/ascend)  for help.
+>**Note:** 
+>To resolve this issue, collect the msaicerr.py tool analysis result information (all files under the **info\_ timestamp** directory). If the issue cannot be located or resolved based on these files, submit an issue via the [https://gitcode.com/cann website](https://gitcode.com/cann) for help.

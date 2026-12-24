@@ -1,10 +1,10 @@
 # VENC Video Encoding
 
-<!-- md-trans-meta sourceCommit=fc161aa801bc6bad9265578932803f7e008ac561 translatedAt=2026-10-16T02:47:48.334Z pushedAt=2026-10-23T10:00:29.232Z nl=2 -->
+<!-- md-trans-meta sourceCommit=04551a91196ecbee7158c0c762e8f28b12c94c5f translatedAt=2026-12-08T03:25:17.157Z pushedAt=2026-12-22T06:40:20.831Z nl=2 -->
 
 This section describes the API call process of VENC video encoding, and provides sample code to help you understand the process.
 
-VENC (Video Encoder) encodes images in YUV420SP format into H264/H265 video streams. For details about VENC functions and usage constraints, see [DVPP Media Acceleration Library](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/latest/API/dvpp/dvpp_03_0000.html).
+VENC (Video Encoder) encodes images in YUV420SP format into H.264/H.265 video streams. For details about the VENC function and its usage constraints, see [DVPP Media Acceleration Library](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/930/API/dvpp/dvpp_03_0000.html).
 
 ## API Call Process
 
@@ -114,11 +114,11 @@ fseek(fp, 0, SEEK_SET);
 auto fileLen = static_cast<uint32_t>(fileLenLong);
 uint32_t dataSize = fileLen;
 
-// Call aclrtGetRunMode to obtain the running mode of the software stack. If the running mode obtained by aclrtGetRunMode is ACL_HOST, use aclrtMemcpy to transfer the input image data to the device. After the data transfer is complete, release the memory in a timely manner. Otherwise, directly allocate and use the device memory.
+// Call the aclrtGetRunMode API to get the run mode of the software stack. If the run mode is ACL_HOST, use the aclrtMemcpy API to transmit the input image data to the device. After the data transmission is complete, free the memory in a timely manner. Otherwise, directly apply for and use the memory of the device.
 aclrtRunMode runMode;
 ret = aclrtGetRunMode(&runMode);
 void *dataDev = nullptr;
-if(runMode == ACL_HOST){ 
+if(runMode == ACL_HOST){
     void *dataHost = malloc(fileLen);
     size_t readSize = fread(dataHost, 1, fileLen, fp);
     ret = acldvppMalloc(&dataDev, dataSize);

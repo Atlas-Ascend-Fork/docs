@@ -1,8 +1,10 @@
 # Abnormal Termination of Applications Due to Environment Variable Access Conflicts
 
+<!-- md-trans-meta sourceCommit=53df33e8f1b2b7dc15fbbc9bd9050569c614339d translatedAt=2026-12-08T03:32:38.345Z pushedAt=2026-12-22T06:40:32.737Z nl=2 -->
+
 ## Symptom
 
-In a multi-device training scenario, multiple core dumps occur and the application terminates unexpectedly.
+In a multi-device training scenario, multiple coredumps occur, causing application abnormal termination.
 
 ## Possible Cause
 
@@ -42,7 +44,7 @@ In a multi-device training scenario, multiple core dumps occur and the applicati
 
     In this example, the training script contains the following code that sets environment variables, which actually calls the  **putenv**  function in C language. The  **putenv**  function conflicts with the  **getenv**  function used during operator compilation.
 
-    ```python
+    ```text
     os.environ["xxxxxxxxx"] = "xxxxxxxxx"
     ```
 

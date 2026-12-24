@@ -1,5 +1,5 @@
 # FAQs
 
-<!-- md-trans-meta sourceCommit=fc161aa801bc6bad9265578932803f7e008ac561 translatedAt=2026-10-16T03:06:33.201Z pushedAt=2026-10-22T01:52:03.643Z nl=2 -->
+<!-- md-trans-meta sourceCommit=04551a91196ecbee7158c0c762e8f28b12c94c5f translatedAt=2026-12-08T03:30:59.277Z pushedAt=2026-12-22T06:40:20.842Z nl=2 -->
 
-During application debugging, you may encounter issues such as runtime resource exceptions, inference errors, and operator execution errors. You can refer to the "Troubleshooting Cases" section in [Troubleshooting](https://gitcode.com/cann/docs/blob/master/docs/en/troubleshooting/00_troubleshooting.md) to view the symptom description, troubleshooting approach, and solution for typical issues.
+During application debugging, issues such as runtime resource exceptions, inference errors, and operator execution errors may be encountered. For the symptoms, locating methods, and solutions of typical issues, see the "Fault Case Collection" section in [Troubleshooting](https://gitcode.com/cann/docs/blob/9.3.0/docs/en/troubleshooting/00_troubleshooting.md).

@@ -1,10 +1,10 @@
 # Typical VPC Image Processing Functions
 
-<!-- md-trans-meta sourceCommit=fc161aa801bc6bad9265578932803f7e008ac561 translatedAt=2026-10-16T03:02:16.980Z pushedAt=2026-10-22T05:50:43.909Z nl=2 -->
+<!-- md-trans-meta sourceCommit=04551a91196ecbee7158c0c762e8f28b12c94c5f translatedAt=2026-12-08T03:29:04.121Z pushedAt=2026-12-22T06:40:20.839Z nl=2 -->
 
 This section uses cropping and resizing as examples to describe the API call process for VPC image processing, and provides sample code for the following typical functions to help you understand the call flow.
 
-Vision Preprocessing Core (VPC) is responsible for image processing and supports operations such as cropping, resizing, and format conversion on images. For details about VPC functions and usage constraints, see [DVPP Media Acceleration Library](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/latest/API/dvpp/dvpp_03_0000.html).
+Vision Preprocessing Core (VPC) is responsible for image processing and supports operations such as image cropping, scaling, and format conversion on images. For details about VPC functions and usage constraints, see [DVPP Media Acceleration Library](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/930/API/dvpp/dvpp_03_0000.html).
 
 ## Typical Function API Call Flow (Resizing as an Example)
 

@@ -1,6 +1,6 @@
 # Audio Obtaining & Audio Playback
 
-<!-- md-trans-meta sourceCommit=fc161aa801bc6bad9265578932803f7e008ac561 translatedAt=2026-10-16T02:34:37.746Z pushedAt=2026-10-21T03:33:03.955Z nl=2 -->
+<!-- md-trans-meta sourceCommit=53df33e8f1b2b7dc15fbbc9bd9050569c614339d translatedAt=2026-12-08T03:17:07.977Z pushedAt=2026-12-22T06:40:20.818Z nl=2 -->
 
 This section describes the API call process and precautions for audio obtaining and audio playback.
 

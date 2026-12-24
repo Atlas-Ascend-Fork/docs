@@ -1,8 +1,10 @@
 # Collecting AI Core Error Information
 
+<!-- md-trans-meta sourceCommit=04551a91196ecbee7158c0c762e8f28b12c94c5f translatedAt=2026-12-08T03:28:37.514Z pushedAt=2026-12-22T06:40:32.733Z nl=2 -->
+
 ## Information Types
 
-Note: When collecting logs, you need to collect logs generated around the time when AI Core errors occur. If irrelevant information or other error information in the old logs is collected, the msaicerr tool may report errors when analyzing the AI Core errors.
+**Note:** When collecting logs, you need to collect logs generated around the time when AI Core errors occur. If irrelevant information or other error information in the old logs is collected, the msaicerr tool may report errors when analyzing the AI Core errors.
 
 | Information Type | Description |
 | --- | --- |
@@ -14,17 +16,17 @@ Note: When collecting logs, you need to collect logs generated around the time w
 
 Collecting AI Core errors involves obtaining logs and setting environment variables. This section uses the default log paths to describe how to obtain various logs and takes examples to describe how to set environment variables.
 
-- For details about log levels, log paths, and log files, see  [Log Reference](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/910/maintenref/logreference/logreference_0001.html).
-- For details about the environment variables and their restrictions, see  [Environment Variables](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/910/maintenref/envvar/envref_07_0001.html).
+- For details about log levels, log paths, and log files, see [Log Reference](https://gitcode.com/cann/runtime/blob/9.3.0/docs/en/log_ref/README.md).
+- For the detailed description and constraints of environment variables, see [Environment Variable Reference](https://gitcode.com/cann/docs/blob/9.3.0/docs/en/env-vars/README.md).
 
 ## Determining Whether Service Re-run Is Required Before Collecting Information
 
-Note: If the time of the AI Core error in the log is long after the occurrence time of the error, the old log may have been overwritten or deleted. In this case, you need to re-run the service to collect the fault information again.
+**Note:** If the time of the AI Core error in the log is long after the occurrence time of the error, the old log may have been overwritten or deleted. In this case, you need to re-run the service to collect the fault information again.
 
 | Scenario | Whether Re-run Is Required |
 | --- | --- |
 | Services that depend on the PyTorch/MindSpore/TensorFlow framework, such as training and online inference services | Service re-run is not required.<br>By default, the system records the information for locating AI Core errors. |
-| Services that do not depend on or use the PyTorch/MindSpore/TensorFlow framework, for example, offline inference, single-operator calling, and graph build services | Service re-run is required.<br>To manually collect some information, you need to set environment variables and then re-run services. For example, before collecting the exception dump file of an operator, you need to set the NPU_COLLECT_PATH environment variable. For details about the NPU_COLLECT_PATH environment variable, see "Fault Information Collection" > "NPU_COLLECT_PATH" in [Environment Variables](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/910/maintenref/envvar/envref_07_0001.html). For details about how to manually collect information, see [Manual Collection](#section420651516422).<br>After the NPU_COLLECT_PATH environment variable is set, service processing becomes slow, affecting the performance. Therefore, you are advised to disable the environment variable in time after faults are located.<br> NOTE: In case that performance is sensitive while disk resources are sufficient, you can call the aclInit API to enable the exception operator dump configuration (configuration of dump_scene in the .json file) to automatically generate exception dump files for analyzing AI Core errors when service re-run is not required. In this case, the performance of most networks deteriorates by less than 1%. However, after the configuration is enabled, dump files generated for multiple AI Core errors consume disk space. You need to clear historical dump data. For details about the API, see Runtime APIs > Initialization and Deinitialization > aclInit. |
+| Service that does not depend on or use the PyTorch/MindSpore/TensorFlow framework, for example, offline inference, single operator invocation, and graph construction. | Service requiring re-run<br>When the user manually collects partial information, the environment variable must be set first and then the service run before collection can be performed. For example, when collecting operator exception dump files, the NPU_COLLECT_PATH environment variable must be set first. For a detailed description of NPU_COLLECT_PATH, see "Fault Information Collection > NPU_COLLECT_PATH" in [Environment Variable Reference](https://hiascend.com/document/redirect/CannCommunityEnvRef). For a detailed description of manual information collection, see [user manual collection procedure](#section420651516422).<br>If the NPU_COLLECT_PATH environment variable is set, the service slows down and performance is affected. It is not recommended to keep it enabled for a long time. After the issue is located, disable it in a timely manner.<br> Note: In performance-sensitive scenarios where disk resources are sufficient, to automatically generate exception dump files for AI Core Error issue analysis without re-running the service, the aclInit API can be called to enable the abnormal operator dump configuration (that is, configure the dump_scene parameter in the json file). In this method, for most networks, the performance impact is below 1%. However, after it is enabled, dump files generated by multiple AI Core Error issues consume disk space, and the user needs to clean up historical dump data. For detailed API description, see the "Initialization and Deinitialization > aclInit" chapter in [Runtime APIs](https://gitcode.com/cann/runtime/blob/9.3.0/docs/en/api_ref/README.md). |
 
 ## Collection Methods
 
@@ -33,13 +35,13 @@ When locating AI Core errors, you need to collect fault information in advance. 
 | Collection Method | Description |
 | --- | --- |
 | Manual collection | Collect information related only to AI Core errors, including exception dump files, operator compilation information, and host application log files. For details about the collection method, see [Manual Collection](#section420651516422). |
-| Automatic collection | Use the [asys](https://gitcode.com/cann/oam-tools/blob/master/docs/en/asys/asys_functions_and_restrictions.md) tool to collect all fault information (more than manually collected information), including the installation version, device health status, exception dump files, operator compilation information, and full log files. For details about the collection method, see [Automatic Collection](#section194651132144216).<br>Note: The asys tool can be used to collect fault information in only limited scenarios, excluding cluster, container, virtual machines, and cloud. |
+| Tool automatic collection | Use the [asys](https://gitcode.com/cann/oam-tools/blob/9.3.0/docs/en/user_guide/asys/asys_functions_and_restrictions.md) tool to collect all fault-related information (more than the information collected manually), including installation version information, Device health state information, exception dump files, operator build information, and full log files. For the specific collection method, see the [procedure for automatic collection by the tool](#section194651132144216).<br>Note: The asys tool is applicable to limited scenarios. One-click collection of fault information using the asys tool is not supported in cluster, container, virtual machine, or cloud scenarios. |
 
 <a id="section420651516422"></a>
 
 ## Manual Collection
 
-- When service re-run is not required
+- **When service re-run is not required**
     1. Create an empty directory \(for example,  **aic\_err\_info**\) for saving all the collected AI Core error information.
 
         ```bash
@@ -60,11 +62,11 @@ When locating AI Core errors, you need to collect fault information in advance. 
         - The default directory for storing trace logs is  **$HOME/ascend/atrace/**  on the host server.
         - The default directory for storing exception dump files and abnormal operator compilation information is the  **extra-info/data-dump/_\{device\_id\}_**  directory of the current path where the inference application or training script is executed. This directory contains the input and output data files  **exception\_info._\{stream\_id\}_._\{task\_id\}_._\{timestamp\}_**  related to AI Core errors and the abnormal operator compilation information \(.o and .json files\).
 
-        >**NOTE:**
-        >- If no abnormal operator compilation information is obtained based on the preceding environment variables or default directories, obtain the information by referring to  [Manually Collecting Operator Compilation Information \(.o and .json Files\)](collect_operator_compile_info.md).
-        >- The trace logs on the host server cannot be automatically cleared and may occupy a large amount of disk space. If the memory space is limited, you can run the following command to copy the trace logs of a specified process in the  **$HOME/ascend/atrace/**  directory as required:  **cp -rf $HOME/ascend/atrace/trace\__\{PID\}_\* aic\_err\_info/**.
-        >- The collected dump files cannot be viewed using a text tool. To view the dump file content, see  [Parsing Dump Files](https://gitcode.com/cann/oam-tools/blob/master/docs/en/msaicerr/Dump_files_parsing.md).
-
+        >**Note:**
+        >- If the abnormal operator build information is not obtained based on the preceding environment variables or default directory, see the instructions in [Manually Collecting Operator Compilation Information (Operator .o and .json Files)](collect_operator_compile_info.md) to obtain this information.
+        >- Because trace logs on the host server are not automatically cleaned up and may occupy a large amount of disk space, if memory space is limited, the user can also copy the trace logs of a specified process under the **$HOME/ascend/atrace/** directory as needed. Example copy command: **cp -rf $HOME/ascend/atrace/trace\__\{ process group pid\}_\* aic\_err\_info/**
+        >- The dump files collected here cannot be directly viewed using a text tool. To view the content of dump files, see [Parsing Dump Files](https://gitcode.com/cann/oam-tools/blob/9.3.0/docs/en/user_guide/msaicerr/Dump_files_parsing.md).
+    <a id="li222118555219"></a>
     3. Collect on-device system logs and other maintenance and debugging information, including slogs, syslogs, and black box logs.
 
         Run the msnpureport tool as the  **root**  user on the host, export the logs to the host, and copy the logs to the  **aic\_err\_info**  directory.
@@ -74,7 +76,7 @@ When locating AI Core errors, you need to collect fault information in advance. 
         msnpureport -f
 
         # Move log files to the aic_err_info directory.
-        mv ${HOME}/ascend/report aic_err_info/
+        mv ${HOME}/ascend/report ${HOME}/aic_err_info/
         ```
 
     4. Move the information in the  **_$\{HOME\}_/aic\_err\_info**  directory to another directory. The directory name can contain a timestamp so that you can manage the collected fault information by time.
@@ -83,7 +85,7 @@ When locating AI Core errors, you need to collect fault information in advance. 
         mv ${HOME}/aic_err_info  ${HOME}/aic_err_info_timestamp
         ```
 
-- When service re-run is required
+- **When service re-run is required**
     1. Create an empty directory \(for example,  **aic\_err\_info**\) for saving all the collected AI Core error information.
 
         ```bash
@@ -94,7 +96,7 @@ When locating AI Core errors, you need to collect fault information in advance. 
 
         The following is an example of setting the environment variables:
 
-        ```text
+        ```bash
         # By default, the plog and atrace directories are generated in the directory specified by ASCEND_WORK_PATH to store application logs and trace logs, respectively.
         export ASCEND_WORK_PATH=${HOME}/aic_err_info
 
@@ -105,7 +107,7 @@ When locating AI Core errors, you need to collect fault information in advance. 
         export NPU_COLLECT_PATH=${HOME}/aic_err_info/
         ```
 
-        For details about the environment variables and their restrictions, see the following sections in  [Environment Variables](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/910/maintenref/envvar/envref_07_0001.html).
+        For details about the environment variables and their restrictions, see the following sections in the *Environment Variable Reference*.
 
         - Installation \> ASCEND\_WORK\_PATH
         - Logs \> ASCEND\_PROCESS\_LOG\_PATH
@@ -115,7 +117,7 @@ When locating AI Core errors, you need to collect fault information in advance. 
 
         Check whether the operator compilation information \(.o and .json files\) exists in the path specified by the  **NPU\_COLLECT\_PATH**  environment variable. If not, search for the information in the default CANN installation path  **/usr/local/Ascend/cann**  and then in the default directory  **_$\{HOME\}_/atc\_data**. For details, see  [Manually Collecting Operator Compilation Information \(.o and .json Files\)](collect_operator_compile_info.md).
 
-    4. Collect on-device system logs and other maintenance and debugging information. The collection method is the same as that in the scenario where service re-run is not required.
+    4. Collect on-device system logs and other maintenance and debugging information. The collection method is the same as that in the scenario where service re-run is not required. For details, see [3](#li222118555219).
     5. Move the information in the  **_$\{HOME\}_/aic\_err\_info**  directory to another directory. The directory name can contain a timestamp so that you can manage the information by time.
 
         ```bash
@@ -126,7 +128,7 @@ When locating AI Core errors, you need to collect fault information in advance. 
 
 ## Automatic Collection
 
-For details about the restrictions on using the asys tool, see  [Functions and Restrictions of the asys Tool](https://gitcode.com/cann/oam-tools/blob/master/docs/en/asys/asys_functions_and_restrictions.md). Before using the asys tool, install and configure it. For details, see the prerequisites in  [Environment Setup](https://gitcode.com/cann/oam-tools/blob/master/docs/en/asys/asys_environment_preparation.md).
+For the usage constraints of the asys tool, see [asys Tool Functions and Restrictions](https://gitcode.com/cann/oam-tools/blob/9.3.0/docs/en/user_guide/asys/asys_functions_and_restrictions.md). Before using the asys tool, install and configure it first. For details, see the prerequisites in [Environment Setup](https://gitcode.com/cann/oam-tools/blob/9.3.0/docs/en/user_guide/asys/asys_environment_preparation.md).
 
 - When service re-run is not required, run the  **asys collect**  command to collect fault information.
 
@@ -134,7 +136,7 @@ For details about the restrictions on using the asys tool, see  [Functions and R
     asys collect --output=path
     ```
 
-    **output**  indicates the directory for saving collected information. For details about the parameters and restrictions, see  [Fault Information Collection](https://gitcode.com/cann/oam-tools/blob/master/docs/en/asys/fault_information_collection.md).
+    **output** indicates the directory where collected information is stored. For the detailed parameter description and constraints, see [Fault Information Collection](https://gitcode.com/cann/oam-tools/blob/9.3.0/docs/en/user_guide/asys/fault_information_collection.md).
 
 - When service re-run is required, run the  **asys launch**  command to concurrently re-run the service and collect fault information.
 
@@ -142,9 +144,9 @@ For details about the restrictions on using the asys tool, see  [Functions and R
     asys launch --task="sh ../app_run.sh" --output=path
     ```
 
-    **task**  indicates the task to be re-run, and  **output**  indicates the directory for storing the collected information. For details about the parameters and restrictions, see  [Service Re-run And Fault Information Collection](https://gitcode.com/cann/oam-tools/blob/master/docs/en/asys/rerun_fault_information_collection.md).
+    **task** indicates the task to be re-run, and **output** indicates the directory where collected information is stored. For the detailed parameter description and constraints, see [Service Re-run + Fault Information Collection](https://gitcode.com/cann/oam-tools/blob/9.3.0/docs/en/user_guide/asys/rerun_fault_information_collection.md).
 
     Note: In an offline inference scenario, to rebuild a model \(for example, using the ATC tool to convert the model\), run the  **asys launch**  command to re-run the model building task, and then run the  **asys launch**  command to re-run the inference service based on the recompiled model. Additionally, place the maintenance and debugging information collected during model building and inference in the same directory, for example,  **$HOME/asys\_output**.
 
->**NOTE:**
->After information is collected using the tool, check whether dump files and abnormal operator compilation information \(.o and .json files\) exist in the  **dfx/data-dump**  directory, and whether log files exist in the  **dfx/log/host/cann**  directory. If the files do not exist, the AI Core error information cannot be extracted using the msaicerr tool.
+>**Note:**
+>After collecting information using the tool, check whether dump files and abnormal operator build information (operator build \*.o and \*.json files) exist under the **dfx/data-dump** directory, and check whether log files exist under the **dfx/log/host/cann** directory. If they do not exist, the msaicerr tool cannot be used to extract AI Core error information.

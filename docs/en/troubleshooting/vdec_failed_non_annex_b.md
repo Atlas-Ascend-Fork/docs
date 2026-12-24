@@ -1,18 +1,20 @@
 # VDEC Failure Due to Non-annex-B Streams
 
+<!-- md-trans-meta sourceCommit=53df33e8f1b2b7dc15fbbc9bd9050569c614339d translatedAt=2026-12-08T03:45:34.204Z pushedAt=2026-12-22T06:40:32.758Z nl=2 -->
+
 ## Symptom
 
 Decoding failed.
 
 A log example is as follows:
 
-```text
-pid 0 usr chn 0 device 0 video format unsupport at event chn 0
+```bash
+pid 0 usr chn 0 device 0 video format unsupported at event chn 0
 ```
 
 Or
 
-```text
+```bash
 pid 0 usr chn 0 device 0 chn 0, input stream error, can't decode, report to user
 ```
 

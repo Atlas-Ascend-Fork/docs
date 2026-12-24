@@ -1,10 +1,10 @@
 # JPEGD Image Decoding
 
-<!-- md-trans-meta sourceCommit=fc161aa801bc6bad9265578932803f7e008ac561 translatedAt=2026-10-16T02:43:01.880Z pushedAt=2026-10-21T07:15:58.231Z nl=2 -->
+<!-- md-trans-meta sourceCommit=04551a91196ecbee7158c0c762e8f28b12c94c5f translatedAt=2026-12-08T03:22:10.757Z pushedAt=2026-12-22T06:40:20.826Z nl=2 -->
 
 This section describes the API call process of JPEGD image decoding, and provides sample code to help you understand the process.
 
-JPEGD (JPEG Decoder) performs image decoding, decoding .jpg, .jpeg, .JPG, and .JPEG images into YUV images. For details about JPEGD functions and usage constraints, see [DVPP Media Acceleration Library](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/latest/API/dvpp/dvpp_03_0000.html).
+JPEGD (JPEG Decoder) implements image decoding, decoding .jpg, .jpeg, .JPG, and .JPEG images into YUV format images. For details about JPEGD functions and usage constraints, see [DVPP Media Acceleration Library](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/930/API/dvpp/dvpp_03_0000.html).
 
 ## API Call Process
 

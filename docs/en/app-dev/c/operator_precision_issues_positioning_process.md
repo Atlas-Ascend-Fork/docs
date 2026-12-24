@@ -1,8 +1,8 @@
 # Issue Locating Process
 
-<!-- md-trans-meta sourceCommit=fc161aa801bc6bad9265578932803f7e008ac561 translatedAt=2026-10-16T03:25:18.583Z pushedAt=2026-10-22T07:15:59.970Z nl=2 -->
+<!-- md-trans-meta sourceCommit=04551a91196ecbee7158c0c762e8f28b12c94c5f translatedAt=2026-12-08T03:37:45.581Z pushedAt=2026-12-22T06:40:20.853Z nl=2 -->
 
-**Figure 1** Locating process  
+**Figure 1** Locating process
 ![](figures/operator_precision_issues_positioning_process.png "Locating process")
 
 <a id="li1678610773511"></a>
@@ -20,7 +20,7 @@
     <a id="li108141712131710"></a>
     2. Use the precision comparison tool to compare the dump data in the high-precision mode with the dump data obtained in [1](#li1678610773511).
 
-        For details about how to use the tool, see [Precision Debugging Tool](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/latest/devaids/ModelAccuracyAnalyzer/atlasaccuracy_16_0001.html).
+        For details about how to use the tool, see [Precision Debugging Tool](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/930/devaids/ModelAccuracyAnalyzer/atlasaccuracy_16_0001.html).
 
     3. Identify the operators with computation differences based on the comparison result in the previous step.
 
@@ -35,30 +35,30 @@
 3. Disable data cache optimization.
     1. After restoring the original precision mode of the model, disable data cache optimization and perform inference. If the precision meets the standard, go to step [3.b](#li168541437153611). If the precision does not meet the standard, go to step [4](#li2215195581410).
 
-        Data cache optimization is enabled by default. Enabling data cache optimization improves computation efficiency and performance. However, some operators may have scenarios that are not considered in their implementation, which affects precision. Therefore, when a precision issue occurs, you can try to disable data cache optimization. If the precision meets the standard after data cache optimization is disabled, you still need to identify the problematic operator and then contact technical support for further analysis and resolution. After the operator issue is resolved, you are advised to keep data cache optimization enabled. You can obtain logs and click [here](https://www.hiascend.com/support) to contact technical support.
+        Data cache optimization is enabled by default. Enabling data cache optimization improves computation efficiency and performance. However, some operators may have scenarios that are not considered in their implementation, which affects precision. Therefore, when precision issues occur, you can try to disable data cache optimization. If the precision meets the standard after the data cache optimization function is disabled, it is still necessary to identify the problematic operators, obtain the logs, and then click [here](https://www.hiascend.com/support) to report issues. After the operator issues are resolved, it is recommended to keep data cache optimization enabled.
 
         For details about how to disable data cache optimization, see [Disabling Data Cache Optimization](disable_data_cache_optimization.md).
     <a id="li168541437153611"></a>
     2. Use the precision comparison tool to compare the dump data obtained after disabling the data cache optimization function with the dump data obtained in [1](#li1678610773511).
 
-        For details about how to use the tool, see [Precision Debugging Tool](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/latest/devaids/ModelAccuracyAnalyzer/atlasaccuracy_16_0001.html).
+        For details about how to use the tool, see [Precision Debugging Tool](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/930/devaids/ModelAccuracyAnalyzer/atlasaccuracy_16_0001.html).
 
     3. Identify the operators with computation differences based on the comparison result in the previous step.
-    4. Contact technical support and provide the operators with differences for further analysis. You can obtain logs and then click [here](https://www.hiascend.com/support) to contact technical support.
+    4. You can provide the operators with differences and the obtained logs, and then click [here](https://www.hiascend.com/support) to report issues.
 <a id="li2215195581410"></a>
 4. Disable the fusion rule function.
     1. Re-enable the data cache optimization function, disable the fusion rule function, and then perform inference. If the precision meets the standard, proceed to step [4.b](#li1649922517388). If the precision does not meet the standard, proceed to step [5](#li295816232513).
 
-        Fusion rules are enabled by default. Enabling fusion rules improves computation efficiency and performance, but operators may be fused with each other. Some fused operators may have scenarios that are not considered in their implementation, which affects precision. Therefore, when a precision issue occurs, you can try to disable fusion rules. If the precision meets the standard after the fusion rule function is disabled, you still need to identify the problematic operators and report them to technical support for further analysis and resolution. After the operator issues are resolved, it is recommended that you keep the fusion rule function enabled. You can obtain logs and then click [here](https://www.hiascend.com/support) to contact technical support.
+        Fusion rules are enabled by default. Enabling fusion rules improves computation efficiency and performance. However, operators may be fused with each other, and some fused operators may have scenarios that are not considered in their implementation, which affects precision. Therefore, when precision issues occur, you can try to disable fusion rules. If the precision meets the standard after the fusion rule function is disabled, it is still necessary to identify the problematic operators, obtain the logs, and then click [here](https://www.hiascend.com/support) to report issues. After the operator issues are resolved, it is recommended to keep the fusion rule function enabled.
 
         For details about how to disable the fusion rule function, see [Disabling Fusion Rules](disable_fusion_rules.md). Disabling certain fusion rules may cause functional issues. Therefore, after fusion rules are configured to be disabled, the system disables only some fusion rules without affecting functions, rather than all fusion rules.
     <a id="li1649922517388"></a>
     2. Use the precision comparison tool to compare the dump data obtained after disabling fusion rules with the dump data obtained in [1](#li1678610773511).
 
-        For details about how to use the tool, see [Precision Debugging Tool](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/latest/devaids/ModelAccuracyAnalyzer/atlasaccuracy_16_0001.html).
+        For details about how to use the tool, see [Precision Debugging Tool](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/930/devaids/ModelAccuracyAnalyzer/atlasaccuracy_16_0001.html).
 
     3. Based on the comparison result in the previous step, identify the operators with computation differences.
-    4. Contact technical support and provide the operators with differences for further analysis. You can obtain logs and then click [here](https://www.hiascend.com/support) to contact technical support.
+    4. You can provide the operators with differences and the obtained logs, and then click [here](https://www.hiascend.com/support) to report issues.
 <a id="li295816232513"></a>
 5. Check data processing or configuration.
 
@@ -69,7 +69,7 @@
 6. Compare with benchmark computation data.
     1. Use the precision comparison tool to compare the dump data of the model with the dump data of the benchmark network.
 
-        For details about how to use the tool, see [Precision Debugging Tool](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/latest/devaids/ModelAccuracyAnalyzer/atlasaccuracy_16_0001.html).
+        For details about how to use the tool, see [Precision Debugging Tool](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/930/devaids/ModelAccuracyAnalyzer/atlasaccuracy_16_0001.html).
 
     2. Based on the comparison results from the previous step, identify the operators with computation differences.
-    3. Contact technical support and provide the operators with differences for further analysis. You can obtain logs and then click [here](https://www.hiascend.com/support) to contact technical support.
+    3. You can provide the operators with differences and the obtained logs, and then click [here](https://www.hiascend.com/support) to report issues.

@@ -1,9 +1,11 @@
 # No Image Dumped Due to Persistent Frame Loss
 
+<!-- md-trans-meta sourceCommit=6cd29bdd84cdddc273ad662dd3b2784d5ad66033 translatedAt=2026-12-08T03:26:24.320Z pushedAt=2026-12-22T06:40:32.727Z nl=2 -->
+
 ## Application Scenario
 
 - Service scenario: The camera outputs images and dumps raw and YUV images at the same time.
-- Applicable processor:  Atlas 200I/500 A2 inference products
+- Applicable processors: Atlas 200I/500 A2 inference products
 - Processor forms: EP and RC
 
 ## Symptom

@@ -12,4 +12,4 @@ Failed to obtain device information from the device driver.
 
 ## Solution
 
-Obtain the host and device logs, and contact technical support at https://www.hiascend.com/support.
+Obtain the host and device logs, and contact technical support at <https://www.hiascend.com/support>.

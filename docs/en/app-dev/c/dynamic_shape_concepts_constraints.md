@@ -1,6 +1,6 @@
 # Concepts and Constraints
 
-<!-- md-trans-meta sourceCommit=fc161aa801bc6bad9265578932803f7e008ac561 translatedAt=2026-10-16T03:05:29.867Z pushedAt=2026-10-22T01:20:50.959Z nl=2 -->
+<!-- md-trans-meta sourceCommit=53df33e8f1b2b7dc15fbbc9bd9050569c614339d translatedAt=2026-12-08T03:29:52.715Z pushedAt=2026-12-22T06:40:20.840Z nl=2 -->
 
 ## Related Concepts
 

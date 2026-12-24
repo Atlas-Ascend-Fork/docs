@@ -1,5 +1,7 @@
 # Locating Process Suspension Faults
 
+<!-- md-trans-meta sourceCommit=04551a91196ecbee7158c0c762e8f28b12c94c5f translatedAt=2026-12-08T03:40:55.780Z pushedAt=2026-12-22T06:40:32.749Z nl=2 -->
+
 You can perform the following steps to locate a fault. If the fault persists, obtain the logs, and click [here](https://www.hiascend.com/support) to submit feedback..
 
 ![](figures/process_suspension_fault_location.png)
@@ -10,7 +12,7 @@ The locating process is as follows:
 
 1. Use the asys tool to obtain the call stack information of the suspended process. In addition, check whether the online operator compilation of the framework takes a long time based on the plog run logs.
 
-    The following is an example of the asys command. For details about how to install the asys tool and its parameters, see  [Environment Setup](https://gitcode.com/cann/oam-tools/blob/master/docs/en/asys/asys_environment_preparation.md).
+    An example of the asys tool command is as follows. For details about its installation and parameters, see [Environment Setup](https://gitcode.com/cann/oam-tools/blob/9.3.0/docs/en/user_guide/asys/asys_environment_preparation.md).
 
     ```bash
     # pid indicates the ID of the suspended user process. Replace it with the actual ID.
@@ -29,13 +31,13 @@ The locating process is as follows:
 
         An example of a plog run log \($\{HOME\}/err\_log\_info/log/run/plog/plog-_pid_  \_\*.log\) is as follows:
 
-        ```text
+        ```bash
         [INFO][pid:2241703][awatchdog_monitor.c:145](tid:2245407) watchdog timeout, dogId 65584, timeout : 3s
         ```
 
         If the process exits due to timeout caused by long operator compilation duration, or the upper-layer service framework terminates the process, you can use trace logs to check whether the process is suspended due to long operator compilation duration.
 
-        ```text
+        ```bash
         # In the trace log directory, search for the log file that records the operator compilation information.
         find <trace log directory > -name schedule_tracer_FE_Global_Trace.txt
         find <trace log directory > -name schedule_tracer_FE_Statistics_Trace.txt
@@ -46,11 +48,11 @@ The locating process is as follows:
 
         - schedule\_tracer\_FE\_Global\_Trace.txt is used to record global settings, status, and time points such as operator initialization and destruction, and cache aging.
 
-            If the log contains the keyword  **Compile process status.**, the operator is being compiled. If the log contains the keyword  **Finish subgraph compile**, the operator compilation is complete. If an operator stays in the  **Compile process status.**  state, you need to check the processing phase of the operator based on the  **schedule\_tracer\_FE\_CompileTd\__\*_.txt**  log.
+            The keyword "Compile process status." in the log indicates that the operator is being built, and the keyword "Finish subgraph compile" indicates that the operator build is complete. If an operator remains stuck on the "Compile process status." status, you also need to check the **schedule\_tracer\_FE\_CompileTd\_\*.txt** log to view the specific phase the operator is in.
 
             An example of the log segment is as follows:
 
-            ```text
+            ```bash
             atrace/trace_160081_160353_20240614161350257811/schedule_event_160353_20240614161504656402/schedule_tracer_FE_Global_Trace.txt
             2024-06-14 16:13:53.548.098 Begin to initialize TeFusion.
             2024-06-14 16:13:53.549.392 Dfx manager has been initialized.
@@ -89,7 +91,7 @@ The locating process is as follows:
 
             The following is an example of a log segment:
 
-            ```text
+            ```bash
             cat atrace/trace_160081_160353_20240614161350257811/schedule_event_160353_20240614161504666001/schedule_tracer_FE_CompileTd_8.txt
             2024-06-14 16:14:35.340.781 Compile process detail:Thread Id:139857456973568|Op Id:10|Op Type:GatherV2|get mutex lock
             2024-06-14 16:14:35.340.846 Compile process detail:Thread Id:139857456973568|Op Id:10|Op Type:GatherV2|get gil lock
@@ -110,7 +112,7 @@ The locating process is as follows:
 
             The following is an example of a log segment:
 
-            ```text
+            ```bash
             atrace/trace_160081_160353_20240614161350257811/schedule_event_160353_20240614161504656977/schedule_tracer_FE_Statistics_Trace.txt
             2024-06-14 16:16:43.550.032 Disk cache statistics:match times:9|reuse fail times:9|copy times:8|copy success times:7|copy fail times:1
             2024-06-14 16:16:43.550.043 Disk cache statistics:cache not existed times:9
@@ -123,7 +125,7 @@ The locating process is as follows:
 
         An example of the stack information fragment is as follows:
 
-        ```text
+        ```bash
         [stack]
         Thread 1 (3491807)
         #00 0x0000ffff32ccfd84 0x0000ffff32992000 /usr/local/Ascend/8.3.RC1/aarch64-linux/lib64/libruntime_v100.so (_ZN3cce7runtime16DirectHwtsEngine11TaskReclaimEjbRj)
@@ -134,11 +136,11 @@ The locating process is as follows:
         #05 0x0000ffff32bf4d28 0x0000ffff32992000 /usr/local/Ascend/8.3.RC1/aarch64-linux/lib64/libruntime_v100.so (_ZN3cce7runtime6Engine10SubmitTaskEPNS0_15tagTaskInfoStruEPji)
         ```
 
-    - If the stack information contains the key function  **Synchronize**, the task is suspended in the task execution phase. Go to  next step to continue tracing the suspended task.
+    - If the stack information contains the key function  **Synchronize**, the task is suspended in the task execution phase. Go to [2](#li61151243132514) to continue tracing the suspended task.
 
         An example of the stack information fragment is as follows:
 
-        ```text
+        ```bash
         [stack]
         Thread 1 (332418, rtstest_host)
         #00 0x00007fe235f255cb 0x00007fe235e11000 /usr/lib/x86_64-linux-gnu/libc-2.31.so (ioctl)
@@ -153,12 +155,12 @@ The locating process is as follows:
         #09 0x00007fe1e9982895 0x00007fe1e97b3000 /usr/local/Ascend/8.5.0/x86_64-linux/lib64/libruntime_v200.so (_ZN3cce7runtime7ApiImpl17StreamSynchronizeEPNS0_6StreamEi)
         ```
 
-2. View the logs, find the suspended stream, and determine the suspended task.
+2. View the logs, find the suspended stream, and determine the suspended task. <a id="li61151243132514"></a>
     1. Check the information of the stream where the error is reported based on the collected trace logs.
 
         The following is an example of the error information in the trace log \(**schedule\_tracer\__\*_.txt**  file\):
 
-        ```text
+        ```bash
         [ERROR] TSCH(-1,null):2024-02-08-01:41:14.977.406 3986 (dieid:0,cpuid:0) stars_timewheel.c:90 stars_wait_sqe_is_timeout: Timeout: sq_pid=80029, sq_id=3, is_need_process=1, exe_time=16, time_out=10, stream_id=3, task_id=47, cur_head=47, wait_sqe_head=47.
         [ERROR] TSCH(-1,null):2024-02-08-01:41:14.977.431 3987 (dieid:0,cpuid:0) stars_interrupt.c:1221 stars_proc_wait_timeout: wait task timeout, rtsq_id=3, type=5, sq_pid=80029
         ```
@@ -168,10 +170,10 @@ The locating process is as follows:
         The log example and parsing are as follows:
 
         - The  **sq\_en**  status of stream 3 is 1, indicating that the stream is activated.
-        - **head**  is used to identify the task that is being executed on the stream. If value of  **head**  is  **47**, the task execution stays on task 47.
+        - **head** is used to identify the task currently being executed on the stream. The value of **head** is 47, indicating that the task index is 47 and the task execution remains stuck on task 47.
         - **pos**  indicates the task to be executed. Because the task execution stays on task 47,  **pos\[47\]**  is the suspended task.
 
-        ```text
+        ```bash
         ################################################################
         stream_id=3, rtsq_id=3, sq_fsm=0x9, cur_wait_time=16, head=47, tail=49, is_model=0, model_id=65535, exe_times=65535, sq_en=1, swap_in=0, cq_head=10, cq_tail=10, pid=80029, vf_id=0, is_mc2_sq=0
         stream_id=3, overflow_en=0, ge_op_tag=4294967295, has_overflow=0

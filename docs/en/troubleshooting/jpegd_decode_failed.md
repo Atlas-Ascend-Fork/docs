@@ -1,12 +1,14 @@
 # JPEGD Decoding Failure
 
+<!-- md-trans-meta sourceCommit=53df33e8f1b2b7dc15fbbc9bd9050569c614339d translatedAt=2026-12-08T03:36:19.989Z pushedAt=2026-12-22T06:40:32.743Z nl=2 -->
+
 ## Symptom
 
 The JPEGD module fails to decode the stream. The following error messages are recorded in the log:
 
 Log message \(1\)
 
-```text
+```bash
 just support jpeg with YUV 444 422 420 400
 do not support progressive mode
 do not support arithmetic code, support huffman code only
@@ -14,13 +16,13 @@ do not support arithmetic code, support huffman code only
 
 Log message \(2\)
 
-```text
+```bash
 EOI segment of the stream is invalid
 ```
 
 ## Possible Cause
 
-The possible causes are as follows:
+Based on the preceding log information, the following causes may exist:
 
 1. The data format is not supported.
 

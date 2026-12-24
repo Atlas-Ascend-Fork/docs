@@ -1,18 +1,20 @@
 # DVPP Engine Error
 
+<!-- md-trans-meta sourceCommit=53df33e8f1b2b7dc15fbbc9bd9050569c614339d translatedAt=2026-12-08T03:31:24.988Z pushedAt=2026-12-22T06:40:32.742Z nl=2 -->
+
 ## Symptom
 
 Video decoding fails. The error message "\[dvpp\_ioct1\_vpc 845\] call proc failed:-512, engine\_id:1" is displayed in the device log, as shown in the following:
 
-```text
-[ERROR] KERNEL(1200,sklogd):2019-11-29-21:42:07.421.714 [8078.067669] [dvpp] [dvpp_print_vpc_job 156] outctl out2_select:0
-[ERROR] KERNEL(1200,sklogd):2019-11-29-21:42:07.421.740 [8078.067672] [dvpp] [dvpp_print_vpc_job 184] OUT
-[ERROR] KERNEL(1200,sklogd):2019-11-29-21:42:07.421.764 [8078.067673] [dvpp] [dvpp_print vpc_job 185] out use_flag:1
-[ERROR] KERNEL(1200,sklogd):2019-11-29-21:42:07.421.789 [8078.067675] [dvpp] [dvpp_print_vpc_job 186] wr0 addr_frame_start:ffff35a00000
-[ERROR] KERNEL(1200,sk1ogd):2019-11-29-21:42:07.421.823 [8078.067677] [dvpp] [dvpp_print_vpc_job 187] wr1 addr_frame_start:ffff35aca800
-[ERROR] KERNEL(1200,sk1ogd):2019-11-29-21:42:07.421.853 [8078.067679] [dvpp] [dvpp_print_vpc_job 188] wr2 addr_frame_start:0
-[ERROR] KERNEL(1200,sk1ogd):2019-11-29-21:42:07.421.880 [8078.067680] [dvpp] [dvpp_print_vpc_job 189] wr3 addr_frame_start:0
-[ERROR] KERNEL(1200,sk1ogd):2019-11-29-21:42:07.421.905 [8078.067693] [dvpp] [dvpp_ioctl_vpc 845] call proc failed:-512, engine_id:1
+```bash
+[ERROR] KERNEL(1200,sklogd):YYYY‑MM‑DD‑HH:MM:SS.fff.uuu [8078.067669] [dvpp] [dvpp_print_vpc_job 156] outctl out2_select:0
+[ERROR] KERNEL(1200,sklogd):YYYY‑MM‑DD‑HH:MM:SS.fff.uuu [8078.067672] [dvpp] [dvpp_print_vpc_job 184] OUT
+[ERROR] KERNEL(1200,sklogd):YYYY‑MM‑DD‑HH:MM:SS.fff.uuu [8078.067673] [dvpp] [dvpp_print vpc_job 185] out use_flag:1
+[ERROR] KERNEL(1200,sklogd):YYYY‑MM‑DD‑HH:MM:SS.fff.uuu [8078.067675] [dvpp] [dvpp_print_vpc_job 186] wr0 addr_frame_start:ffff35a00000
+[ERROR] KERNEL(1200,sklogd):YYYY‑MM‑DD‑HH:MM:SS.fff.uuu [8078.067677] [dvpp] [dvpp_print_vpc_job 187] wr1 addr_frame_start:ffff35aca800
+[ERROR] KERNEL(1200,sklogd):YYYY‑MM‑DD‑HH:MM:SS.fff.uuu [8078.067679] [dvpp] [dvpp_print_vpc_job 188] wr2 addr_frame_start:0
+[ERROR] KERNEL(1200,sklogd):YYYY‑MM‑DD‑HH:MM:SS.fff.uuu [8078.067680] [dvpp] [dvpp_print_vpc_job 189] wr3 addr_frame_start:0
+[ERROR] KERNEL(1200,sklogd):YYYY‑MM‑DD‑HH:MM:SS.fff.uuu [8078.067693] [dvpp] [dvpp_ioctl_vpc 845] call proc failed:-512, engine_id:1
 ```
 
 ## Possible Cause
@@ -41,7 +43,7 @@ Similarly, you can determine the engine that returns the error code based on the
 | -5 | Encoding failed and reset succeeded. |  |  |
 | 5 | Encoding and reset failed. |  |  |
 | -512 | Abnormal interrupt when waiting for encoding. |  |  |
-| PNGD | -22 | Argument invalid or not supported. | Common error log messages:<br><br>  - Return value: 5/-5 with the message "Time out: wait failed xx." Decoding times out due to stream exceptions such as an incorrect image format.<br>  - Return value: 5/-5 with the message "Signal interrupted:xx, engine_id:xx." Decoding is interrupted abnormally. |
+| PNGD | -22 | Parameter error or unsupported | Common error logs:<br><br>  - Return value **5**/**-5**: Log 1 "Time out: wait failed xx" indicates decoding timeout (caused by abnormal bitstream such as incorrect image format).<br>  - Return value **5**/**-5**: Log 2 "Signal interrupted:xx, engine_id:xx" indicates that decoding is abnormally interrupted. |
 | -14 | Abnormal address during user-mode data copy or engine release failure. |  |  |
 | -16 | Engine application failed. |  |  |
 | -5 | Decoding failed and reset succeeded. |  |  |

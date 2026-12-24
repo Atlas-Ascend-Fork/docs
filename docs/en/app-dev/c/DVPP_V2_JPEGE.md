@@ -1,10 +1,10 @@
 # JPEGE Image Encoding
 
-<!-- md-trans-meta sourceCommit=fc161aa801bc6bad9265578932803f7e008ac561 translatedAt=2026-10-16T02:52:28.457Z pushedAt=2026-10-23T10:06:13.729Z nl=2 -->
+<!-- md-trans-meta sourceCommit=04551a91196ecbee7158c0c762e8f28b12c94c5f translatedAt=2026-12-08T03:26:29.729Z pushedAt=2026-12-22T06:40:20.834Z nl=2 -->
 
 This section describes the API call process of JPEGE image encoding, with sample code provided to help you understand the process.
 
-JPEGE (JPEG Encoder) implements image encoding, converting YUV images into .jpg images. For details about JPEGE functions and usage constraints, see [DVPP Media Acceleration Library](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/latest/API/dvpp/dvpp_03_0000.html).
+JPEGE (JPEG Encoder) implements image encoding, converting YUV images into .jpg images. For details about JPEGE and its usage constraints, see [DVPP Media Acceleration Library](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/930/API/dvpp/dvpp_03_0000.html).
 
 ## API Call Process
 

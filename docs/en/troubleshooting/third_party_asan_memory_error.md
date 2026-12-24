@@ -1,12 +1,14 @@
 # Using the Third-Party ASan Tool to Detect Memory Errors
 
+<!-- md-trans-meta sourceCommit=53df33e8f1b2b7dc15fbbc9bd9050569c614339d translatedAt=2026-12-08T03:41:52.364Z pushedAt=2026-12-22T06:40:32.751Z nl=2 -->
+
 The ASan tool is a third-party memory error detection tool for the C/C++ language. It can be used to detect errors including using released memory, memory overwriting, and memory leaks. In GCC 4.8 and later versions, the ASan tool is deployed and does not need to be installed separately.
 
-1. Find the path of the ASan library.
+1. Locate the ASan library path.
 
     The following command is an example:
 
-    ```text
+    ```bash
     find Directory to be queried -name "libasan*"
     ```
 
@@ -16,7 +18,7 @@ The ASan tool is a third-party memory error detection tool for the C/C++ languag
 
     The following command is an example \(_main_  indicates the executable file of the application and needs to be modified as required\):
 
-    ```text
+    ```bash
     LD_PRELOAD=/usr/lib64/libasan.so.6.0.0 ./main
     ```
 
@@ -24,9 +26,9 @@ The ASan tool is a third-party memory error detection tool for the C/C++ languag
 
     The following is an example of the error log indicating that the ASan tool detects memory leaks. In the example, the  **malloc**  API is used to allocate 10 MB memory but the  **free**  API is not used to free the memory.
 
-    ```text
+    ```bash
     ERROR: LeakSanitizer: detected memory leaks
-
+    
     Direct leak of 10485760 byte(s) in 1 object(s) allocated from:
         #0 0xffff98d55034 in malloc (/usr/lib64/libasan.so.6.0.0+0xa5034)
         #1 0xffff93de3500 in SvmInit (/usr/local/Ascend/driver/lib64/driver/libascend_hal.so+0xf3500)

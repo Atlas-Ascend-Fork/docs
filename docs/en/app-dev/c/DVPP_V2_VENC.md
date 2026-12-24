@@ -1,10 +1,10 @@
 # VENC Video Encoding
 
-<!-- md-trans-meta sourceCommit=fc161aa801bc6bad9265578932803f7e008ac561 translatedAt=2026-10-16T03:00:16.344Z pushedAt=2026-10-21T10:17:40.453Z nl=2 -->
+<!-- md-trans-meta sourceCommit=04551a91196ecbee7158c0c762e8f28b12c94c5f translatedAt=2026-12-08T03:29:01.347Z pushedAt=2026-12-22T06:40:20.839Z nl=2 -->
 
 This section describes the API call process of VENC video encoding, and provides sample code to help you understand the process.
 
-VENC (Video Encoder) encodes images in YUV420SP format into H264/H265 video streams. For details about VENC functions and usage constraints, see [DVPP Media Acceleration Library](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/latest/API/dvpp/dvpp_03_0000.html).
+VENC (Video Encoder) encodes images in YUV420SP format into H.264/H.265 video streams. For details about the VENC function and its usage constraints, see [DVPP Media Acceleration Library](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/930/API/dvpp/dvpp_03_0000.html).
 
 When implementing VENC video encoding, you can set basic parameters when creating a channel, or call the corresponding set APIs to set advanced parameters to optimize video encoding quality. For details, see [Optimizing Video Encoding Quality](#section8439152116227).
 

@@ -1,5 +1,7 @@
 # The Brightness and Darkness of the VENC-Encoded Streams Are Different from Those of the Original YUV
 
+<!-- md-trans-meta sourceCommit=6cd29bdd84cdddc273ad662dd3b2784d5ad66033 translatedAt=2026-12-08T03:47:14.555Z pushedAt=2026-12-22T06:40:32.760Z nl=2 -->
+
 ## Symptom
 
 When a user uses a third-party player to play a stream encoded by VENC, the brightness and darkness of the encoded stream differs from those of the original YUV.
@@ -16,9 +18,9 @@ You are not advised using a player to check the brightness and darkness effect, 
 
 1. Specify the value of the  **video\_full\_range\_flag**  during VENC encoding.
 
-    For H.264 and H.265 streams on the  Atlas inference products, the default value of the  **video\_full\_range\_flag**  is  **0**  \(indicating  **limited\_range**\) during VENC encoding.
+    On the Atlas inference products, for H.264 and H.265 streams, the default value of **video\_full\_range\_flag** is **0** (indicating **limited\_range**) during VENC encoding.
 
-    On the  Atlas 200I/500 A2 inference products, the default value of the  **video\_full\_range\_flag**  is  **0**  \(indicating  **limited\_range**\) for H.265 streams and  **1**  \(indicating  **full\_range**\) for H.264 streams.
+    On the Atlas 200I/500 A2 inference products, for H.265 streams, the default value of **video\_full\_range\_flag** is **0** (indicating **limited\_range**) during VENC encoding; for H.264 streams, the default value of the **video\_full\_range\_flag** is **1** (indicating **full\_range**) during VENC encoding.
 
     **If the default value does not meet the requirements, you can call hi\_mpi\_venc\_set\_h264\_vui or hi\_mpi\_venc\_set\_h265\_vui to change the value of video\_full\_range\_flag.**
 

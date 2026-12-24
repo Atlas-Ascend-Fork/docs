@@ -14,4 +14,4 @@ Failed to verify the OPP.
 ## Solution
 
 1. Install the correct OPP.
-2. Obtain the host and device logs, check whether ECC errors are reported, and contact technical support at https://www.hiascend.com/support.
+2. Obtain the host and device logs, check whether ECC errors are reported, and contact technical support at <https://www.hiascend.com/support>.

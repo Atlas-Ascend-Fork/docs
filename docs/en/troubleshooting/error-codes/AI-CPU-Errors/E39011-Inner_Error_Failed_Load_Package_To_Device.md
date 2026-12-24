@@ -22,4 +22,4 @@ Failed to load the package Ascend-aicpu_legacy.tar.gz on the device.
 
 ## Solution
 
-Obtain the host and device logs, and contact technical support at https://www.hiascend.com/support.
+Obtain the host and device logs, and contact technical support at <https://www.hiascend.com/support>.

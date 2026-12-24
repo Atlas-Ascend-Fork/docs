@@ -1,6 +1,6 @@
 # Selecting the Right VDEC Video Decoding Output Format and Resolution for Better Performance
 
-<!-- md-trans-meta sourceCommit=fc161aa801bc6bad9265578932803f7e008ac561 translatedAt=2026-10-16T02:54:32.864Z pushedAt=2026-10-21T09:40:46.676Z nl=2 -->
+<!-- md-trans-meta sourceCommit=fe9f71493bcd51329a915462b5e3435e43da1db0 translatedAt=2026-12-08T03:27:46.369Z pushedAt=2026-12-22T06:40:20.836Z nl=2 -->
 
 ## Background
 
@@ -19,4 +19,4 @@ In summary, you can complete decoding, resizing, and color space conversion in t
 
 ## Usage Example
 
-You can click [vdec\_sample](https://gitee.com/ascend/samples/tree/master/cplusplus/level1_single_api/7_dvpp/vdec_sample) to obtain the sample code.
+You can view the [sample code](DVPP_V2_VDEC.md) in VDEC video decoding.

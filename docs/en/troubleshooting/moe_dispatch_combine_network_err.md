@@ -1,12 +1,14 @@
-# Execution Error of the Moe Dispatch/Combine Operator Due to Network Issues
+# Network Issue Causes Moe Dispatch/Combine Operator Execution Error
+
+<!-- md-trans-meta sourceCommit=53df33e8f1b2b7dc15fbbc9bd9050569c614339d translatedAt=2026-12-08T03:37:36.338Z pushedAt=2026-12-22T06:40:32.744Z nl=2 -->
 
 ## Symptom
 
-In the  Atlas A3 training products/Atlas A3 inference products  scenario, an error is reported during Runtime execution on the host. Key information about  **fault kernel\_name**  and  **func\_name**  is printed in the application run logs.  **fault kernel\_name**  is the MoeDistributeDispatchV2 operator or MoeDistributeCombineV2 operator, and the error message is "errcode:\(0x800000, 0, 0\) errorStr: The DDR address of the MTE instruction is out of range".
+In the Atlas A3 products scenario, the host-side Runtime reports an execution error. In the application running log, Runtime prints the key information of fault kernel\_name and func\_name, where fault kernel\_name is the MoeDistributeDispatchV2 and MoeDistributeCombineV2 operators, and the reported error is " errcode:\(0x800000, 0, 0\) errorStr: The DDR address of the MTE instruction is out of range".
 
-In  Ascend EP  form, the application run logs,  **plog-_pid_\__\*_.log**, are stored in  **_$HOME_/ascend/log/\[run|debug\]/plog**  by default.
+In the Ascend EP form, the application running log is by default under the $HOME/ascend/log/\[run|debug\]/plog path, and the log file is plog-_pid\_\*_.log.
 
-```text
+```bash
 [ERROR] RUNTIME(1254,ker_DP25_EP25):YYYY‑MM‑DD‑HH:MM:SS.fff.uuu [stars_engine.cc:1502]1254 ProcLogicCqReport:Task run failed, device_id=9, stream_id=3, task_id=5981, sqe_type=7(notify wait), errType=0x20(sq sw status error), sqSwStatus=0x16620324
 [ERROR] RUNTIME(1254,ker_DP25_EP25):YYYY‑MM‑DD‑HH:MM:SS.fff.uuu [device_error_core_proc.cc:333]1254 ProcessStarsCoreErrorInfo:report error module_type=5, module_name=EZ9999
 [ERROR] RUNTIME(1254,ker_DP25_EP25):YYYY‑MM‑DD‑HH:MM:SS.fff.uuu [device_error_core_proc.cc:333]1254 ProcessStarsCoreErrorInfo:The error from device(chipId:4, dieId:1), serial number is 1, there is an exception of fftsplus aivector error, core id is 18, error code = 0x800000, dump info: pc start: 0x12c0c6ce5000, current: 0x12c0c6ce5a6c, vec error info: 0xc3117b71b5, mte error info: 0x960700006b, ifu error info: 0x77688bb0aec0, ccu error info: 0x7ccdbee64ba3149b, cube error info: 0, biu error info: 0, aic error mask: 0x6500020bd00028c, para base: 0x12c0c86c2a98.
@@ -23,53 +25,57 @@ In  Ascend EP  form, the application run logs,  **plog-_pid_\__\*_.log**, are st
 [ERROR] GE(1254,ker_DP25_EP25):YYYY‑MM‑DD‑HH:MM:SS.fff.uuu [error_tracking.cc:113]1254 ErrorTrackingCallback: ErrorNo: 4294967295(failed) Error happened, origin_op_name [MoeDistributeCombineV2_48], op_name [MoeDistributeCombineV2_48], task_id 804, stream_id 1634.
 ```
 
-## Possible Fault
+## Possible Faults
 
-The stream synchronization may fail, with acl API error message "Execute model failed" reported and recorded in the plog. As a result, the inference service may be interrupted.
+This issue will cause stream synchronization failure. The acl interface reports the error "Execute model failed", which is recorded in the plog log, and may eventually cause the inference service to be interrupted.
 
-```text
+```bash
 [ERROR] ASCENDCL(4150867,msame):YYYY‑MM‑DD‑HH:MM:SS.fff.uuu [model.cpp:699]4150867 ModelExecute: [EXEC][DEFAULT][Exec][Model]Execute model failed, ge result[507011], modelId[1]
 [ERROR] ASCENDCL(4150867,msame):YYYY‑MM‑DD‑HH:MM:SS.fff.uuu [model.cpp:1547]4150867 aclmdlExecute: [EXEC][DEFAULT][Exec][Model]modelId[1] execute failed, result[507011]
 ```
 
+<a id="section20876063"></a>
+
 ## Possible Cause
 
-- Cause 1: If the problem occurs after the service is started, check whether the ranks in the EP domain cross supernodes. The MTE solution depends on the HCCS link. The communication domain of the rank executed by the operator must be in the same supernode.
-- Cause 2: \(The problem of high-priority for check arises during long-term stable operation.\) Check whether the network switch is faulty at the time when the error is reported, for example, intermittent network disconnection, switch fault, or timeout due to optical link problems. The timeout mechanism of the LingQu network causes the cross-device communication operator to report the error "MTE out of range" with the error code 0x800000.
-- Cause 3: \(The problem of high-priority for check arises during long-term stable operation.\) Check whether the service processes on other devices in the EP domain exit abnormally. If a remote process exits, the address resources of the remote process mapped to the local end are released. When the local end accesses the remote end, the error code 0x800000 "MTE out of range" of the operator is reported. You need to find the cause of the remote process exit. You can check whether a core file is generated first.
-- Cause 4: If an error is reported on all devices, check the time when the error is reported and preferentially check the devices that report the error first. \(When an instance is released by the inference service and exits, other devices may not have time to report errors, and no error information is recorded in the plog.\)
-- Cause 5: If the preceding symptoms are normal, sort out the sequence in which processes exit, find the process that exits first, and analyze the cause of the process exit.
+- Cause 1: If this issue always appears after the service starts, check whether the Ranks that constitute the EP domain span across super nodes: the MTE solution depends on the HCCS link, and the communication domain of the Ranks on which the operator executes must be within a single super node.
+- Cause 2: (High-priority troubleshooting during long-duration stability testing) Check whether a network switch fault appears at the error time point, for example, network interruption, switch fault, or optical link issue causing timeout response. The network timeout response mechanism will cause cross-card communication operators to manifest as the "MTE out of range" error with error code 0x800000.
+- Cause 3: (High-priority troubleshooting during long-duration stability testing) Troubleshoot whether the service processes on other cards within the EP domain exit abnormally: the exit of a remote process will cause the remote process address resources mapped to the local end to be released, and when the local end accesses the remote end during communication, it will manifest as the "MTE out of range" error with operator error code 0x800000. It is necessary to find the cause of the remote process exit, and it is prioritized to confirm whether a core file is generated.
+- Cause 4: If errors exist on all cards, confirm the error time point, and prioritize troubleshooting the ERROR of the first few cards that report errors (when an instance is actively released and exits by the inference service, other cards may not have time to report errors, and the plog has no error information).
+- Cause 5: If the above manifestations are all normal, the exit order of processes can be sorted out to find the earliest exited process and analyze the cause of that process exit.
 
 ## Solution
 
-1. Collect the plogs of all ranks and check the environment and logs by referring to Possible Cause.
-2. Search for the keyword  **fault\_kernel\_name**  in the plogs to check whether operator errors are reported on all NPUs.
-    - Scenario 1: If the plog contains error information, analyze the error information by error occurrence time by referring to  step 4 and view the first error log.
-    - Scenario 2: If the plog of the rank in the EP domain does not contain error information, check whether the host core dump occurs on the rank and preferentially confirm the core dump problem. If no host exception occurs, check the service exit time point based on the device system log by referring to step 3.
+1. Collect the plog logs of all Ranks, and perform environment and log troubleshooting and confirmation according to [Possible Causes](#section20876063).
+2. Search the keyword fault\_kernel\_name in the plog logs to confirm whether operator errors exist on all cards.
+    - Scenario 1: If the plog log has error information, see step 4, analyze by error time order, and first view the first error log information.
+    - Scenario 2: If the plog logs corresponding to the Ranks of the EP domain have no error information, check whether the corresponding Ranks have host CoreDump, and prioritize confirming the coreDump issue. If there is no host exception, see step 3, and confirm the service exit time point through the Device system log.
 
-3. Use the msnpureport tool to collect device system logs on the server \(if the instance crosses multiple servers, collect the logs on all servers\). Go to the  **slog**  directory, search for the keyword  **app exit begin**  globally, sort the logs by time, and confirm the rank where the first error occurs. Then go to next step. For details, see Fault Example.
+3. Collect the Server-side Device system log based on the msnpureport tool (collect from all Servers when the instance spans multiple Servers), enter the slog directory, globally search the keyword "app exit begin" and sort by time, confirm the first error Rank, and then proceed to step 4. For the detailed processing procedure, see [Fault Example](#section5623024911).
 4. Sort the first error information.
 
-    If  **op\_type**  in the plog of the first error reported on the device is  **MoedistributeDispatch**  or  **MoeDistributeCombine**  and the error message is "The DDR address of the MTE instruction is out of range", check whether the network switch is faulty at the time when the error is reported. Otherwise, the error "The DDR address of the MTE instruction is out of range" in the EP domain is caused by the abnormal process of the first error. In this case, check the host and plogs of the rank at the exit time to check whether other abnormal behaviors exist.
+    If the op\_type in the plog log of the first error card is MoedistributeDispatch or MoeDistributeCombine, and the error is "The DDR address of the MTE instruction is out of range", check whether a network switch fault exists at the error time point; otherwise, the "The DDR address of the MTE instruction is out of range" error within the EP domain is caused by the exception of the first error process, and it is necessary to further check the HOST and plog logs of the Rank at the exit time point to check whether there are other abnormal behaviors.
 
-5. After obtaining the logs, click [here](https://www.hiascend.com/support) to submit feedback.  Perform this operation if the fault persists.
+5. If the issue is still not resolved, you can obtain the logs and click [Link](https://www.hiascend.com/support) to report the issue.
+
+<a id="section5623024911"></a>
 
 ## Fault Example
 
-This example describes how to find the earliest exited process from the device system logs and determine whether the process belongs to scenario 1 or scenario 2.
+This example finds the earliest exited process through the Device system log and confirms that it belongs to Scenario 1 or Scenario 2 above.
 
-1. Log in to the msnpureport tool provided by the physical machine on the server and run the following command to collect device system logs:
+1. Log in to the msnpureport tool that comes with the Server physical machine, and execute the following command to collect the Device system log.
 
-    >**NOTE:**
-    >For details about how to obtain the tool and parameters, see  [msnpureport Tool](https://support.huawei.com/enterprise/en/ascend-computing/ascend-hdk-pid-252764743?category=reference-guides&subcategory=command-reference).
+    >**Note:**
+    >For the acquisition and parameter description of the tool, see [msnpureport Tool](https://support.huawei.com/enterprise/en/ascend-computing/ascend-hdk-pid-252764743?category=reference-guides&subcategory=command-reference).
 
     ```bash
     msnpureport -f
     ```
 
-    After the command is executed, a folder named after the timestamp is generated in the current path, for example,  **2025-12-20-19-11-27**.
+    After execution, a folder named by timestamp is generated under the current path, assumed to be "2025-12-20-19-11-27".
 
-2. Go to the  **slog**  directory of the device log, search for the keyword  **app exit begin**  globally, and sort the results by time.
+2. Enter the Device log slog directory, globally search the "app exit begin" keyword and sort by time.
 
     ```bash
     cd 2025-12-20-19-11-27/slog
@@ -78,13 +84,13 @@ This example describes how to find the earliest exited process from the device s
 
     ![](figures/image_0000002506096920.png)
 
-    The number of output lines depends on the number of processes on a single device \(die\). For example, if a single die has only one process, there should be 16 output lines \(corresponding to 16 dies\). If a single die has two processes, there should be 32 output lines. The rest can be deduced by analogy. The output lines are sorted by time in ascending order. The first line indicates the earliest exit time.
+    The number of output lines depends on the number of processes on a single Device (die). If a single die has only 1 process, there should be 16 lines (corresponding to 16 dies); if a single die has 2 processes, there will be 32 lines, and so on. The output is sorted by time from small to large, and the first line is the earliest exit time.
 
-    For a cross-server decode instance, you need to check another server in the same EP domain, for example, two servers with 32 dies.
+    For a decode instance spanning Servers, the other Server within the same EP domain must also be viewed, for example, 32 dies across two machines.
 
-3. Search for the earliest time and determine the device.
+3. Search and confirm which card it is based on the earliest time.
 
-    For example, if the earliest timestamp is  **15:50:03.650.471**, run the following command to confirm that the earliest device that exits is device 1:
+    For example, if the earliest timestamp is confirmed to be "15:50:03.650.471", execute the following command to confirm that the earliest exited device is device-1.
 
     ```bash
     grep -rn "app exit begin" | grep 2025-12-19-15 | grep "15:50:03.650.471"
@@ -92,12 +98,12 @@ This example describes how to find the earliest exited process from the device s
 
     ![](figures/image_0000002538136543.png)
 
-    >**NOTE:**
-    >Atlas A3 training products/Atlas A3 inference products: This product uses the dual-die architecture. The two dies share the OS.  **dev-os-0**  contains  **device-0**  and  **device-1**.
+    >**Description:**
+    >Atlas A3 products: This product uses a dual-die architecture, where two dies share the OS, and dev-os-0 contains device-0 and device-1.
 
-4. Analyze whether an error is reported before the device 1 process exits and check the direct cause of the error.
+4. Analyze whether there is an error before the device-1 process exit and the direct cause of the error.
 
-    Open the log file of the device 1 process, view the context of  **app exit begin**  at the time when the error is reported, and check whether an error is reported before the process exits and the direct cause of the error.
+    Open the device-1 process log file, view the context of "app exit begin" at the corresponding error time point, and check whether there is an error before process exit and the direct cause of the error.
 
     ```bash
     vi dev-os-0/debug/device-1/device-1_20251219114418919.log
@@ -105,4 +111,4 @@ This example describes how to find the earliest exited process from the device s
 
     ![](figures/image_0000002537993743.png)
 
-    According to the logs, a task error occurs on device 1 before  **app exit begin**  \(that is, before the process exits\). This error causes the process to exit. The specific symptom is that an error is reported during the execution of the MoE communication operator in the plog of device 1. Therefore, it can be determined that the error is the direct cause of the instance exception.
+    Through the log, it is found that device-1 had a task error before "app exit begin" (that is, before the process exit action began). This error caused the process exit, specifically manifested as the Moe communication operator execution error in the plog of device-1. Therefore, it can basically be confirmed that this error is the direct cause of the instance exception.

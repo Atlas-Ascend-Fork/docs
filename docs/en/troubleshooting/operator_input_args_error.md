@@ -1,22 +1,28 @@
-# Operator Input Argument Errors
+# Operator Input args Error
+
+<!-- md-trans-meta sourceCommit=6cd29bdd84cdddc273ad662dd3b2784d5ad66033 translatedAt=2026-12-08T03:38:38.234Z pushedAt=2026-12-22T06:40:32.745Z nl=2 -->
 
 ## Symptom
 
-The host application logs \(**log/\[run|debug\]/plog/plog-_pid_\__\*_.log**\) contain the following error information. YYYY-MM-DD-HH:MM:SS.fff.uuu (year-month-day-hour:minute:second.millisecond.microsecond) represents the log output time.
+The following error is reported in the host application logs (**log/\[run|debug\]/plog/plog-_pid_\_\*.log**), where *YYYY-MM-DD-HH:MM:SS.fff.uuu* (*year-month-day-hour:minute:second.millisecond.microsecond*) indicates the time when the log is output.
 
-```text
+```bash
 [ERROR] RUNTIME(85483,python):YYYY‑MM‑DD‑HH:MM:SS.fff.uuu [task_info.cc:1678]85658 PrintErrorInfoForDavinciTask:Aicore kernel execute failed, device_id=0, stream_id=2, report_stream_id=2, task_id=57783, flip_num=3, fault kernel_name=RealDiv_ee98c6628030785f610b924ab1557b31_high_precision_210000000, fault kernel info ext=none, program id=9, hash=10612039229658031084.
-[ERROR] RUNTIME(85483,python):YYYY‑MM‑DD‑HH:MM:SS.fff.uuu [task_info.cc:1617]85658 GetArgsInfo:[AIC_INFO] args(0 to 9) after execute:0x4f453840, 0x124201ea7400, 0x12420240cc00, 0x1241c006dc28, 0x124100011000, 0x1, 0x1, 0x1, 0,
+[ERROR] RUNTIME(85483,python):YYYY‑MM‑DD‑HH:MM:SS.fff.uuu [task_info.cc:1617]85658 GetArgsInfo:[AIC_INFO] args(0 to 9) after execute:0x4f453840, 0x124201ea7400, 0x12420240cc00, 0x1241c006dc28, 0x124100011000, 0x1, 0x1, 0x1, 0,  
 ```
 
-## Fault Root Causes
+## Root Cause
 
-In the error information of the plogs, the  **args\(_xxxx_\) after execute**  part is critical. Check whether the parameter address in the  **args after execute**  part is proper. If  **0**  is displayed, the address allocation is incorrect.
+In the error information in the plog log, the **args\(_xxxx_\) after execute** log is critical. Check whether the parameter address at **args after execute** is reasonable. If **0** appears, it can be determined that the error is caused by incorrect address allocation.
 
-On the  Atlas training products, the address starts with  **0x1240**. If the address does not start with  **0x1240**, an exception may occur. In the preceding error logs,  **0x4f453840**,  **0x124201ea7400**,  **0x12420240cc00**, and  **0x1241c006dc28**  are displayed in  **args after execute**  on the  Atlas training products. The first parameter  **0x4f453840**  does not start with  **0x1240**. It is suspected that the parameter address is the host memory address instead of the device memory address. As a result, the AI Core fails to read data.
+<!-- npu="910" id1 -->
+On Atlas training products, addresses start with **0x1240**. If an address that does not start with **0x1240** appears, it may be abnormal and needs to be checked. In the preceding error log, on Atlas training products, the information at **args after execute** includes **0x4f453840**, **0x124201ea7400**, **0x12420240cc00**, and **0x1241c006dc28**. The first parameter **0x4f453840** does not start with **0x1240**. It is suspected that this parameter address is a host memory address instead of a device memory address, causing the AI Core to read it incorrectly.
+<!-- end id1 -->
 
-On the  Atlas A2 training products/Atlas A2 inference products, the address does not start with  **0x1240**. If the address starts with  **0x1240**, an exception may occur.
+<!-- npu="910b" id2 -->
+On Atlas A2 products, addresses do not start with **0x1240**. If an address that starts with **0x1240** appears, it may be abnormal and needs to be checked.
+<!-- end id2 -->
 
 ## Solution
 
-Check the training script. If division is used, for example,  **cpu\_tensor/npu\_tensor**  is used, the AI Core will fail to read data. The reason is that  **cpu\_tensor**  is the host memory address and  **npu\_tensor**  is the device memory address. In this case, you need to change these two addresses to the device memory addresses.
+Check the training script. For the places where division is used (for example, where **cpu\_tensor/npu\_tensor** is used), because **cpu\_tensor** is a host memory address while **npu\_tensor** is a device memory address, this causes incorrect reads by the AI Core. Change both to device memory addresses.

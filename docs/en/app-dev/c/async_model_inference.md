@@ -1,6 +1,6 @@
 # Asynchronous Model Inference
 
-<!-- md-trans-meta sourceCommit=fc161aa801bc6bad9265578932803f7e008ac561 translatedAt=2026-10-16T02:34:51.973Z pushedAt=2026-10-21T03:25:03.467Z nl=2 -->
+<!-- md-trans-meta sourceCommit=53df33e8f1b2b7dc15fbbc9bd9050569c614339d translatedAt=2026-12-08T03:17:11.382Z pushedAt=2026-12-22T06:40:20.819Z nl=2 -->
 
 This section describes how asynchronous inference APIs work with callback functions to deliver a callback task at regular intervals and obtain the asynchronous inference results generated in the preceding interval.
 
@@ -32,7 +32,9 @@ The key APIs are described as follows:
 
 The following sample code shows the key steps of the asynchronous model inference function. It is for reference only and cannot be directly copied, compiled, and run. After calling an API, add branches for exception handling and record error logs and prompt logs. These are not listed one by one here.
 
+<!-- npu="910,310p,310b" id1 -->
 You can click [resnet50\_async\_imagenet\_classification](https://gitee.com/ascend/samples/tree/master/cplusplus/level2_simple_inference/1_classification/resnet50_async_imagenet_classification) to obtain the sample code.
+<!-- end id1 -->
 
 ```cpp
 #include "acl/acl.h"

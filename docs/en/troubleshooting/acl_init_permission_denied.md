@@ -1,12 +1,14 @@
 # acl API Initialization Error Due to Insufficient Permission to Execute an App
 
+<!-- md-trans-meta sourceCommit=53df33e8f1b2b7dc15fbbc9bd9050569c614339d translatedAt=2026-12-08T03:23:43.602Z pushedAt=2026-12-22T06:40:32.722Z nl=2 -->
+
 ## Symptom
 
 The user process reports an error and exits.
 
 Check the application log and find a message indicating that the device information fails to be obtained, resulting in the initialization failure. A log snippet is as follows:
 
-```text
+```bash
 [ERROR] RUNTIME(89696,main):YYYY‑MM‑DD‑HH:MM:SS.fff.uuu [runtime.cc:1065]89696 CheckHaveDevice:[INIT][DEFAULT]Call halGetDeviceInfo failed: drvRet=4, module type=0, info type=1.
 [ERROR] ASCENDCL(89696,main):YYYY‑MM‑DD‑HH:MM:SS.fff.uuu [acl.cpp:164]89696 aclInit: [INIT][DEFAULT][Init][Version]init soc version failed, ret = 507008
 [ERROR] RUNTIME(89696,main):YYYY‑MM‑DD‑HH:MM:SS.fff.uuu [api_impl.cc:3490]89696 GetDevErrMsg:report error module_type=3, module_name=EE8888
@@ -45,7 +47,7 @@ The possible causes are as follows:
 
         In this file,  **Driver\_Install\_Path\_Param**  indicates the installation path of the driver package.
 
-    2. Access the driver installation path and use upgrade-tool to check the version of the file system running on the device. If the version can be queried, the device is started properly.
+    2. Enter the driver installation path and use the upgrade-tool to view the file system version running on the device side. If the version can be queried normally, the device side has started normally.
 
         ```bash
         ./upgrade-tool --device_index -1 --system_version
@@ -73,7 +75,7 @@ The possible causes are as follows:
         ```
 
     2. Run the app again.
-    3. Obtain the app log from the log storage path.
+    3. Obtain the application log from the log storage path.
 
         The default path for storing log files is  **$HOME/ascend/log**.
 

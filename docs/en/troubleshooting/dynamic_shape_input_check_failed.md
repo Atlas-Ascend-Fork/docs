@@ -1,10 +1,12 @@
 # Failure in Verifying the Input Size of the Dynamic-Shape Model
 
+<!-- md-trans-meta sourceCommit=04551a91196ecbee7158c0c762e8f28b12c94c5f translatedAt=2026-12-08T03:31:24.104Z pushedAt=2026-12-22T06:40:32.735Z nl=2 -->
+
 ## Symptom
 
 The input size of the dynamic-shape model fails to be verified. The plog contains the following key information: "tensor size mismatches. expected: ..., but given ..."
 
-```text
+```bash
 17480:[ERROR] GE(187626,python3):YYYY‑MM‑DD‑HH:MM:SS.fff.uuu [execution_engine.cc:450]191154 ValidInputTensor:ErrorNo: 1343225860(Internal errors) [EXEC][EXEC][Check][Size] for [PartitionedCall_14(PartitionedCall)] Input[40]:tensor size mismatches.expected: 768032, but given 32.
 ```
 
@@ -26,5 +28,5 @@ Check whether the shape inference result of the current node is correct \(that i
 
 ![](figures/image_0000001927835337.png)
 
->**NOTE:**
->After running the  **export ASCEND\_GLOBAL\_LOG\_LEVEL=0**  command to enable the debug-level log and completing the debugging, run the  **export ASCEND\_GLOBAL\_LOG\_LEVEL=3**  command to enable the error-level log. For details about the log levels, see  [Log Reference](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/910/maintenref/logreference/logreference_0001.html).
+>**Note:** 
+>Execute the **export ASCEND\_GLOBAL\_LOG\_LEVEL=0** command to enable DEBUG logs. After debugging is complete, execute the **export ASCEND\_GLOBAL\_LOG\_LEVEL=3** command to set the log level to **ERROR**. For details about log levels, see [Log Reference](https://gitcode.com/cann/runtime/blob/9.3.0/docs/en/log_ref/README.md).

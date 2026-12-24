@@ -13,5 +13,5 @@ Failed to connect the device.
 
 ## Solution
 
-1. Obtain the host and device logs, and contact technical support at https://www.hiascend.com/support.
+1. Obtain the host and device logs, and contact technical support at <https://www.hiascend.com/support>.
 2. Restart the device.

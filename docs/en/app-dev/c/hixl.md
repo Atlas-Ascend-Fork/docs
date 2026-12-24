@@ -1,6 +1,6 @@
 # Unilateral Communication
 
-<!-- md-trans-meta sourceCommit=fc161aa801bc6bad9265578932803f7e008ac561 translatedAt=2026-10-16T03:13:38.914Z pushedAt=2026-10-22T03:02:32.490Z nl=2 -->
+<!-- md-trans-meta sourceCommit=53df33e8f1b2b7dc15fbbc9bd9050569c614339d translatedAt=2026-12-08T03:33:09.500Z pushedAt=2026-12-22T06:40:20.846Z nl=2 -->
 
 Huawei Xfer Library (HIXL) is a flexible and efficient Ascend unilateral communication library. It provides simple, reliable, and efficient point-to-point data transfer capabilities for cluster scenarios, and exposes them to users through a simple API, bridging multiple AI applications and multiple transfer links. It can be used to build various service scenarios such as large model prefill-decode (PD) disaggregation, parameter switching in reinforcement learning (RL) post-training, and model parameter caching.
 
@@ -44,7 +44,7 @@ This sample scenario is H2RD (data transfer from the host to the remote device),
         int32_t *host_buf = nullptr;
         CHECK_ACL(aclrtMallocHost(reinterpret_cast<void **>(&host_buf), sizeof(int32_t)));
         
-        // Register the host address with HIXL so that the peer can perform unilateral access over the established link.
+        // Register the host address with HIXL so that the peer can perform one-sided access over the established link.
         MemDesc reg_desc{};
         reg_desc.addr = reinterpret_cast<uintptr_t>(host_buf);
         reg_desc.len = sizeof(int32_t);
@@ -75,6 +75,8 @@ This sample scenario is H2RD (data transfer from the host to the remote device),
         reg_desc.len = sizeof(int32_t);
         MemHandle handle = nullptr;
         CHECK_HIXL(hixl_engine.RegisterMem(reg_desc, MEM_DEVICE, handle));
+
+        // The application needs to send reinterpret_cast<uintptr_t>(dev_buf) to the client through its own control channel.
         ```
 
 2. On the client side, initiate a link to the server side.
@@ -88,15 +90,15 @@ This sample scenario is H2RD (data transfer from the host to the remote device),
     - Client side:
 
         ```cpp
-        // Unilateral read: read the prewritten value 1 from MEM_DEVICE of the peer server to the local host memory.
-        // ReceiveServerDevBufAddr is implemented by the application to receive the dev_buf address sent by the server over the control channel.
+        // One-sided read: read the pre-written 1 from the peer server's MEM_DEVICE to the local host memory
+        // ReceiveServerDevBufAddr is implemented by the application and receives the dev_buf address sent by the server through the control channel
         uintptr_t ReceiveServerDevBufAddr();
         uintptr_t remote_dev_addr = ReceiveServerDevBufAddr();
         TransferOpDesc xfer{reinterpret_cast<uintptr_t>(host_buf), remote_dev_addr, sizeof(int32_t)};
         CHECK_HIXL(hixl_engine.TransferSync(remote_engine, READ, {xfer}));
         printf("after READ: %d\n", *host_buf);
         
-        // Unilateral write: write the locally preset host memory value 2 to MEM_DEVICE of the peer server.
+        // One-sided write: write the local preset host memory 2 to the peer server's MEM_DEVICE
         *host_buf = 2;
         CHECK_HIXL(hixl_engine.TransferSync(remote_engine, WRITE, {xfer}));
         ```

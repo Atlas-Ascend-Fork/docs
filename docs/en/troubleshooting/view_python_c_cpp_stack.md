@@ -1,19 +1,21 @@
-# How Do I View the Stacks of Python and C&C++ Applications?
+# How to View the Stack of Python and C/C++ Applications
+
+<!-- md-trans-meta sourceCommit=53df33e8f1b2b7dc15fbbc9bd9050569c614339d translatedAt=2026-12-08T03:47:29.443Z pushedAt=2026-12-22T06:40:32.761Z nl=2 -->
 
 ## Viewing the Stack of a Python Application
 
-The following uses the pyspy tool as an example to describe how to view Python stack information.
+The following uses the py-spy tool to view Python stack information as an example.
 
-Before running the pyspy command, you need to install GDB and py-spy. If GDB is not installed in the environment, you can install it using package manager \(including the  **apt-get install gdb**  and  **yum install gdb**  command\). For details about the installation procedure and usage, see  [GDB official documentation](https://sourceware.org/gdb/). If py-spy is not installed in the environment, run the  **pip3 install py-spy**  command to install it. \(If a message is displayed indicating that the pip version is low, for example, "You are using pip version 19.2.3, however version 24.0 is available", during the installation, run the  **pip3 install --upgrade pip**  command to upgrade pip as prompted.\)
+Before using the py-spy command, gdb and py-spy need to be installed. If gdb is not installed in the environment, installation can be done through package management (for example, the **apt-get install gdb** command or the **yum install gdb** command). For detailed installation steps and usage, see the [GDB official documentation](https://sourceware.org/gdb/). If py-spy is not installed in the environment, use the **pip3 install py-spy** command to install it. If a low pip version is reported during installation, for example _You are using pip version 19.2.3, however version 24.0 is available_, upgrade pip by running the pip3 install --upgrade pip command as prompted.
 
 ```bash
-# Export the stack information of a specified process to a specified file. pid indicates the ID of the suspended user process, and pyspy.log indicates the file that stores the stack information. Replace them with the actual values.
+# Export the stack information of the specified process to the specified file. pid indicates the stuck user process ID, and pyspy.log indicates the file that stores the stack information. Replace them according to the actual situation.
 py-spy dump -p pid > pyspy.log
 ```
 
-The following is an example of the stack information \(_xxxx_  indicates the directory name;  _trainApp_  indicates the training program, depending on the actual service\):
+An example of the stack information is as follows (_xxxx_ indicates the directory name and _trainApp_ indicates the training program, which are determined by the actual business situation and are shown here only as an example):
 
-```text
+```bash
 1 Process 16203: /train/xxxx/xxxx/xxxx/python3.8 -u -m trainApp --config-dir
 2 Python  v3.8.19 (/train/xxxx/xxxx/xxxx/python3.8)
 3
@@ -30,22 +32,18 @@ The following is an example of the stack information \(_xxxx_  indicates the dir
 
 ## Viewing the Stack of a C/C++ Application
 
-Run the GDB command to check the call stack information of the suspended process. If GDB is not installed in the environment, you need to install it using package manager \(including  **apt-get install gdb**  and  **yum install gdb**\). For details about the installation procedure and usage, see  [GDB official documentation](https://sourceware.org/gdb/).
+Use the gdb command to observe the call stack information of the stuck process. If gdb is not installed in the environment, gdb needs to be installed. Installation can be done through package management (for example, apt-get install gdb or yum install gdb). For detailed installation steps and usage, see the [GDB official documentation](https://sourceware.org/gdb/).
 
 ```bash
-# Run the gdb command. pid indicates the ID of the suspended process. Replace it with the actual process ID.
+# First run the gdb command. pid indicates the stuck user process ID. Replace it according to the actual situation.
 gdb -p pid
+# Then view the call stack.
+(gdb)bt
 ```
 
-At the GDB prompt, enter the following command to check the call stack:
+An example of the stack information is as follows:
 
-```text
-(gdb) bt
-```
-
-The following is an example of stack information:
-
-```text
+```bash
 #0 0x0000ffffa9b2b268 in do_futex_wait.constprop () from /lib/aarch64-linux-gnu/libpthread.so.0
 #1 0x0000ffffa9b2b39c in   new_sem_wait_slow.constprop.0 () from /lib/aarch64-linux-gnu/libpthread.so.0
 #2 0x0000ffffa9e96eb8 in PyThread_acquire_lock_timed () from /usr/local/lib/libpython3.8.so.1.0

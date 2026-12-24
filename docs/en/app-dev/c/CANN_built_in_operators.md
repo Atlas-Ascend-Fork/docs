@@ -1,22 +1,22 @@
 # CANN Built-in Operator Call
 
-<!-- md-trans-meta sourceCommit=fc161aa801bc6bad9265578932803f7e008ac561 translatedAt=2026-10-16T02:36:25.759Z pushedAt=2026-10-21T04:06:04.594Z nl=2 -->
+<!-- md-trans-meta sourceCommit=04551a91196ecbee7158c0c762e8f28b12c94c5f translatedAt=2026-12-08T03:18:18.684Z pushedAt=2026-12-22T06:40:20.821Z nl=2 -->
 
 ## Overview
 
 The CANN operator library provides an extensive set of deeply optimized, hardware-friendly, high-performance built-in operators that can be directly applied to AI service. An operator consists of a device-side kernel implementation and a host-side call. For ease of call, each operator provides a corresponding C language API for users to call on the host side, hereinafter referred to as the single-operator API (or operator host API).
 
-This chapter mainly describes the call of single-operator APIs, which adopt the "two-stage API" form, use **aclnn** as the API prefix, and follow the camelCase naming style. The specific format is as follows:
+This chapter mainly describes the call of single-operator APIs, which adopt the "two-phase API" form, use **aclnn** as the API prefix, and follow the camelCase naming style. The specific format is as follows:
 
 ```text
 aclnnStatus aclnnXxxGetWorkspaceSize(const aclTensor *src, ..., aclTensor *out, ..., uint64_t *workspaceSize, aclOpExecutor **executor)
 aclnnStatus aclnnXxx(void *workspace, uint64_t workspaceSize, aclOpExecutor *executor, aclrtStream stream)
 ```
 
-Here, **_Xxx_** indicates the corresponding operator type, such as the Add operator. The specific functions of the two-stage API are as follows:
+Here, "Xxx" indicates the corresponding operator type, such as the Add operator. The specific functions of the two-phase API are as follows:
 
-- First-stage API **aclnn_Xxx_GetWorkspaceSize**: completes tasks such as input parameter verification, output shape inference in dynamic shape scenarios, data tiling, and calculation of the workspace memory size required by the operator during execution.
-- Second-stage API **aclnn_Xxx_**: The executor performs the computation, and the framework automatically calls DFX (for example, Dump and overflow detection) and the **LaunchKernel** API provided by Runtime.
+- First-phase API **aclnnXxxGetWorkspaceSize**: completes tasks such as input parameter verification, output Shape inference in dynamic Shape scenarios, data tiling, and calculation of the workspace memory size required by the operator during execution.
+- Second-phase API **aclnnXxx**: the executor executes the computation, and the framework automatically calls DFX (for example, Dump and overflow detection) and the **LaunchKernel** API provided by Runtime.
 
 ## Operator Classification
 
@@ -29,7 +29,7 @@ CANN operators are mainly classified into the following categories:
 
     Operators that fuse and parallelize collective communication and MatMul computation are collectively referred to as merged compute and communication operators (MC2 operators for short), such as AllGatherMatmul, AlltoAllAllGatherBatchMatMul, BatchMatMulReduceScatterAlltoAll, MatMulAllReduce, MatMulAllReduceAddRmsNorm, and MatMulReduceScatter.
 
-For details about the operator Intermediate Representation (IR) specifications, see "Ascend IR Operator Specifications" in [Operator Library](https://gitcode.com/cann/docs/blob/master/docs/en/ops-lib/0_README.md). For details about the API documentation corresponding to the operators, see "Operator APIs (aclnn)" in [Operator Library](https://gitcode.com/cann/docs/blob/master/docs/en/ops-lib/0_README.md).
+For details about the operator Intermediate Representation (IR) specifications, see "Ascend IR Operator Specifications" in [Operator Library](https://gitcode.com/cann/docs/blob/9.3.0/docs/en/ops-lib/0_README.md). For details about the API documentation corresponding to operators, see "Operator APIs (aclnn)" in [Operator Library](https://gitcode.com/cann/docs/blob/9.3.0/docs/en/ops-lib/0_README.md).
 
 When calling operator APIs, include the required header files and library files. Replace **$\{INSTALL\_DIR\}** with the file storage path after CANN software installation. For example, when it is installed by the **root** user, the default file storage path is **/usr/local/Ascend/cann**.
 
@@ -38,8 +38,6 @@ When calling operator APIs, include the required header files and library files.
     **aclnnop/aclnn\_\*.h** (\* indicates the specific operator name).
 
 - Library file path: **$\{INSTALL\_DIR\}/lib64/** by default. You can reference the general library files of all operator categories: **libopapi\_math.so**, **libopapi\_nn.so**, **libopapi\_cv.so**, and **libopapi\_transformer.so**. Note that starting from CANN 8.5.0, the general library file **libopapi.so** for all operators is deprecated. Do not use it.
-
-To learn more about the implementation of the CANN operator library, visit the [CANN open-source project](https://gitcode.com/cann).
 
 ## Single-Operator API Call Process
 
@@ -55,14 +53,14 @@ The key APIs are described as follows. For details about the **acl**-prefixed AP
 3. **Allocate data memory and transfer data.**
 
     1. Call **aclrtMalloc** to allocate memory on the device to store the input and output data of the operator to be executed.
-    2. Call APIs such as **aclCreateTensor** and **aclCreateIntArray** to construct the input and output parameters of the operator. For details about the related APIs, see "Common APIs" in [Operator Library](https://gitcode.com/cann/docs/blob/master/docs/en/ops-lib/0_README.md).
+    2. Call **aclCreateTensor**, **aclCreateIntArray**, and other APIs to construct the input and output parameters of the operator. For details about the related APIs, see "Common APIs" in [Operator Library](https://gitcode.com/cann/docs/blob/9.3.0/docs/en/ops-lib/0_README.md).
 
     If data on the host needs to be transferred to the device, call **aclrtMemcpy** (synchronous API) or **aclrtMemcpyAsync** (asynchronous API) to transfer data through memory copy.
 
 4. **Calculate the workspace and execute the operator.**
-    1. Call the **acl_xx__Xxx_GetWorkspaceSize** API to obtain the operator input parameters and calculate the workspace size required for executing the operator.
+    1. Call the **aclxxXxxGetWorkspaceSize** API to obtain the operator input parameters and calculate the workspace size required for executing the operator.
     2. Call the **aclrtMalloc** API to allocate memory on the device side based on the workspace size.
-    3. Call the **acl_xx__Xxx_** API to execute the computation and obtain the result.
+    3. Call the **aclxxXxx** API to execute the computation and obtain the result.
 
 5. Call the **aclrtSynchronizeStream** API to **block the application** until all tasks in the specified stream are complete.
 6. Call the **aclrtFree** API to **release the memory**.
@@ -70,7 +68,7 @@ The key APIs are described as follows. For details about the **acl**-prefixed AP
     If the operator execution result data on the device needs to be transferred to the host, call the **aclrtMemcpy** API (synchronous API) or the **aclrtMemcpyAsync** API (asynchronous API) to transfer the data through memory copy, and then release the memory.
 
 7. **Release runtime resources**.
-    1. Call APIs such as **aclDestroyTensor** and **aclDestroyIntArray** to release the operator input and output parameters. For details about the related APIs, see "Common APIs" in [Operator Library](https://gitcode.com/cann/docs/blob/master/docs/en/ops-lib/0_README.md).
+    1. Call **aclDestroyTensor**, **aclDestroyIntArray**, and other APIs to release the input and output parameters of the operator. For details about the related APIs, see "Common APIs" in [Operator Library](https://gitcode.com/cann/docs/blob/9.3.0/docs/en/ops-lib/0_README.md).
     2. After all data is released, call APIs such as **aclrtDestroyStream** and **aclrtResetDevice** to release the runtime resources (stream, context, and device) in sequence.
 
 8. **Perform deinitialization:** Call the **aclFinalize** API to implement deinitialization.
@@ -79,7 +77,7 @@ The key APIs are described as follows. For details about the **acl**-prefixed AP
 
 ## Sample Code
 
-Using the **Add operator API call** as an example, this section describes the basic logic of the operator's two-stage API call. The call process of other operators is similar. Modify it as needed based on the actual situation.
+Using the **Add operator API call** as an example, this section describes the basic logic of the operator's two-phase API call. The call process of other operators is similar. Modify it as needed based on the actual situation.
 
 The Add operator implements tensor addition, and its calculation formula is y=x<sub>1</sub>+αxx<sub>2</sub>. You can obtain the following sample code and name the file **test\_add.cpp**. The code is as follows:
 
@@ -269,13 +267,13 @@ include_directories(
 target_link_libraries(opapi_test PRIVATE
                       ${ASCEND_PATH}/lib64/libascendcl.so
                       ${ASCEND_PATH}/lib64/libnnopbase.so
-                      ${ASCEND_PATH}/lib64/libopapi_${ops_project}.so)
+                      ${ASCEND_PATH}/lib64/libopapi_math.so)
 
 # The executable file is located in the bin directory under the directory where the CMakeLists file resides.
 install(TARGETS opapi_test DESTINATION ${CMAKE_RUNTIME_OUTPUT_DIRECTORY})
 ```
 
-Here, **$\{ops\_project\}** indicates different types of operator libraries. Reference them as required:
+The Add operator belongs to the Math category. This example links `libopapi_math.so`. For other operators, select the dependency based on the operator library to which they belong:
 
 - Math operators: reference the corresponding **libopapi\_math.so**.
 - NN operators: reference **libopapi\_math.so** and **libopapi\_nn.so**.
@@ -290,8 +288,12 @@ find_package(Threads REQUIRED)
 target_link_libraries(opapi_test PRIVATE
                       ${ASCEND_PATH}/lib64/libascendcl.so
                       ${ASCEND_PATH}/lib64/libnnopbase.so
-                      ${ASCEND_PATH}/lib64/libopapi_${ops_project}.so
+                      ${ASCEND_PATH}/lib64/libopapi_math.so
+                      ${ASCEND_PATH}/lib64/libopapi_transformer.so
+                      ${ASCEND_PATH}/lib64/libc_sec.so
+                      -Wl,--no-as-needed
                       ${ASCEND_PATH}/lib64/libhccl.so      # Collective communication library file
+                      ${ASCEND_PATH}/lib64/libhccl_fwk.so
                       ${CMAKE_THREAD_LIBS_INIT})            # Library file that multithreading depends on
 ```
 

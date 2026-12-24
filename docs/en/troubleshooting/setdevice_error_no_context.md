@@ -1,12 +1,14 @@
 # No Context Is Available Due to an Error in Invoking the SetDevice Interface
 
+<!-- md-trans-meta sourceCommit=53df33e8f1b2b7dc15fbbc9bd9050569c614339d translatedAt=2026-12-08T03:40:41.061Z pushedAt=2026-12-22T06:40:32.749Z nl=2 -->
+
 ## Symptom
 
 Collect the log file by referring to  [Collect Information About Process Interruption](collect_process_interrupt_info.md). The following uses  **$\{HOME\}/err\_log\_info/**  as an example of directory for storing collected logs.
 
 The host application log file \(**$\{HOME\}/err\_log\_info/log/\[run|debug\]/plog/plog-_pid_\_\*.log**\) contains the keywords  **ctx is NULL**  and  **context pointer null**. A log example is as follows:
 
-```text
+```bash
 [ERROR]RUNTIME(2977549,test_incre):YYYY‑MM‑DD‑HH:MM:SS.fff.uuu[api_impl.cc:5544]2978321 CtxGetSysParamOpt:report error module_type=3,module_name=EE8888
 [ERROR]RUNTIME(2977549,test_incre):YYYY‑MM‑DD‑HH:MM:SS.fff.uuu[api_impl.cc:5544]2978321 CtxGetSysParamOpt:ctx is null!
 [ERROR]RUNTIME(2977549,test_incre):YYYY‑MM‑DD‑HH:MM:SS.fff.uuu[api_c.cc:5200]2978321 rtCtxGetSysParamOpt:ErrCode=107002, desc=[context pointer null],InnerCode=0x7070001
@@ -33,7 +35,7 @@ Run the  **export ASCEND\_GLOBAL\_LOG\_LEVEL=1**  command to set the log level t
 
         **Error Scenario Example**: The SetDevice operation is performed, but no device exists in the operating environment.
 
-        ```text
+        ```bash
         [root@localhost plog]# grep -rn "SetDevice"
         plog-27441_******.log:2210:[INFO] ASCENDCL(28980,python3):YYYY‑MM‑DD‑HH:MM:SS.fff.uuu [device.cpp:148]28980 aclrtSetDevice: start to execute aclrtSetDevice, deviceId = 0
         plog-27441_******.log:2231:[INFO] RUNTIME(28980,python3):YYYY‑MM‑DD‑HH:MM:SS.fff.uuu [api_c.cc:1798] 28980 rtSetDevice: There is no devId, do nothing.
@@ -52,7 +54,7 @@ Run the  **export ASCEND\_GLOBAL\_LOG\_LEVEL=1**  command to set the log level t
         plog-27441_******.log:9528:[INFO] HCCL(30104,host_cpu_executor):YYYY‑MM‑DD‑HH:MM:SS.fff.uuu [hccl_impl_base.cc:2657] [30104][SetDevice]exit
         ```
 
-        ```text
+        ```bash
         [root@localhost plog]# grep -rn "ERROR"
         plog-27441_******.log:36899:[ERROR] RUNTIME(28980,python3:YYYY‑MM‑DD‑HH:MM:SS.fff.uuu) [api_impl.cc:1038]28980 GetMaxStreamAndTask:[FINAL][FINAL]report error module_type=3, module_name=EE8888
         plog-27441_******.log:36900:[ERROR] RUNTIME(28980,python3:YYYY‑MM‑DD‑HH:MM:SS.fff.uuu) [api_impl.cc:1038]28980 GetMaxStreamAndTask:[FINAL][FINAL]ctx is NULL!
@@ -64,9 +66,9 @@ Run the  **export ASCEND\_GLOBAL\_LOG\_LEVEL=1**  command to set the log level t
 
     - In the multi-thread scenario, check whether the SetDevice operation thread is the same as the thread that reports the error. Check whether the SetDevice operation is performed only for the main thread \(thread ID: 2977549\) and not for the sub-thread \(thread ID: 2978321\). If yes, no context is available in the subthread.
 
-        **Error Scenario Example**: SetDevice is performed only for the main thread and not for other thread. As a result, an error is reported.
+        **Error scenario examples**: **SetDevice** is performed only for the main thread, and **SetDevice** is not performed for other threads, which causes an error.
 
-        ```text
+        ```bash
         [root@localhost plog]# grep -rn "ERROR"
         104069:[ERROR] RUNTIME(2977549, test_incre):YYYY‑MM‑DD‑HH:MM:SS.fff.uuu  [api_impl.cc:5544]2978321
         CtxGetSysParamOpt:report error module_type=3, module_name=EE8888
@@ -94,7 +96,7 @@ Run the  **export ASCEND\_GLOBAL\_LOG\_LEVEL=1**  command to set the log level t
 
         **Error Scenario Example**: An error is reported because the SetDevice interface is not invoked before memory allocation.
 
-        ```text
+        ```bash
         [ERROR] RUNTIME(44525,python) :YYYY‑MM‑DD‑HH:MM:SS.fff.uuu [api_impl.cc:1401]45179 DevMalloc: [DUMP] [DEFAULT] report error module_type=3, module_name=EE8888
         [ERROR] RUNTIME(44525,python) :YYYY‑MM‑DD‑HH:MM:SS.fff.uuu [api_impl.cc:1401]45179 DevMalloc: [DUMP] [DEFAULT] ctx is NULL!
         [INFO] GE(44525,python) :YYYY‑MM‑DD‑HH:MM:SS.fff.uuu [error_manager.cc:296]45179 ReportInterErrMessage:report error message, error_code:EE8888, work_stream_id:4452545179

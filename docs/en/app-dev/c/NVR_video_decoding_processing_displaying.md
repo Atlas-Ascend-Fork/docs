@@ -1,6 +1,6 @@
 # Video Decoding, Processing, and Display in NVR Scenarios
 
-<!-- md-trans-meta sourceCommit=fc161aa801bc6bad9265578932803f7e008ac561 translatedAt=2026-10-16T03:24:27.385Z pushedAt=2026-10-22T06:45:32.877Z nl=2 -->
+<!-- md-trans-meta sourceCommit=04551a91196ecbee7158c0c762e8f28b12c94c5f translatedAt=2026-12-08T03:35:40.233Z pushedAt=2026-12-22T06:40:20.851Z nl=2 -->
 
 This section describes the typical process, key APIs, and precautions of NVR video service processing.
 
@@ -239,7 +239,7 @@ HIFB is used to manage overlay graphics layers. It not only provides the basic f
 
 1. Call **open** to **open the fb device** through system calls. The device files fb0 to fb4 correspond to layers G0 to G4. G0 and G1 are HD layers, G2 is the mouse layer, and G3 and G4 are SD layers.
 
-    For details about the fb device, VO device, supported color formats, and resolution corresponding to each layer, see the description of the HIFB overlay graphics layer management function in [DVPP Media Acceleration Library](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/latest/API/dvpp/dvpp_03_0000.html).
+    For details about the fb device, VO device, supported color formats, and resolution corresponding to each layer, see the description of the HIFB overlay graphics layer management function in [DVPP Media Acceleration Library](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/930/API/dvpp/dvpp_03_0000.html).
 
 2. Call **ioctl** and pass the command code **FBIOGET\_VSCREENINFO** to **obtain the basic screen attributes**.
 3. Call **ioctl** and pass the command code **FBIOPUT\_VSCREENINFO** to **set the basic screen attributes**.

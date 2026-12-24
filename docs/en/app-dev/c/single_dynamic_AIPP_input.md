@@ -1,6 +1,6 @@
 # Dynamic AIPP (Single Dynamic AIPP Input)
 
-<!-- md-trans-meta sourceCommit=fc161aa801bc6bad9265578932803f7e008ac561 translatedAt=2026-10-16T03:32:49.143Z pushedAt=2026-10-22T07:37:54.792Z nl=2 -->
+<!-- md-trans-meta sourceCommit=04551a91196ecbee7158c0c762e8f28b12c94c5f translatedAt=2026-12-08T03:37:52.818Z pushedAt=2026-12-22T06:40:20.854Z nl=2 -->
 
 This section describes the key APIs and sample code involved in a model with a single dynamic AIPP input during model inference.
 
@@ -12,7 +12,7 @@ This section focuses on the differences between model inference in the dynamic A
 
 - **During model building**, configure the parameters related to dynamic AIPP:
 
-    **When building a model**, configure the dynamic AIPP mode through the **insert\_op\_conf** parameter of the ATC tool. For details about the ATC tool parameters, see "Command Line Options \> Advanced Options \> Feature Options \> --insert\_op\_conf" in [Ascend Tensor Compiler (ATC)](https://hiascend.com/document/redirect/cannCommunityATC).
+    **During model building**, configure the dynamic AIPP mode through the `insert_op_conf` parameter of the ATC tool. For details about the ATC tool parameters, see "Parameter Description > Advanced Function Parameters > Feature Options > `insert_op_conf`" in [ATC Offline Model Compilation Tool](https://gitcode.com/cann/ge/blob/9.3.0/docs/en/user_guides/atc_tools/README.md).
 
     **After the model is built**, a new input (hereinafter referred to as the dynamic AIPP input) is added to the generated OM model. During model inference, specific AIPP configuration values are provided through this new input.
 

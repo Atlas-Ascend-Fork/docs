@@ -1,8 +1,10 @@
 # VDEC Performance Deterioration
 
+<!-- md-trans-meta sourceCommit=53df33e8f1b2b7dc15fbbc9bd9050569c614339d translatedAt=2026-12-08T03:44:35.664Z pushedAt=2026-12-22T06:40:32.755Z nl=2 -->
+
 ## Symptom
 
-The VDEC performance deteriorates, inferior to the released VDEC performance specifications. As a result, frame freezing occurs.
+The VDEC decoding performance is lower than the published performance specification, which leads to stuttering and other symptoms.
 
 ## Possible Cause
 

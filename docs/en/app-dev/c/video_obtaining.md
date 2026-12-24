@@ -1,8 +1,8 @@
 # Video Data Obtaining Function
 
-<!-- md-trans-meta sourceCommit=fc161aa801bc6bad9265578932803f7e008ac561 translatedAt=2026-10-16T03:36:11.352Z pushedAt=2026-10-22T08:38:52.190Z nl=2 -->
+<!-- md-trans-meta sourceCommit=53df33e8f1b2b7dc15fbbc9bd9050569c614339d translatedAt=2026-12-08T03:39:57.046Z pushedAt=2026-12-22T06:40:20.857Z nl=2 -->
 
-The video obtaining function requires the cooperation of multiple functional modules such as ISP, MIPI Rx, and VI. This section describes the overall API call flow of the video data obtaining function, the API call flow of each functional module, and the precautions.
+The video obtaining function requires the cooperation of multiple functional modules such as ISP, MIPI Rx, and VI. This section describes the overall API call process of the video data obtaining function, the API call process of each functional module, and the precautions.
 
 Currently, the video data obtaining function is implemented through the cooperation of the following functional modules:
 
@@ -31,7 +31,7 @@ The API call process is described as follows:
 5. Use the VI functional API to obtain processed image data. For the API call process, see [Obtaining Processed Image Data](#section13127438161814).
 6. Use the ISP functional API to release ISP module resources. For the API call process, see [Releasing ISP Module Resources](#section053155901816).
 7. Use the VI functional API to release VI module resources. For the API call process, see [Releasing VI Module Resources](#section1909173011193).
-8. Use the MIPI Rx ioctl command word to exit the MIPI/sensor hardware. For the API call flow, see [Exiting the MIPI/Sensor Hardware](#section440174412194).
+8. Use the MIPI Rx ioctl command word to exit the MIPI/sensor hardware. For the API call process, see [Exiting the MIPI/Sensor Hardware](#section440174412194).
 9. Call the **hi\_mpi\_sys\_exit** API to release the media data processing system resources.
 
 <a id="section5234939161715"></a>
@@ -145,7 +145,7 @@ The initialization flow of the VI module varies depending on the data source, da
 
     After VI image processing is complete, you can obtain the processed image on the corresponding VI channel and perform related processing. The typical API call process is as follows:
 
-    1. (Optional) Use the system file handle + select/epoll wait mechanism to wait for the image processing completion event. You can obtain the system file handle of a specified channel through the **hi\_mpi\_vi\_get\_chn\_fd** API. After a frame of image data is obtained and processed in the background, the system select/epoll read wait request is woken up.
+    1. (Optional) Use the system file handle + select/epoll wait mechanism to wait for the image processing completion event. You can obtain the system file handle of the specified channel through the **hi_mpi_vi_get_chn_fd** API. After obtaining and processing a frame of image data, the system select/epoll read-wait request is woken up.
     2. Call the **hi\_mpi\_vi\_get\_chn\_frame** API to obtain the processed image data. At this point, the memory resource corresponding to the image data is automatically occupied by the user. After processing the image data, the user must call the **hi\_mpi\_vi\_release\_chn\_frame** API to release the memory resource of the corresponding image.
     3. If the user obtains image data through the **hi\_mpi\_vi\_get\_chn\_frame** API and wants to publish it to other processes, the user can obtain the **acltdtBuf** handle through the returned **hi\_video\_frame.user\_data\[0\]**, and then publish the object to other processes by combining the shared buffer management APIs (such as **acltdtCopyBufRef**) and the shared queue management APIs (such as **acltdtEnqueue**).
 

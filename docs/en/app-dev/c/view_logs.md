@@ -1,6 +1,6 @@
 # Viewing Logs
 
-<!-- md-trans-meta sourceCommit=fc161aa801bc6bad9265578932803f7e008ac561 translatedAt=2026-10-16T03:35:53.990Z pushedAt=2026-10-22T08:46:37.188Z nl=2 -->
+<!-- md-trans-meta sourceCommit=04551a91196ecbee7158c0c762e8f28b12c94c5f translatedAt=2026-12-08T03:40:04.636Z pushedAt=2026-12-22T06:40:20.858Z nl=2 -->
 
 Logs are mainly used to record the running process and exception information of the system, helping users quickly locate problems that occur during system running and debug programs during development. Logs are classified as follows:
 
@@ -12,4 +12,4 @@ Logs are mainly used to record the running process and exception information of 
   - Logs printed by components such as GE, Runtime, and HCCL on the host side.
   - Logs printed by the AI CPU process on the device side.
 
-For details about how to view logs and set log levels, see [Log Reference](https://gitcode.com/cann/runtime/blob/master/docs/en/log_ref/README.md).
+For details about how to view logs and set log levels, see [Log Reference](https://gitcode.com/cann/runtime/blob/9.3.0/docs/en/log_ref/README.md).

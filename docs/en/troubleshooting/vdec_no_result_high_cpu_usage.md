@@ -1,5 +1,7 @@
 # No Error Is Reported During VDEC, But No Decoding Result Is Output and the CPU Usage is High
 
+<!-- md-trans-meta sourceCommit=a2f32f2ecdac2b86841bbae24b2925e8d56c67ee translatedAt=2026-12-08T03:46:50.395Z pushedAt=2026-12-22T06:40:32.759Z nl=2 -->
+
 ## Symptom
 
 Check the app log and find that no error is reported and no decoding result is output. Run the  **top**  command on the Linux server where the app is running, and find that the CPU usage of the app process keeps increasing.
@@ -24,7 +26,7 @@ Check the app log and find that no error is reported and no decoding result is o
             ERROR_LOG("aclrtSetCurrentContext failed, errorCode = %d", static_cast<int32_t>(ret));
             return ((void*)(-1));
         }
-
+    
         INFO_LOG("thread start ");
         while (runFlag) {
             // Notice: timeout 1000ms
@@ -42,7 +44,9 @@ Check the app log and find that no error is reported and no decoding result is o
     while (runFlag) {
             // Notice: timeout 1000ms
             aclError ret = aclrtProcessReport(1000);
-            printf("aclrtProcessReport failed, ret=%d.\n", ret);
+            if (ret != ACL_SUCCESS) {
+                    printf("aclrtProcessReport failed, ret=%d.\n", ret);
+            }
     }
     ```
 
@@ -50,7 +54,7 @@ Check the app log and find that no error is reported and no decoding result is o
 
     If the following information is displayed repeatedly,  **aclrtProcessReport**  fails to be called:
 
-    ```text
+    ```bash
     aclrtProcessReport failed, ret = 107012
     ```
 

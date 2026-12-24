@@ -1,6 +1,6 @@
 # Properly Using VDEC Decode Frame Skipping to Reduce Memory Allocation, Relieve VPC Load, and Improve Performance
 
-<!-- md-trans-meta sourceCommit=fc161aa801bc6bad9265578932803f7e008ac561 translatedAt=2026-10-16T02:46:12.318Z pushedAt=2026-10-21T07:40:16.769Z nl=2 -->
+<!-- md-trans-meta sourceCommit=53df33e8f1b2b7dc15fbbc9bd9050569c614339d translatedAt=2026-12-08T03:23:38.279Z pushedAt=2026-12-22T06:40:20.829Z nl=2 -->
 
 ## Background
 

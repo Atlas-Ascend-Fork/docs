@@ -1,25 +1,27 @@
 # Checking Memory Statistics of Each CANN Component
 
+<!-- md-trans-meta sourceCommit=629f5ce098d7a48d9002773b999ae0b5ccfff24d translatedAt=2026-12-08T03:47:30.737Z pushedAt=2026-12-22T06:40:32.762Z nl=2 -->
+
 1. Check and analyze logs.
 
-    Search for the keyword  **mem\_stats**  in the user-mode plog on the host. The following is an example of the search result. YYYY-MM-DD-HH:MM:SS.fff.uuu (year-month-day-hour:minute:second.millisecond.microsecond) represents the log output time.
+    **Keyword:** Search for the keyword **mem\_stats** in the user-mode plog on the host. The following is an example of the search result. *YYYY-MM-DD-HH:MM:SS.fff.uuu* (*year-month-day-hour:minute:second.millisecond.microsecond*) represents the log output time.
 
-    ```text
+    ```bash
     [INFO] DRV(4176893,python3.7):YYYY‑MM‑DD‑HH:MM:SS.fff.uuu [ascend][curpid: 4176893, 4185695][drv][devmm][_svm_mem_stats_show 148]SVM_MEM Mem stats (Bytes). (module_name=RUNTIME; module_id=7; current_alloced_size=19927040; alloced_peak_size=19927040; alloc_cnt=37; free_cnt=0)
     [INFO] DRV(4176893,python3.7):YYYY‑MM‑DD‑HH:MM:SS.fff.uuu [ascend][curpid: 4176893, 4185695][drv][devmm][_svm_mem_stats_show 148]DEV_MEM dev6 Mem stats (Bytes). (module_name=HCCL; module_id=3; current_alloced_size=419467264; alloced_peak_size=419500032; alloc_cnt=6; free_cnt=2)
     [INFO] DRV(4176893,python3.7):YYYY‑MM‑DD‑HH:MM:SS.fff.uuu [ascend][curpid: 4176893, 4185695][drv][devmm][_svm_mem_stats_show 148]DEV_MEM dev6 Mem stats (Bytes). (module_name=APP; module_id=33; current_alloced_size=64680361984; alloced_peak_size=64680361984; alloc_cnt=3113; free_cnt=0)
     ```
 
-    Log level: Memory statistics are printed when the log level is ERROR \(memory allocation fails\) or the process exits.
+    **Log level:** Memory statistics are printed when the log level is **ERROR** (memory allocation fails) or the process exits.
 
-    Printing format:  **\[_Memory attribute_\] Mem stats \(Bytes\).** **\(module\_name=_\[Module name\]_; module\_id=_\[ID\]_; current\_alloced\_size=_\[Size\]_; alloced\_peak\_size=_\[Size\]_; alloc\_cnt=_\[Size\]_; free\_cnt=_\[Size\]_\)**
+    **Printing format:** [Memory attribute] Mem stats (Bytes). (module_name=[Module name]; module_id=[id]; current_alloced_size=[size]; alloced_peak_size=[size];  alloc_cnt=[size]; free_cnt=[size])
 
-    - _Memory attribute_:  **SVM\_MEM**  \(address of page faults, used in CANN\),  **DEV\_MEM**  \(dev memory\),  **HOST\_MEM**  \(host memory\), or  **DVPP\_MEM**  \(DVPP memory\)
-    - **module\_name**: module name, for example,  **GE**,  **RUNTIME**, or  **DVPP**.
-    - **current\_alloced\_size**: current memory size \(bytes\) occupied by the module.
-    - **alloced\_peak\_size**: peak memory size \(bytes\) occupied by the module.
-    - **alloc\_cnt**: number of times that memory is allocated.
-    - **free\_cnt**: number of times that memory is freed. If the number of times that memory is freed does not match the number of times that memory is allocated, check whether the memory usage is proper. For example, the upper-layer service framework manages the memory in memory pool mode or memory leak occurs.
+    - **Memory attribute:** SVM_MEM (address of page faults, used in CANN), DEV_MEM (dev memory), HOST_MEM (host memory), or DVPP_MEM (DVPP memory);
+    - **module_name:** module name, for example, **GE**, **RUNTIME**, or **DVPP**;
+    - **current_alloced_size:** current memory size (bytes) occupied by this module;
+    - **alloced_peak_size:** peak memory size (bytes) occupied by this module;
+    - **alloc_cnt:** number of times that memory is allocated;
+    - **free_cnt:** number of times that memory is freed. If the number of times that memory is freed does not match the number of times that memory is allocated, check whether the memory usage is proper. For example, the upper-layer service framework manages the memory in memory pool mode or memory leak occurs.
 
 2. Check which component whose allocated memory increases causes OOM.
 
@@ -31,14 +33,14 @@
 
         The following is an example of the memory statistics for a historical success scenario \(about 2 GB memory is allocated for the application\):
 
-        ```text
+        ```bash
         [INFO] DRV(4052516,main_aarch64):YYYY‑MM‑DD‑HH:MM:SS.fff.uuu [ascend][curpid: 4052516, 4052516][drv][devmm][_svm_mem_stats_show 148]DEV_MEM dev0 Mem stats (Bytes). (module_name=RUNTIME; module_id=7; current_alloced_size=44138496; alloced_peak_size=44138496; alloc_cnt=18; free_cnt=0)
         [INFO] DRV(4052516,main_aarch64):YYYY‑MM‑DD‑HH:MM:SS.fff.uuu [ascend][curpid: 4052516, 4052516][drv][devmm][_svm_mem_stats_show 148]DEV_MEM dev0 Mem stats (Bytes). (module_name=APP; module_id=33; current_alloced_size=2078195712; alloced_peak_size=2078195712; alloc_cnt=996; free_cnt=0)
         ```
 
         The following is an example of the memory statistics for the existing failure scenario \(about 20 GB memory is allocated for the application\):
 
-        ```text
+        ```bash
         [INFO] DRV(4052522,main_aarch64):YYYY‑MM‑DD‑HH:MM:SS.fff.uuu [ascend][curpid: 4052522, 4052522][drv][devmm][_svm_mem_stats_show 148]DEV_MEM dev0 Mem stats (Bytes). (module_name=RUNTIME; module_id=7; current_alloced_size=44138496; alloced_peak_size=44138496; alloc_cnt=18; free_cnt=0)
         [INFO] DRV(4052522,main_aarch64):YYYY‑MM‑DD‑HH:MM:SS.fff.uuu [ascend][curpid: 4052522, 4052522][drv][devmm][_svm_mem_stats_show 148]DEV_MEM dev0 Mem stats (Bytes). (module_name=APP; module_id=33; current_alloced_size=20781957120; alloced_peak_size=20781957120; alloc_cnt=996; free_cnt=0)
         ```

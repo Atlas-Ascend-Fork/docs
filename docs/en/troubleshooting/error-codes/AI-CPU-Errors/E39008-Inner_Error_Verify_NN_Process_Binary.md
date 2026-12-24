@@ -12,4 +12,4 @@ An ECC memory error occurs on the device.
 
 ## Solution
 
-Obtain the host and device logs, check whether ECC errors are reported, and contact technical support at https://www.hiascend.com/support.
+Obtain the host and device logs, check whether ECC errors are reported, and contact technical support at <https://www.hiascend.com/support>.

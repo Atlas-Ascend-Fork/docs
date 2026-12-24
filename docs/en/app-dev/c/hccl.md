@@ -1,6 +1,6 @@
 # Collective Communication
 
-<!-- md-trans-meta sourceCommit=fc161aa801bc6bad9265578932803f7e008ac561 translatedAt=2026-10-16T03:10:06.023Z pushedAt=2026-10-22T02:30:00.779Z nl=2 -->
+<!-- md-trans-meta sourceCommit=04551a91196ecbee7158c0c762e8f28b12c94c5f translatedAt=2026-12-08T03:32:13.766Z pushedAt=2026-12-22T06:40:20.845Z nl=2 -->
 
 Huawei Collective Communication Library (HCCL) is a high-performance collective communication library built on Ascend hardware, providing high-performance and highly reliable communication solutions for computing clusters.
 
@@ -50,7 +50,7 @@ The following uses the AllReduce operator as an example to describe how to use i
 
 - Sample introduction
 
-    You can click [here](https://gitcode.com/cann/hcomm/tree/master/examples/01_communicators/03_one_device_per_pthread) to obtain the complete sample code. The sample creates a communicator based on root node information and manages one AI server in one process, where each NPU device is managed by one thread. It mainly includes the following functions:
+    You can click [here](https://gitcode.com/cann/hcomm/tree/9.3.0/examples/01_communicators/03_one_device_per_pthread) to obtain the complete sample code. The sample creates a communicator based on root node information and manages one AI server in one process, where each NPU device is managed by one thread. It mainly includes the following functions:
 
     1. Device detection: queries the number of available devices by calling the **aclrtGetDeviceCount\(\)** API.
     2. Uses rank 0 as the root node and generates the **rootInfo** identifier of the root node by calling the **HcclGetRootInfo\(\)** API.

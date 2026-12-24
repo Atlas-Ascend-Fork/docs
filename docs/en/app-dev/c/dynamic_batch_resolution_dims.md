@@ -1,6 +1,6 @@
 # Dynamic Batch/Dynamic Resolution/Dynamic Dimension (Setting Multiple Dimension Values)
 
-<!-- md-trans-meta sourceCommit=fc161aa801bc6bad9265578932803f7e008ac561 translatedAt=2026-10-16T03:05:38.157Z pushedAt=2026-10-22T01:13:57.423Z nl=2 -->
+<!-- md-trans-meta sourceCommit=04551a91196ecbee7158c0c762e8f28b12c94c5f translatedAt=2026-12-08T03:29:35.368Z pushedAt=2026-12-22T06:40:20.842Z nl=2 -->
 
 This section describes the key APIs, API call process, and sample code involved in the dynamic batch, dynamic resolution, and dynamic dimension features.
 
@@ -12,11 +12,11 @@ This section focuses on the differences between model inference in the dynamic s
 
 1. **When building a model**, configure the information related to dynamic batch, dynamic resolution, and dynamic dimension (ND format):
 
-    **If the model inference involves the dynamic batch feature**, during model inference, call the ACL API to set the batch size to be used for model inference. The batch sizes supported by the model have been configured in advance when building the model. For example, when building the model, use the **dynamic\_batch\_size** parameter of the ATC tool. For detailed parameter descriptions, see "Command Line Options \> Basic Options \> Input Options \> --dynamic\_batch\_size" in [Ascend Tensor Compiler (ATC)](https://hiascend.com/document/redirect/cannCommunityATC).
+    **If the model inference includes the dynamic batch feature**, during model inference, call the ACL API to set the batch size required for model inference. The batch sizes supported by the model are configured in advance when building the model. For example, when building the model, use the **dynamic\_batch\_size** parameter of the ATC tool. For detailed parameter descriptions, see "Parameter Description \> Basic Function Parameters \> Input Options \> --dynamic\_batch\_size" in [ATC Offline Model Compilation Tool](https://gitcode.com/cann/ge/blob/9.3.0/docs/en/user_guides/atc_tools/README.md).
 
-    **If the model inference involves the dynamic resolution feature**, during model inference, call the ACL API to set the resolution to be used for model inference. The resolutions supported by the model have been configured in advance when building the model. For example, when building the model, use the **dynamic\_image\_size** parameter of the ATC tool. For detailed parameter descriptions, see "Command Line Options \> Basic Options \> Input Options \> --dynamic\_image\_size" in [Ascend Tensor Compiler (ATC)](https://hiascend.com/document/redirect/cannCommunityATC).
+    **If the model inference includes the dynamic resolution feature**, during model inference, call the ACL API to set the resolution required for model inference. The resolutions supported by the model are configured in advance when building the model. For example, when building the model, use the **dynamic\_image\_size** parameter of the ATC tool. For detailed parameter descriptions, see "Parameter Description \> Basic Function Parameters \> Input Options \> --dynamic\_image\_size" in [ATC Offline Model Compilation Tool](https://gitcode.com/cann/ge/blob/9.3.0/docs/en/user_guides/atc_tools/README.md).
 
-    **If the model inference involves the dynamic dimension (ND format) feature**, during model inference, call the ACL API to set the dimension values to be used for model inference. The dimension values supported by the model have been configured in advance when building the model. For example, when building the model, use the **dynamic\_dims** parameter of the ATC tool. For detailed parameter descriptions, see "Command Line Options \> Basic Options \> Input Options \> --dynamic\_dims" in [Ascend Tensor Compiler (ATC)](https://hiascend.com/document/redirect/cannCommunityATC).
+    **If the model inference includes the dynamic dimension (ND format) feature**, during model inference, call the ACL API to set the dimension values required for model inference. The dimension values supported by the model are configured in advance when building the model. For example, when building the model, use the **dynamic\_dims** parameter of the ATC tool. For detailed parameter descriptions, see "Parameter Description \> Basic Function Parameters \> Input Options \> --dynamic\_dims" in [ATC Offline Model Compilation Tool](https://gitcode.com/cann/ge/blob/9.3.0/docs/en/user_guides/atc_tools/README.md).
 
     After the model is built successfully, a corresponding input (hereinafter referred to as dynamic batch input/dynamic resolution input/dynamic dimension input) is added to the generated OM model. During model inference, the specific batch value/resolution/dimension value is provided through this newly added input.
 
@@ -30,43 +30,42 @@ This section focuses on the differences between model inference in the dynamic s
 
 2. **Before model inference:**
     - Prepare the data structure of the dynamic batch/dynamic resolution/dynamic dimension input:
-        1. Before allocating memory for the dynamic batch/dynamic resolution/dynamic dimension input, call the **aclmdlGetInputIndexByName** API to obtain the index that identifies the input in the model based on the input name (fixed as **ACL\_DYNAMIC\_TENSOR\_NAME**).
+      1. Before allocating memory for the dynamic batch/dynamic resolution/dynamic dimension input, call the **aclmdlGetInputIndexByName** API to obtain the index that identifies the input in the model based on the input name (fixed as **ACL\_DYNAMIC\_TENSOR\_NAME**).
+ 
+          **ACL\_DYNAMIC\_TENSOR\_NAME** is a macro, and its definition is as follows:
 
-            >**Note:** 
-            >**ACL\_DYNAMIC\_TENSOR\_NAME** is a macro, which is defined as follows:
->
-            >```
-            >#define ACL_DYNAMIC_TENSOR_NAME "ascend_mbatch_shape_data"
-            >```
+          ```c
+          #define ACL_DYNAMIC_TENSOR_NAME "ascend_mbatch_shape_data"
+          ```
 
-        2. Call **aclmdlGetInputSizeByIndex** to obtain the input memory size based on the index.
-        3. Call the **aclrtMalloc** API to allocate memory based on the size obtained in the previous step.
+      2. Call **aclmdlGetInputSizeByIndex** to obtain the input memory size based on the index.
+      3. Call the **aclrtMalloc** API to allocate memory based on the size obtained in the previous step.
 
-            After the memory for the dynamic batch/dynamic resolution/dynamic AIPP/dynamic dimension input is allocated, you do not need to set the data in the memory (otherwise service exceptions may occur). After you call the API in [2.b](#li1767343825610), the system automatically fills data into the memory.
+            After the memory corresponding to the dynamic batch/dynamic resolution/dynamic dimension input is requested, the user does not need to set the data in this memory (otherwise a service exception may occur). After the user calls the API in the previous step, the system automatically fills data into this memory.
 
-        4. Call the **aclCreateDataBuffer** API to create data of the **aclDataBuffer** type, which is used to store the memory address and memory size of the dynamic batch/dynamic resolution/dynamic dimension input data.
-        5. Call **aclmdlCreateDataset** to create data of the **aclmdlDataset** type, and call **aclmdlAddDatasetBuffer** to add data of the **aclDataBuffer** type to the **aclmdlDataset** data.
+      4. Call the **aclCreateDataBuffer** API to create data of the **aclDataBuffer** type, which is used to store the memory address and memory size of the dynamic batch/dynamic resolution/dynamic dimension input data.
+      5. Call the **aclmdlCreateDataset** API to create data of the **aclmdlDataset** type, and call the **aclmdlAddDatasetBuffer** API to add data of the **aclDataBuffer** type to the data of the **aclmdlDataset** type.
 
     - Dynamic batch/dynamic resolution/dynamic dimension parameter values need to be set:
 
         **Figure 1**  API call process  
         ![](figures/dynamic_shape_API_call_process.png "API call process")
 
-        1. Call **aclmdlGetInputIndexByName** to obtain the index that identifies the input in the model based on the input name (fixed as **ACL\_DYNAMIC\_TENSOR\_NAME**).
-        2. Set the dynamic batch/dynamic resolution/dynamic dimension parameter values.
-            - Call **aclmdlSetDynamicBatchSize** to set the dynamic batch.
+      1. Call **aclmdlGetInputIndexByName** to obtain the index that identifies the input in the model based on the input name (fixed as **ACL\_DYNAMIC\_TENSOR\_NAME**).
+      2. Set the dynamic batch/dynamic resolution/dynamic dimension parameter values.
+         - Call **aclmdlSetDynamicBatchSize** to set the dynamic batch.
 
                 The batch size set here can only be one of the batch levels set when building the model.
 
                 You can also call **aclmdlGetDynamicBatch** to obtain the number of batch levels supported by the specified model and the batch size in each level.
 
-            - Call **aclmdlSetDynamicHWSize** to set the dynamic resolution.
+         - Call **aclmdlSetDynamicHWSize** to set the dynamic resolution.
 
                 The resolution set here can only be one of the resolution levels set when building the model.
 
                 Alternatively, call the **aclmdlGetDynamicHW** API to obtain the number of resolution levels supported by a specified model and the width and height in each level.
 
-            - Call the **aclmdlSetInputDynamicDims** API to set the dimension values of the dynamic dimension.
+         - Call the **aclmdlSetInputDynamicDims** API to set the dimension values of the dynamic dimension.
 
                 The dynamic dimension values set here can only be one of the levels configured when building the model.
 

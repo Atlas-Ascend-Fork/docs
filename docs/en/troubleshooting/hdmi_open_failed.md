@@ -1,16 +1,18 @@
 # HDMI OPEN Failure
 
+<!-- md-trans-meta sourceCommit=6cd29bdd84cdddc273ad662dd3b2784d5ad66033 translatedAt=2026-12-08T03:34:23.723Z pushedAt=2026-12-22T06:40:32.740Z nl=2 -->
+
 ## Application Scenario
 
 - Service scenario: display over the HDMI
-- Applicable processor:  Atlas 200I/500 A2 inference products
+- Applicable processors: Atlas 200I/500 A2 inference products
 - Processor forms: EP and RC
 
 ## Symptom
 
 When the HDMI display is enabled, the following user-mode error indicating the HDMI OPEN failure is printed in the log:
 
-```text
+```bash
 [ERROR] DSS(4808,vo_test_nvr_hdmi_hi_test):YYYY‑MM‑DD‑HH:MM:SS.fff.uuu [mpi_hdmi_com.c:338][lib_hdmi][mpi_hdmi_com_open]:HDMI device not init
 ```
 

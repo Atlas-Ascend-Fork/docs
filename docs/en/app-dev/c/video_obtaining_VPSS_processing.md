@@ -1,6 +1,6 @@
 # Video Data Obtaining + VPSS Video Processing
 
-<!-- md-trans-meta sourceCommit=fc161aa801bc6bad9265578932803f7e008ac561 translatedAt=2026-10-16T03:35:36.604Z pushedAt=2026-10-22T08:09:04.751Z nl=2 -->
+<!-- md-trans-meta sourceCommit=53df33e8f1b2b7dc15fbbc9bd9050569c614339d translatedAt=2026-12-08T03:39:44.201Z pushedAt=2026-12-22T06:40:20.856Z nl=2 -->
 
 VPSS must be used together with the VI module. This section describes the API call process and precautions.
 

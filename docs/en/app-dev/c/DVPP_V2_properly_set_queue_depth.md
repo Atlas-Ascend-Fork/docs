@@ -1,6 +1,6 @@
 # Setting a Proper Queue Depth to Reduce Hardware Resource Waste and Improve Performance
 
-<!-- md-trans-meta sourceCommit=fc161aa801bc6bad9265578932803f7e008ac561 translatedAt=2026-10-16T02:56:33.824Z pushedAt=2026-10-21T09:45:07.974Z nl=2 -->
+<!-- md-trans-meta sourceCommit=fe9f71493bcd51329a915462b5e3435e43da1db0 translatedAt=2026-12-08T03:27:49.249Z pushedAt=2026-12-22T06:40:20.835Z nl=2 -->
 
 ## Background
 
@@ -22,4 +22,6 @@ You can adjust the queue depth based on the task submission speed of the service
 
 When calling the **hi\_mpi\_vpc\_create\_chn** API or the **hi\_mpi\_vpc\_sys\_create\_chn** API to create a VPC channel, set the queue depth through the **attr** parameter in the **hi\_vpc\_chn\_attr** structure.
 
+<!-- npu="950,A3,910b,910,310p,310b" id1 -->
 You can click [vpc\_sample](https://gitee.com/ascend/samples/tree/master/cplusplus/level1_single_api/7_dvpp/vpc_sample) to obtain the sample code. For the sample code of VPC queue depth setting, see the **queue\_len** parameter in **sample\_vpc.cpp**.
+<!-- end id1 -->

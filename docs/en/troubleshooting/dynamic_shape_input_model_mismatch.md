@@ -1,21 +1,23 @@
 # User Input of the Dynamic-Shape Model Does Not Match the Model Inference Result
 
+<!-- md-trans-meta sourceCommit=53df33e8f1b2b7dc15fbbc9bd9050569c614339d translatedAt=2026-12-08T03:31:40.215Z pushedAt=2026-12-22T06:40:32.736Z nl=2 -->
+
 ## Symptom
 
 **Scenario 1**: An error is reported in the model execution. The log contains the following key information:
 
-```text
-[INFO] GE(2284607, ir_build):YYYY‑MM‑DD‑HH:MM:SS.fff.uuu [task_context.cc:257]2284607 AllocateOutput: To allocate output for node: add2. index = 0, tensor desc = [TensorDescl DataType = 6 , Format = 2 · Shape = [50, ]
+```bash
+[INFO] GE(2284607, ir_build):YYYY‑MM‑DD‑HH:MM:SS.fff.uuu [task_context.cc:257]2284607 AllocateOutput: To allocate output for node: add2. index = 0, tensor desc = TensorDescl DataType = 6 , Format = 2 · Shape = [50, ]
 [ERROR] GE(2284607, ir_build):YYYY‑MM‑DD‑HH:MM:SS.fff.uuu [task_context.cc:257]2284607 AllocateOutput: ErrorNo: 50331649() [LOAD][LOAD][Check][Size] add2(Add) index[0] mem size out of range! Expected size: 128, but given input size: 2.
 ```
 
 **Scenario 2**: An error is reported in the single-operator scenario. The log contains the following key information:
 
-```text
-[INFO] GE(130191,python):YYYY‑MM‑DD‑HH:MM:SS.fff.uuu [single op.cc:161]131511 ValidateArgs:lnput [1], aligned_size:96, inputs.length:40, input_sizes_:96
+```bash
+[INFO] GE(130191,python):YYYY‑MM‑DD‑HH:MM:SS.fff.uuu [single op.cc:161]131511 ValidateArgs:Input [1], aligned_size:96, inputs.length:40, input_sizes_:96
 [INFO] GE(130191,python):YYYY‑MM‑DD‑HH:MM:SS.fff.uuu [single op.cc:186]131511 ValidateArgs:Output [0], aligned_size:3145760, outputs.length:3145728, input_sizes_:18446744073709551615
 [ERROR] GE(130191,python):YYYY‑MM‑DD‑HH:MM:SS.fff.uuu [single op.cc:161]131511 ValidateArgs: ErrorNo: 145000(Parameter invalid.) [FINALI][FlNALl][CheCkl][Param.Outputs]Output Size mismatch. index = 0, model expect  18446744073709551615, but given ....
-[ERROR] ASCENDCL(130191,python):YYYY‑MM‑DD‑HH:MM:SS.fff.uuu [op_executor.cpp:68]131511 DoExecteAsync:  [FINALI][FlNALl][Exec][Op]Execute op failed. ge result = 145000
+[ERROR] ASCENDCL(130191,python):YYYY‑MM‑DD‑HH:MM:SS.fff.uuu [op_executor.cpp:68]131511 DoExecuteAsync:  [FINALI][FlNALl][Exec][Op]Execute op failed. ge result = 145000
 ```
 
 ## Possible Cause

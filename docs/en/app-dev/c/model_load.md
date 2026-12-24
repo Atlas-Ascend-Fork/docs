@@ -1,6 +1,6 @@
 # Model Loading
 
-<!-- md-trans-meta sourceCommit=fc161aa801bc6bad9265578932803f7e008ac561 translatedAt=2026-10-16T03:21:06.787Z pushedAt=2026-10-22T05:58:30.909Z nl=2 -->
+<!-- md-trans-meta sourceCommit=04551a91196ecbee7158c0c762e8f28b12c94c5f translatedAt=2026-12-08T03:34:54.038Z pushedAt=2026-12-22T06:40:20.849Z nl=2 -->
 
 This section describes the API call process of **full-network model loading**.
 
@@ -24,7 +24,7 @@ The key APIs are described as follows:
 
     If the shape of the model input data is uncertain, you cannot call the **aclmdlQuerySize** API to query the memory size. In this case, the memory cannot be managed by the user when loading the model, so you need to select a model loading API in which memory is managed by the system (for example, **aclmdlLoadFromFile**).
 
-    If you build your own network by calling the graph construction APIs when building the model, and no OM offline model file is generated but the model data is only stored in memory, the memory size cannot be queried by calling **aclmdlQuerySize**. For details about the graph construction, see [Graph Development](https://hiascend.com/document/redirect/CannCommunityGraphguide).
+    If you build your own network by calling the graph construction API when building the model, and no offline OM model file is generated but the model data is stored in memory, you cannot query the memory size by calling the **aclmdlQuerySize** API. For details about graph construction, see [Graph Development](https://gitcode.com/cann/ge/blob/9.3.0/docs/en/user_guides/graph_dev/README.md).
 
 - The following methods are supported for **model loading**. After the model is loaded successfully, a model ID that identifies the model is returned:
     - When **aclmdlSetConfigOpt** and **aclmdlLoadWithConfig** are used, the attributes in the configuration object are used to distinguish whether the model is loaded from a file or from memory, and whether the memory is managed internally by the system or by the user.
@@ -41,7 +41,7 @@ The following uses loading a model from a file with the memory managed by the us
 The following sample code shows the key steps. It is for reference only and cannot be directly copied, compiled, and run. After calling an API, add branches for exception handling and record error logs and prompt logs. These are not listed one by one here.
 
 <!-- npu="950,A3,910b,910,310p,310b" id1 -->
-You can click [resnet50\_imagenet\_classification](https://gitcode.com/cann/ge/tree/master/examples/acl/1_sample_resnet50_imagenet_classification) to obtain the sample code.
+You can click [resnet50\_imagenet\_classification](https://gitcode.com/cann/ge/tree/9.3.0/examples/acl/1_sample_resnet50_imagenet_classification) to obtain the sample code.
 <!-- end id1 -->
 
 ```cpp

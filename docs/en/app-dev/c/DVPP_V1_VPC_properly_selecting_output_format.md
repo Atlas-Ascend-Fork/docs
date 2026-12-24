@@ -1,6 +1,6 @@
 # Selecting an Appropriate Output Format During VPC Processing to Reduce Memory Allocation and Improve Performance
 
-<!-- md-trans-meta sourceCommit=fc161aa801bc6bad9265578932803f7e008ac561 translatedAt=2026-10-16T02:48:45.720Z pushedAt=2026-10-21T08:32:01.969Z nl=2 -->
+<!-- md-trans-meta sourceCommit=53df33e8f1b2b7dc15fbbc9bd9050569c614339d translatedAt=2026-12-08T03:25:09.027Z pushedAt=2026-12-22T06:40:20.830Z nl=2 -->
 
 ## Background
 
@@ -12,6 +12,6 @@ Directly using the VPC function to output the YUV400 format (grayscale image) el
 
 ## Usage
 
-With support for the YUV400 format, you can directly set the output format to YUV400 and set the memory size to a value not less than **widthStride\*heightStride**, thereby saving memory.
+You can directly set the output format to YUV400 and set the memory size to a value not less than "widthStride\*heightStride", thereby saving memory.
 
 For sample code of the VPC function, see [Typical VPC Image Processing Functions](DVPP_V1_VPC.md).

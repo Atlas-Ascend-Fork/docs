@@ -1,10 +1,12 @@
 # Failure in Loading a Single Operator Due to an OPP Version Issue
 
+<!-- md-trans-meta sourceCommit=53df33e8f1b2b7dc15fbbc9bd9050569c614339d translatedAt=2026-12-08T03:39:22.216Z pushedAt=2026-12-22T06:40:32.746Z nl=2 -->
+
 ## Symptom
 
-An error is reported during the loading of a single operator. Information similar to the following is displayed in the log:
+Failed to load the single operator. The log displays information similar to the following:
 
-```text
+```bash
 E19999: Inner Error
 E19999 The opp version of the model does not match the current opp run package, Model is [6.4.T11.0.B300], opp run package is [7.0.T3.0.B107], try to convert the om again!
 ```

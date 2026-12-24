@@ -1,25 +1,27 @@
-# Application Process Suspension Due to Child Process Creation in Fork Mode
+# Process Hang Caused by Creating a Child Process Using fork
+
+<!-- md-trans-meta sourceCommit=53df33e8f1b2b7dc15fbbc9bd9050569c614339d translatedAt=2026-12-08T03:34:16.862Z pushedAt=2026-12-22T06:40:32.739Z nl=2 -->
 
 ## Symptom
 
-In the multi-device training scenario, the training process is suspended, the training times out, or the dataloader is suspended.
+In multi-card training scenarios, a training process hang occurs, or symptoms such as training timeout and user dataloader hang appear.
 
-## Cause Analysis
+## Possible Cause
 
-1. Check the Python stack. The stack information contains the keyword  **fork**.
+1. View the Python stack. The stack information contains the **fork** keyword.
 
-    The following is an example of the command for viewing Python stack information using the pyspy tool.
+    An example of the command for viewing Python stack information using the pyspy tool is as follows.
 
-    Before running the pyspy command, you need to install GDB and py-spy. If GDB is not installed in the environment, you can install it using package manager \(including the  **apt-get install gdb**  and  **yum install gdb**  command\). For details about the installation procedure and usage, see  [GDB official documentation](https://sourceware.org/gdb/). If py-spy is not installed in the environment, run the  **pip3 install py-spy**  command to install it. \(If a message is displayed indicating that the pip version is low, for example, "You are using pip version 19.2.3, however version 24.0 is available", during the installation, run the  **pip3 install --upgrade pip**  command to upgrade pip as prompted.\)
+    Before using the pyspy command, gdb and py-spy need to be installed. If gdb is not installed in the environment, it can be installed through package management (for example, the **apt-get install gdb** command or the **yum install gdb** command). For detailed installation steps and usage, see the [GDB official documentation](https://sourceware.org/gdb/). If py-spy is not installed in the environment, use the **pip3 install py-spy** command to install it. If a low pip version is prompted during installation, for example, _You are using pip version 19.2.3, however version 24.0 is available_, upgrade pip by running the pip3 install --upgrade pip command according to the prompt.
 
     ```bash
-    # Export the stack information of a specified process to a specified file. pid indicates the ID of the suspended user process, and pyspy.log indicates the file that stores the stack information. Replace them with the actual values.
+    # Export the stack information of the specified process to the specified file. pid indicates the ID of the stuck user process, and pyspy.log indicates the file that stores the stack information. Replace them according to the actual situation.
     py-spy dump -p pid > pyspy.log
     ```
 
-    The following is an example of the stack information \(_xxxx_  indicates the directory name;  _trainApp_  indicates the training program, depending on the actual service\):
+    An example of the stack information is as follows (_xxxx_ indicates the directory name and _trainApp_ indicates the training program, which are determined by the actual service situation and are used here only as examples):
 
-    ```text
+    ```bash
     1 Process 16203: /train/xxxx/xxxx/xxxx/python3.8 -u -m trainApp --config-dir
     2 Python  v3.8.19 (/train/xxxx/xxxx/xxxx/python3.8)
     3
@@ -34,24 +36,20 @@ In the multi-device training scenario, the training process is suspended, the tr
     ......
     ```
 
-2. Check the C/C++ stack. The stack information contains the keyword  **acquire\_lock**.
+2. View the C/C++ stack. The stack information contains the **acquire\_lock** keyword.
 
-    Run the GDB command to check the call stack information of the suspended process. If GDB is not installed in the environment, you need to install it using package manager \(including  **apt-get install gdb**  and  **yum install gdb**\). For details about the installation procedure and usage, see  [GDB official documentation](https://sourceware.org/gdb/).
+    Use the gdb command to observe the call stack information of the stuck process. If gdb is not installed in the environment, it needs to be installed. It can be installed through package management (for example, apt-get install gdb or yum install gdb). For detailed installation steps and usage, see the [GDB official documentation](https://sourceware.org/gdb/).
 
     ```bash
-    # Run the gdb command. pid indicates the ID of the suspended process. Replace it with the actual process ID.
+    # Run the gdb command first. pid indicates the ID of the stuck user process. Replace it according to the actual situation.
     gdb -p pid
+    # Then view the call stack.
+    (gdb)bt
     ```
 
-    At the GDB prompt, enter the following command to check the call stack:
+    An example of the stack information is as follows:
 
-    ```text
-    (gdb) bt
-    ```
-
-    The following is an example of stack information:
-
-    ```text
+    ```bash
     #0 0x0000ffffa9b2b268 in do_futex_wait.constprop () from /lib/aarch64-linux-gnu/libpthread.so.0
     #1 0x0000ffffa9b2b39c in   new_sem_wait_slow.constprop.0 () from /lib/aarch64-linux-gnu/libpthread.so.0
     #2 0x0000ffffa9e96eb8 in PyThread_acquire_lock_timed () from /usr/local/lib/libpython3.8.so.1.0
@@ -61,54 +59,56 @@ In the multi-device training scenario, the training process is suspended, the tr
     ......
     ```
 
-3. According to the  **fork**  keyword of the Python stack and the  **acquire\_lock**  keyword of the C++ stack, check that the training process is suspended because the Python bug is triggered by process startup in  **fork**  mode.
+3. Based on the **fork** keyword in the Python stack and the **acquire\_lock** keyword in the C++ stack, confirm that the training process hang is caused by starting the process using fork, which triggers a Python bug.
 
-    In Python 3.8 to Python 3.11, if the process creation mode is not specified or the  **fork**  mode is explicitly specified, the lock status of the parent process may be copied when a child process is created. When the lock obtainment is triggered in the child process, a deadlock occurs. As a result, the service process is suspended.
+    In Python3.8\~Python3.11 versions, if the process creation method is not specified, or if fork is explicitly specified, the lock state of the main process may be copied when a child process is created. When lock acquisition is triggered again in the child process, a deadlock occurs, causing the service process to hang.
 
-    The Python community also describes the same issue:  [https://github.com/python/cpython/issues/74580](https://github.com/python/cpython/issues/74580).
+    The Python community has an issue for the same problem: [https://github.com/python/cpython/issues/74580](https://github.com/python/cpython/issues/74580)
 
 ## Solution
 
-You can select either of the following solutions based on service requirements:
+Two solutions are available. The user selects one according to the service situation:
 
-- Solution 1: Install the patches of Python 3.8 to Python 3.11 by following the instructions on  [Python official website](https://www.python.org/downloads/).
+- **Method 1: According to the guidance on the [Python official website](https://www.python.org/downloads/), upgrade the patch of the Python3.8\~Python3.11 version.**
 
-    On the Python official website, patches are provided for Python3.8 to Python 3.11 to fix bugs caused by the fork issue.
+    On the Python official website, patch versions are released for the Python3.8\~Python3.11 versions to resolve the bug caused by fork.
 
     ![](figures/image_0000002060369161.png)
 
-    In these patch versions, the fork issue is also described as follows:
+    These patch versions also contain the corresponding description of the fork issue, as follows:
 
     ![](figures/image_0000002024482132.png)
 
-- Solution 2: Modify the customer service code to explicitly use the  **forkserver**  or  **spawn**  mode.
+- **Method 2: Modify the customer service code to explicitly use the forkserver or spawn method.**
 
-    Note: If there are many positions where the  **fork**  mode needs to be modified or the workload is heavy, solution 1 is recommended to prevent omission.
+    Note: If there are many places where fork needs to be modified or the workload is large, method 1 is recommended to prevent omissions.
 
     1. Find the Python installation directory.
 
-        Run the  **pip show torch**  command to query the Python installation directory. The following is an example of the query result.
+        Run the **pip show torch** command to find the Python installation directory. An example of the query result is as follows:
 
         ![](figures/image_0000002060783033.png)
 
-    2. Run the  **find -name popen\_fork.py**  command in the Python installation directory to find the  **popen\_fork.py**  file and add the code that triggers the stack to the positions where the processes are started in  **fork**  mode.
+    2. In the Python installation directory, run the **find -name popen\_fork.py**** command to find the popen\_fork.py file, and add the code that triggers the stack at every place where the process is started using fork.
 
-        Add the code to the  **\_launch \(self,process\_obj\)**  function to trigger the stack for all child processes in  **fork**  startup mode.
+        Add code in the \_launch\(self,process\_obj\) function so that all child processes started through fork trigger the stack:
 
         ![](figures/image_0000002028178270.png)
 
-        For example, add the following code to line 70 in the preceding figure to trigger stack information printing at the positions where the processes are started in  **fork**  mode.
+        For example, add the following code at line 70 in the preceding figure to trigger stack message printing where the process is started using fork:
 
-        ```python
+        ```py
+        import os
         import traceback
         import time
         timestamp = time.time()
         timestamp_str = str(int(timestamp))
         file_name = f"stack_{timestamp_str}.txt"
-        with open("/home/{}.txt".format(file_name),"a") as f:
+        stack_path = os.path.join(os.path.expanduser("~"), file_name)
+        with open(stack_path, "a") as f:
             traceback.print_stack(file=f)
         ```
 
-    3. Re-run the training service and check the Python stack again.
+    3. Rerun the training service and view the Python stack again.
 
-        In the stack information, ignore the CANN-related stacks and only change the  **fork**  startup mode of the customer service to  **spawn**  or  **forkserver**  startup mode. For details about the startup modes, see  [Python official document](https://docs.python.org/3.8/library/multiprocessing.html). \(Select the document of the corresponding Python version.\)
+        In the stack information, ignore the CANN-related stacks first, and only modify the fork in the customer service to switch to the "spawn" or "forkserver" startup method. For detailed usage of the startup methods, see the [Python official documentation](https://docs.python.org/3.8/library/multiprocessing.html) (select the documentation of the corresponding version according to the Python version in use).

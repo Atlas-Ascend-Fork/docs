@@ -1,6 +1,6 @@
 # Dynamic Shape Input (Setting the Shape Range)
 
-<!-- md-trans-meta sourceCommit=fc161aa801bc6bad9265578932803f7e008ac561 translatedAt=2026-10-16T03:06:10.674Z pushedAt=2026-10-23T03:01:19.655Z nl=2 -->
+<!-- md-trans-meta sourceCommit=04551a91196ecbee7158c0c762e8f28b12c94c5f translatedAt=2026-12-08T03:30:43.482Z pushedAt=2026-12-22T06:40:20.843Z nl=2 -->
 
 This section describes how to set the shape range in dynamic shape input scenarios, including the key APIs, the API call process, and sample code.
 
@@ -12,7 +12,7 @@ The key principles are described as follows:
 
 1. Build the model.
 
-    In the model inference scenario, for input data with a dynamic shape, when converting the model using the ATC tool, set the input shape range through the **input\_shape** parameter. For details about the parameter, see "Command Line Options \> Basic Options \> Input Options \> --input\_shape" in [Ascend Tensor Compiler (ATC)](https://hiascend.com/document/redirect/cannCommunityATC).
+    In model inference scenarios, for input data with dynamic shape, when converting the model using the ATC tool, set the input shape range through the **input\_shape** parameter. For details about the parameters, see "Parameter Description \> Basic Options \> Input Options \> --input\_shape" in [ATC Offline Model Compilation Tool](https://gitcode.com/cann/ge/blob/9.3.0/docs/en/user_guides/atc_tools/README.md).
 
 2. Load the model.
 

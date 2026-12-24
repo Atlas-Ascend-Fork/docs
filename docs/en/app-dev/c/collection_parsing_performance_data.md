@@ -1,8 +1,8 @@
 # Collecting & Parsing Performance Data
 
-<!-- md-trans-meta sourceCommit=fc161aa801bc6bad9265578932803f7e008ac561 translatedAt=2026-10-16T02:37:09.658Z pushedAt=2026-10-21T06:08:47.182Z nl=2 -->
+<!-- md-trans-meta sourceCommit=04551a91196ecbee7158c0c762e8f28b12c94c5f translatedAt=2026-12-08T03:18:42.307Z pushedAt=2026-12-22T06:40:20.822Z nl=2 -->
 
-This section describes the basic methods for collecting and parsing performance data using the **msprof command line** in the **inference** scenario, and for analyzing performance bottlenecks through the generated result files. **Before using the msprof command line**, you need to first see [Performance Tuning Tool](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/latest/devaids/Profiling/atlasprofiling_16_0001.html) to prepare the environment, understand the usage constraints, and learn the basic parameter usage.
+This section describes the basic method of collecting and parsing performance data using the **msprof command line** in the **inference** scenario, and analyzing performance bottlenecks through the generated result files. **Before using the msprof command line**, prepare the environment, understand the usage constraints, and learn the basic parameter usage by referring to [Performance Tuning Tool](https://gitcode.com/cann/docs/blob/9.3.0/docs/en/profiling/profiling_menu.md).
 
 ## Collecting, Parsing, and Exporting Performance Data
 
@@ -14,7 +14,7 @@ This section describes the basic methods for collecting and parsing performance 
 
     **Table 1** Parameters
 
-    | Parameter | Description | Optional/Required |
+| Parameter | Description | Optional/Required |
 | --- | --- | --- |
 | --output | Storage path of the collected Profiling data. The default value is the directory where the AI task file resides. The path cannot contain the following special characters: "\n", "\f", "\r", "\b", "\t", "\v", "\u007F". | Optional |
 
@@ -37,7 +37,7 @@ This section describes the basic methods for collecting and parsing performance 
 
     **Table 2** Performance data files collected by msprof with the default configuration
 
-    | File Name | Description |
+| File Name | Description |
 | --- | --- |
 | msprof_*.json | Timeline data summary table. |
 | step_trace_*.json | Iteration trace data, including the duration of each iteration. This performance data file is not generated in the single operator scenario. |

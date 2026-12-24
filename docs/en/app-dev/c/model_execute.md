@@ -1,6 +1,6 @@
 # Model Execution
 
-<!-- md-trans-meta sourceCommit=fc161aa801bc6bad9265578932803f7e008ac561 translatedAt=2026-10-16T03:17:33.147Z pushedAt=2026-10-22T03:48:06.826Z nl=2 -->
+<!-- md-trans-meta sourceCommit=04551a91196ecbee7158c0c762e8f28b12c94c5f translatedAt=2026-12-08T03:34:20.502Z pushedAt=2026-12-22T06:40:20.848Z nl=2 -->
 
 This section describes the API call process for **whole-network model execution**. Combined with the API call process and sample code, this section describes the data to be prepared before model execution, the model execution APIs, and the resources to be released after model execution.
 
@@ -37,19 +37,11 @@ The key APIs are described as follows:
         Call the **aclmdlExecute** API to perform synchronous inference.
         <!-- end id2 -->
 
-        <!-- npu="IPV350" id3 -->
-        Call the **aclmdlExecuteV2** API to perform synchronous inference.
-        <!-- end id3 -->
-
     - Asynchronous inference
 
         <!-- npu="950,A3,910b,910,310p,310b" id4 -->
         Call the **aclmdlExecuteAsync** API to perform asynchronous inference.
         <!-- end id4 -->
-
-        <!-- npu="IPV350" id5 -->
-        Call the **aclmdlExecuteAsyncV2** API to perform asynchronous inference.
-        <!-- end id5 -->
 
         However, for asynchronous APIs, you also need to call the **aclrtSynchronizeStream** API to block the application until all tasks in the specified stream are complete.
 
@@ -108,7 +100,7 @@ The sample code here processes the output result of an image classification mode
 The following sample code shows the key steps. It cannot be directly copied, compiled, and run, and are for reference only. After calling an API, add branches for exception handling and record error logs and prompt logs. These are not listed one by one here.
 
 <!-- npu="950,A3,910b,910,310p,310b" id7 -->
-You can click [resnet50\_imagenet\_classification](https://gitcode.com/cann/ge/tree/master/examples/acl/1_sample_resnet50_imagenet_classification) to obtain the sample code.
+You can click [resnet50\_imagenet\_classification](https://gitcode.com/cann/ge/tree/9.3.0/examples/acl/1_sample_resnet50_imagenet_classification) to obtain the sample code.
 <!-- end id7 -->
 
 ```cpp

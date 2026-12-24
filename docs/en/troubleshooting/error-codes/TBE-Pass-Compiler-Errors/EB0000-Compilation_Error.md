@@ -20,4 +20,4 @@ The IR is invalid.
 
 ## Solution
 
-Check that the Compute and Schedule APIs are used correctly. For details, see the TBE Custom Operator Developer Guide. If the error persists, obtain the host log and submit feedback on https://www.hiascend.com/support.
+Check that the Compute and Schedule APIs are used correctly. For details, see the TBE Custom Operator Developer Guide. If the error persists, obtain the host log and submit feedback on <https://www.hiascend.com/support>.

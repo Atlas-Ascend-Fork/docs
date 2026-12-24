@@ -1,10 +1,10 @@
 # VDEC Video Decoding
 
-<!-- md-trans-meta sourceCommit=fc161aa801bc6bad9265578932803f7e008ac561 translatedAt=2026-10-16T02:48:03.576Z pushedAt=2026-10-23T09:58:59.409Z nl=2 -->
+<!-- md-trans-meta sourceCommit=04551a91196ecbee7158c0c762e8f28b12c94c5f translatedAt=2026-12-08T03:24:54.427Z pushedAt=2026-12-22T06:40:20.831Z nl=2 -->
 
 This section describes the API call process of VDEC video decoding, and provides sample code to help you understand the process.
 
-VDEC (Video Decoder) decodes H264/H265 video bitstreams into YUV/RGB images. For details about VDEC functions and usage constraints, see [DVPP Media Acceleration Library](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/latest/API/dvpp/dvpp_03_0000.html).
+VDEC (Video Decoder) decodes H.264/H.265 video bitstreams into YUV/RGB images. For details about the VDEC functions and usage constraints, see [DVPP Media Acceleration Library](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/930/API/dvpp/dvpp_03_0000.html).
 
 ## API Call Process
 

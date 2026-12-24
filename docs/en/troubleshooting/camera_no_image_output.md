@@ -1,16 +1,18 @@
 # No Image Output
 
+<!-- md-trans-meta sourceCommit=6cd29bdd84cdddc273ad662dd3b2784d5ad66033 translatedAt=2026-12-08T03:26:45.005Z pushedAt=2026-12-22T06:40:32.729Z nl=2 -->
+
 ## Application Scenario
 
 - Service Scenario: camera image output
-- Applicable processor:  Atlas 200I/500 A2 inference products
+- Applicable processors: Atlas 200I/500 A2 inference products
 - Processor forms: EP and RC
 
 ## Symptom
 
 Sensor data fails to be obtained, and the ISP fails to be created. Information similar to the following is displayed in the log:
 
-```text
+```bash
 [imx477_sensor_ctl.c:121][sensor]viPipe:0, addr:100, data:0
 [imx477_sensor_ctl.c:149][sensor]I2C WRITER DATA error!
 [imx477_sensor_ctl.c:209][sensor]imx477 vipipe:0, i2caddr:256,i2cval

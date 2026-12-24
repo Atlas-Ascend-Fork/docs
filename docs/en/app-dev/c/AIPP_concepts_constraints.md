@@ -1,6 +1,6 @@
 # Concepts and Usage Constraints
 
-<!-- md-trans-meta sourceCommit=fc161aa801bc6bad9265578932803f7e008ac561 translatedAt=2026-10-16T02:30:14.277Z pushedAt=2026-10-21T03:05:58.860Z nl=2 -->
+<!-- md-trans-meta sourceCommit=04551a91196ecbee7158c0c762e8f28b12c94c5f translatedAt=2026-12-08T03:16:03.370Z pushedAt=2026-12-22T06:40:20.816Z nl=2 -->
 
 ## What Is AIPP
 
@@ -31,4 +31,4 @@ AIPP is classified into static AIPP and dynamic AIPP. You can use either static 
 - For the same model, AIPP (including static AIPP and dynamic AIPP) cannot be used together with dynamic dimensions (ND format).
 - In addition to AIPP, there are ACL APIs for media data processing based on the Digital Vision Pre-Processing (DVPP) hardware, including scaling, cropping, format conversion, image encoding/decoding, and video encoding/decoding. These APIs provide richer functions than AIPP, but impose certain constraints on input/output images and memory.
 
-    For details about the DVPP-based media data processing APIs, see [DVPP Media Acceleration Library](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/latest/API/dvpp/dvpp_03_0000.html).
+    For details about the media data processing APIs based on DVPP, see [DVPP Media Acceleration Library](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/930/API/dvpp/dvpp_03_0000.html).

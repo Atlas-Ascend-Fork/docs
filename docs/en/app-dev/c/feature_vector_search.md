@@ -1,6 +1,6 @@
 # Feature Vector Search (FV)
 
-<!-- md-trans-meta sourceCommit=fc161aa801bc6bad9265578932803f7e008ac561 translatedAt=2026-10-16T03:09:24.396Z pushedAt=2026-10-22T02:06:49.647Z nl=2 -->
+<!-- md-trans-meta sourceCommit=4fda15a3db49685fa77dfb7d2473a83cbd11b507 translatedAt=2026-12-08T03:31:29.581Z pushedAt=2026-12-22T06:40:20.844Z nl=2 -->
 
 ## Basic Principles
 
@@ -196,7 +196,7 @@ if (aclrtGetRunMode(&runMode) == ACL_HOST) {
         resultDistance = (float *)malloc(dataLen);
         resultDistancePtr.reset(resultDistance);
         aclrtMemcpy(id0, dataLen, id0Dev.get(), dataLen, ACL_MEMCPY_DEVICE_TO_HOST);
-        aclrtMemcpy(id1, dataLen, id0Dev.get(), dataLen, ACL_MEMCPY_DEVICE_TO_HOST);
+        aclrtMemcpy(id1, dataLen, id1Dev.get(), dataLen, ACL_MEMCPY_DEVICE_TO_HOST);
         aclrtMemcpy(resultOffset, dataLen, resultOffsetDev.get(), dataLen, ACL_MEMCPY_DEVICE_TO_HOST);
         aclrtMemcpy(resultDistance, dataLen, resultDistanceDev.get(), dataLen, ACL_MEMCPY_DEVICE_TO_HOST);
 }

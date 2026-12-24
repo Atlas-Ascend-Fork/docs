@@ -1,5 +1,7 @@
 # Determining the Start and End Time of the Host Process Based on Device Logs
 
+<!-- md-trans-meta sourceCommit=53df33e8f1b2b7dc15fbbc9bd9050569c614339d translatedAt=2026-12-08T03:30:05.797Z pushedAt=2026-12-22T06:40:32.736Z nl=2 -->
+
 When locating a fault, you need to preliminarily locate the time when the fault occurs, and then locate the fault based on the detailed logs generated at the time when the fault occurs. In this case, you can search for the  **ringbuffer**  keyword in the device log to determine the start and end time of the service process and locate the time when the problem occurs.
 
 Ringbuffer is a piece of shared memory for reporting error information. When a task is started, the create ringbuffer operation is performed. When the task is complete, the  **delete ringbuffer**  operation is performed. Therefore, you can check the start and end time of the task based on the  **ringbuffer**  log. The detailed operations are as follows:
@@ -25,13 +27,13 @@ Ringbuffer is a piece of shared memory for reporting error information. When a t
     grep -rn ringbuffer
     ```
 
-    A log snippet is as follows:
+    A log snippet is as follows. The `YYYY‑MM‑DD‑HH:MM:SS.fff.uuu` (year‑month‑day‑hour:minute:second.millisecond.microsecond) in a log snippet indicates the time when the log is output.
 
-    ```text
-    device-0_20231201062601524.log:23102:[EVENT] TSCH(-1,null):2023-12-02-14:29:25.780.720 17641 (dieid:0,cpuid:0) ringbuffer.c:177 delete_ringbuffer: pid=3299758, vf_id=0
-    device-0_20231201062601524.log:23103:[EVENT] TSCH(-1,null):2023-12-02-14:29:25.780.756 17642 (dieid:0,cpuid:0) ringbuffer.c:134 create_ringbuffer: pid=3299758, vf_id=0, buffer_len=10, runtime ver=2, offset=276096, ringbuffer_addr=0x1f7dc00000.
-    device-0_20231201062601524.log:23104:[EVENT] TSCH(-1,null):2023-12-02-14:29:25.780.774 17643 (dieid:0,cpuid:0) ringbuffer.c:163 create_ringbuffer: last_Id=21, vf_id=0, pid=3299758
-    device-0_20231204114303693.log:23503:[EVENT] TSCH(-1,null):2023-12-04-11:44:15.752.017 47266 (dieid:0,cpuid:0) ringbuffer.c:177 delete_ringbuffer: pid=3299758, vf_id=0
+    ```bash
+    device-0_******.log:23102:[EVENT] TSCH(-1,null):YYYY‑MM‑DD‑HH:MM:SS.fff.uuu 17641 (dieid:0,cpuid:0) ringbuffer.c:177 delete_ringbuffer: pid=3299758, vf_id=0
+    device-0_******.log:23103:[EVENT] TSCH(-1,null):YYYY‑MM‑DD‑HH:MM:SS.fff.uuu 17642 (dieid:0,cpuid:0) ringbuffer.c:134 create_ringbuffer: pid=3299758, vf_id=0, buffer_len=10, runtime ver=2, offset=276096, ringbuffer_addr=0x1f7dc00000.
+    device-0_******.log:23104:[EVENT] TSCH(-1,null):YYYY‑MM‑DD‑HH:MM:SS.fff.uuu 17643 (dieid:0,cpuid:0) ringbuffer.c:163 create_ringbuffer: last_Id=21, vf_id=0, pid=3299758
+    device-0_******.log:23503:[EVENT] TSCH(-1,null):YYYY‑MM‑DD‑HH:MM:SS.fff.uuu 47266 (dieid:0,cpuid:0) ringbuffer.c:177 delete_ringbuffer: pid=3299758, vf_id=0
     ```
 
     As shown in the preceding figure:
@@ -59,7 +61,7 @@ Ringbuffer is a piece of shared memory for reporting error information. When a t
 
     A log example is as follows:
 
-    ```text
+    ```bash
     device-0_20231201062601524.log:23102:[EVENT] TSCH(-1,null):2023-12-02-14:29:25.780.720 17641 (dieid:0,cpuid:0) ringbuffer.c:177 delete_ringbuffer: pid=3299758, vf_id=0
     device-0_20231201062601524.log:23103:[EVENT] TSCH(-1,null):2023-12-02-14:29:25.780.756 17642 (dieid:0,cpuid:0) ringbuffer.c:134 create_ringbuffer: pid=3299758, vf_id=0, buffer_len=10, runtime ver=2, offset=276096, ringbuffer_addr=0x1f7dc00000.
     device-0_20231201062601524.log:23104:[EVENT] TSCH(-1,null):2023-12-02-14:29:25.780.774 17643 (dieid:0,cpuid:0) ringbuffer.c:163 create_ringbuffer: last_Id=21, vf_id=0, pid=3299758

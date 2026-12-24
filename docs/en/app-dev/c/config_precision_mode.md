@@ -1,6 +1,6 @@
 # Configuring the Precision Mode
 
-<!-- md-trans-meta sourceCommit=fc161aa801bc6bad9265578932803f7e008ac561 translatedAt=2026-10-16T02:37:24.091Z pushedAt=2026-10-21T06:16:52.662Z nl=2 -->
+<!-- md-trans-meta sourceCommit=04551a91196ecbee7158c0c762e8f28b12c94c5f translatedAt=2026-12-08T03:19:05.947Z pushedAt=2026-12-22T06:40:20.823Z nl=2 -->
 
 If the precision mode of the network model or operators is not specified during mode conversion, the fp16 (float16) data type is used for computation by default.
 
@@ -16,7 +16,7 @@ After the model high-precision mode is configured, inference precision can be im
     --precision_mode=allow_fp32_to_fp16
     ```
 
-    For details about this parameter, see "Command Line Options \> Advanced Options \> Operator Tuning Options \> --precision\_mode" in [Ascend Tensor Compiler (ATC)](https://hiascend.com/document/redirect/cannCommunityATC).
+    For details about this parameter, see "Parameter Description \> Advanced Function Parameters \> Operator Tuning Options \> --precision\_mode" in [ATC Offline Model Compilation Tool](https://gitcode.com/cann/ge/blob/9.3.0/docs/en/user_guides/atc_tools/README.md).
 
 2. Perform inference again using the converted OM model.
 
@@ -38,6 +38,6 @@ After the model high-precision mode is configured, inference precision can be im
     …
     ```
 
-    For details about this parameter, see "Command Line Options \> Advanced Options \> Operator Tuning Options \> --keep\_dtype" in [Ascend Tensor Compiler (ATC)](https://hiascend.com/document/redirect/cannCommunityATC).
+    For details about this parameter, see "Parameter Description \> Advanced Function Parameters \> Operator Tuning Options \> --keep\_dtype" in [ATC Offline Model Compilation Tool](https://gitcode.com/cann/ge/blob/9.3.0/docs/en/user_guides/atc_tools/README.md).
 
 2. Perform inference again using the converted OM model.

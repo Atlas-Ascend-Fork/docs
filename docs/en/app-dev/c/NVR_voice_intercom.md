@@ -1,6 +1,6 @@
 # NVR Scenario Voice Intercom
 
-<!-- md-trans-meta sourceCommit=fc161aa801bc6bad9265578932803f7e008ac561 translatedAt=2026-10-16T03:23:22.463Z pushedAt=2026-10-22T06:53:45.378Z nl=2 -->
+<!-- md-trans-meta sourceCommit=53df33e8f1b2b7dc15fbbc9bd9050569c614339d translatedAt=2026-12-08T03:35:45.799Z pushedAt=2026-12-22T06:40:20.850Z nl=2 -->
 
 This section describes the typical processes, key APIs, and precautions for NVR audio service processing.
 
@@ -32,12 +32,12 @@ The API call process is described as follows:
 
 3. Call the **hi\_mpi\_sys\_bind** API to **bind ADEC and AO**.
 
-    | ADEC Device ID | ADEC Channel Number | AO Device ID | AO Channel Number |
-| --- | --- | --- | --- |
-| 0 | 0 | 2 | 0 |
-| 0 | 1 | 3 | 0 |
+   | ADEC Device ID | ADEC Channel Number | AO Device ID | AO Channel Number |
+   | --- | --- | --- | --- |
+   | 0 | 0 | 2 | 0 |
+   | 0 | 1 | 3 | 0 |
 
-4. Call the **hi\_mpi\_adec\_send\_stream** API in a loop to send each frame of audio data to be decoded to the decoder for **decoding**.
+4. Call the **hi\_mpi\_adec\_send\_stream** API in a loop to send each frame of audio data to be decoded to the decoder for decoding.
 
     The decoded audio data is automatically sent to the corresponding AO device for audio playback based on the binding relationship in step 3.
 
@@ -47,8 +47,8 @@ The API call process is described as follows:
 
 ## Recording Audio and Sending Audio to the IP Camera
 
-**Figure 2** **Recording audio and sending audio to the IP Camera**  
-![](figures/recording_audios_and_sending_audios_to_IPCamera.png "Recording audio and sending audio to the IP Camera")
+**Figure 2** **Recording audio and sending audio to the IP camera**  
+![](figures/recording_audios_and_sending_audios_to_IPCamera.png "Recording audio and sending audio to the IP camera")
 
 The API call process is described as follows:
 
@@ -64,11 +64,11 @@ The API call process is described as follows:
 2. Call the **hi\_mpi\_aenc\_create\_chn** API to **create an audio encoding channel**.
 3. Call the **hi\_mpi\_sys\_bind** API to **bind AI and AENC**.
 
-    | AI Device ID | AI Channel Number | AENC Device ID | AENC Channel Number |
-| --- | --- | --- | --- |
-| 2 | 0 | 0 | 0 |
+   | AI Device ID | AI Channel Number | AENC Device ID | AENC Channel Number |
+   | --- | --- | --- | --- |
+   | 2 | 0 | 0 | 0 |
 
-4. Call **hi\_mpi\_aenc\_get\_stream** in a loop to obtain encoded data. After the encoded data is used, call the **hi\_mpi\_aenc\_release\_stream** API in a timely manner to **release the encoded data**.
+4. Call **hi\_mpi\_aenc\_get\_stream** in a loop to obtain encoded data. After the encoded data is used, call the **hi\_mpi\_aenc\_release\_stream** API in a timely manner to release the encoded data.
 
     The audio data obtained through the AI device is automatically sent to the corresponding AENC channel for encoding based on the binding relationship in step 3, and is used to send voice to the IP camera.
 

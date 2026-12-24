@@ -1,10 +1,10 @@
 # Disabling Fusion Rules
 
-<!-- md-trans-meta sourceCommit=fc161aa801bc6bad9265578932803f7e008ac561 translatedAt=2026-10-16T02:41:21.187Z pushedAt=2026-10-21T06:35:17.964Z nl=2 -->
+<!-- md-trans-meta sourceCommit=04551a91196ecbee7158c0c762e8f28b12c94c5f translatedAt=2026-12-08T03:20:13.506Z pushedAt=2026-12-22T06:40:20.825Z nl=2 -->
 
 If you do not specify to disable fusion rules during model conversion, fusion rules are enabled by default. Enabling fusion rules improves computing efficiency and performance, but operators may be fused with each other. Some fused operators may have scenarios that are not considered in their implementation, which affects accuracy. Therefore, when an accuracy issue occurs, you can try disabling fusion rules.
 
-If the accuracy meets the requirement after fusion rules are disabled, you still need to identify the problematic operator and report it to technical support for further analysis and resolution. After the operator issue is resolved, you are advised to keep fusion rules enabled. You can obtain logs and then click [here](https://www.hiascend.com/support) to contact technical support.
+If the precision meets the requirement after fusion rules are disabled, the problematic operator still needs to be identified. After obtaining the logs, click [here](https://www.hiascend.com/support) to report the issue. After the operator issue is resolved, it is recommended that fusion rules remain enabled.
 
 1. When using the ATC tool to convert a model, add the advanced parameter **--fusion\_switch\_file**.
 
@@ -29,9 +29,9 @@ If the accuracy meets the requirement after fusion rules are disabled, you still
     }
     ```
 
-    For details about this parameter, see "Command Line Options \> Advanced Options \> Model Tuning Options \> --fusion\_switch\_file" in [Ascend Tensor Compiler (ATC)](https://hiascend.com/document/redirect/cannCommunityATC).
+    For details about this parameter, see "Parameter Description \> Advanced Feature Parameters \> Model Tuning Options \> --fusion\_switch\_file" in [ATC Offline Model Compilation Tool](https://gitcode.com/cann/ge/blob/9.3.0/docs/en/user_guides/atc_tools/README.md).
 
 2. Use the converted OM model to perform inference again.
 
->**Note:** 
->Before contacting technical support, set the **DUMP\_GE\_GRAPH** and **DUMP\_GRAPH\_LEVEL** environment variables, convert the model again, and print the graph description information of each stage during model conversion. For details about the environment variables and graph description information, see "References \> Dump Graph Details" in *Ascend Tensor Compiler (ATC)*.
+>**Note:**
+>Before reporting the issue, set the **DUMP\_GE\_GRAPH** and **DUMP\_GRAPH\_LEVEL** environment variables, convert the model again, and print the graph description information of each stage during model conversion. For details about the environment variables and graph description information, see "Reference \> Dump Graph Details" in *Ascend Tensor Compiler (ATC)*.

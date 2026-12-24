@@ -1,6 +1,6 @@
 # Case Introduction
 
-<!-- md-trans-meta sourceCommit=fc161aa801bc6bad9265578932803f7e008ac561 translatedAt=2026-10-16T03:23:48.608Z pushedAt=2026-10-22T07:01:34.666Z nl=2 -->
+<!-- md-trans-meta sourceCommit=04551a91196ecbee7158c0c762e8f28b12c94c5f translatedAt=2026-12-08T03:36:13.540Z pushedAt=2026-12-22T06:40:20.851Z nl=2 -->
 
 ## Case Description
 
@@ -22,7 +22,7 @@ Then, during model conversion, when the high-precision mode (**precision\_mode=a
 
     In the preceding figure, the cosine similarity of the 0th output of the AddN operator is only 0.72, indicating that this operator may have a precision problem. Therefore, further analyze the dump data file of the 0th output of this operator in high-precision mode (the dump data file obtained in step 2).
 
-5. Because the dump data file cannot be directly viewed using a text tool, before analyzing the dump data file, refer to the "Extended Functions \> Viewing Dump Files" section in [Precision Debugging Tool](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/latest/devaids/ModelAccuracyAnalyzer/atlasaccuracy_16_0001.html). First convert the dump data file to the numpy format, and then convert the numpy format file to a TXT format file.
+5. Because the dump data file cannot be directly viewed with a text tool, before analyzing the dump data file, refer to the "Extended Functions \> Viewing Dump Files" section in [Precision Debugging Tool](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/930/devaids/ModelAccuracyAnalyzer/atlasaccuracy_16_0001.html) to first convert the dump data file to numpy format, and then convert the numpy format file to a TXT format file.
 
     When converting the numpy format file to a TXT format file, you can obtain the maximum and minimum values of the 0th output of the AddN operator. The following is an example command (**\*\*\*\*_.npy_** indicates the path of the numpy format file):
 

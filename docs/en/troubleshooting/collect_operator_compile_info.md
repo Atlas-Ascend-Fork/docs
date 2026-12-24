@@ -1,6 +1,8 @@
 # Manually Collecting Operator Compilation Information \(.o and .json Files\)
 
-Search for the operator .json and .o files in the CANN software installation path, which is  **/usr/local/Ascend/cann**  by default. If no file is found, search for them in the cache directory, which is  **_$\{HOME\}_/atc\_data**  by default. If the  **ASCEND\_CACHE\_PATH**  environment variable is configured, search for the files in the path specified by this environment variable. For details about the environment variables and their restrictions, see  [Environment Variables](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/910/maintenref/envvar/envref_07_0001.html).
+<!-- md-trans-meta sourceCommit=04551a91196ecbee7158c0c762e8f28b12c94c5f translatedAt=2026-12-08T03:28:05.459Z pushedAt=2026-12-22T06:40:32.730Z nl=2 -->
+
+**First search for the operator .json and .o files in the CANN software installation path.** The default CANN software installation path is **/usr/local/Ascend/cann**. **If the files are not found, search in the cache directory.** The default cache directory is **$\{HOME\}/atc\_data**. If the **ASCEND\_CACHE\_PATH** environment variable is configured, search in the path specified by this environment variable. For details and constraints on environment variables, see [Environment Variable Reference](https://gitcode.com/cann/docs/blob/9.3.0/docs/en/env-vars/README.md).
 
 When searching for the operator .json file, use the kernel name as the keyword. If the kernel name contains  **\_mix\_aic**  or  **\_mix\_aiv**, delete them during the search. For example, if the kernel name is  **_xxx_\_mix\_aic\__kernel0_**, use  **_xxx_\__kernel0_**  as the keyword. If the kernel name is  **_xxx_\__tilingkey_\_mix\_aic**, use  **_xxx_\__tilingkey_**  as the keyword. Search for the file in the  **/usr/local/Ascend/cann**  directory. The following is a command example:
 

@@ -1,5 +1,7 @@
 # Data Dump Failure
 
+<!-- md-trans-meta sourceCommit=53df33e8f1b2b7dc15fbbc9bd9050569c614339d translatedAt=2026-12-08T03:30:49.503Z pushedAt=2026-12-22T06:40:32.734Z nl=2 -->
+
 ## Analysis Result
 
 If the  **info.txt**  file contains the following analysis conclusion, a data dump failure occurs:
@@ -22,7 +24,7 @@ Failed to get dump data of error op!
 
 ## Fault Root Causes
 
-After an AI Core error occurs, the framework attempts to dump data based on the input/output address and size in the error callback for developers to locate the fault. If the dump fails, it can be inferred that the input/output address of the operator is incorrect: the AI Core cannot read the address, causing the AI Core error. In addition, the dump function in the error callback cannot read the address, causing the dump data failure.
+After an AI Core error occurs, the framework attempts to dump data in the error callback based on the input/output addresses and sizes for developers to locate the issue. If the dump fails, it can be inferred that the input/output addresses of the operator are incorrect: the AI Core cannot read these addresses, which causes the AI Core error. Meanwhile, the dump function in the error callback also cannot read these addresses, which causes the data dump failure.
 
 ## Solution
 

@@ -1,6 +1,6 @@
 # Getting Started Sample
 
-<!-- md-trans-meta sourceCommit=fc161aa801bc6bad9265578932803f7e008ac561 translatedAt=2026-10-16T03:09:51.211Z pushedAt=2026-10-22T02:21:01.015Z nl=2 -->
+<!-- md-trans-meta sourceCommit=04551a91196ecbee7158c0c762e8f28b12c94c5f translatedAt=2026-12-08T03:31:43.689Z pushedAt=2026-12-22T06:40:20.844Z nl=2 -->
 
 ## Sample Function
 
@@ -18,7 +18,7 @@ Vector addition result:
 
 ## Compiling and Running the Application
 
-You can click [here](https://gitcode.com/cann/runtime/tree/master/example/0_quickstart/0_hello_cann) to obtain the complete sample code. The **README.md** file of this sample also provides instructions for compiling and running the sample.
+You can click [here](https://gitcode.com/cann/runtime/tree/9.3.0/example/0_quickstart/0_hello_cann) to obtain the complete sample code. The **README.md** file of this sample also provides instructions for compiling and running the sample.
 
 ## Understanding the Key Code Logic
 
