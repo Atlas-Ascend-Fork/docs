@@ -1,6 +1,6 @@
 # How to Obtain Logs Generated During aclnn API Calls
 
-<!-- md-trans-meta sourceCommit=fe5307907d2087c03797a673819df2784c73d1b4 translatedAt=2026-10-20T07:14:46.186Z pushedAt=2026-10-21T02:33:30.165Z nl=2 -->
+<!-- md-trans-meta sourceCommit=521aa7e803e14a9f80c4bfdc3b6a0f328bf865e2 translatedAt=2026-12-08T05:53:00.949Z pushedAt=2026-12-21T11:49:54.489Z nl=2 -->
 
 During aclnn API calls, if issues such as operator execution failure or precision anomalies occur, you can extract host-side logs to assist in analysis and diagnosis. Generally, the following log information needs to be analyzed:
 

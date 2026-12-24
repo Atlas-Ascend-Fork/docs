@@ -1,6 +1,6 @@
 # Specification Introduction
 
-<!-- md-trans-meta sourceCommit=ed69a6e4ddc089b45629fd67e49093ec3f403d7e translatedAt=2026-10-20T07:04:55.031Z pushedAt=2026-10-21T02:33:30.158Z nl=2 -->
+<!-- md-trans-meta sourceCommit=521aa7e803e14a9f80c4bfdc3b6a0f328bf865e2 translatedAt=2026-12-08T05:50:20.961Z pushedAt=2026-12-21T11:49:54.486Z nl=2 -->
 
 This section describes the operator information defined based on Ascend IR. The path of the header file where the operators are located is **\$\{INSTALL\_DIR\}/opp/built-in/op\_graph/inc**.
 
@@ -17,8 +17,8 @@ Before using the operators, read the following descriptions listed in this chapt
 
 ## Format
 
-- ND: indicates that any format is supported. Use this format with caution for operators except for single-input operators that process the input itself, such as Square and Tanh.
-- NC1HWC0: a self-developed 5D data format. C0 is strongly related to the microarchitecture and equals the size of the cube unit, for example, 16. C1 is obtained by splitting the C dimension by C0: C1 = C/C0. If the result is not divisible, the last data block must be padded to C0.
+- ND: indicates that any format is supported. Only single-input operators that perform element-wise processing on the tensor itself, such as Square and Tanh, can use this format without concern. Other operators must be used only after careful evaluation.
+- NC1HWC0: a self-developed 5D data format. C0 is strongly related to the microarchitecture and equals the size of the Cube unit, for example, 16. C1 is obtained by splitting the C dimension by C0: C1 = C/C0. If the result is not divisible, the last data block must be padded to C0.
 - FRACTAL\_Z: format of convolution weights.
 
 ## TensorType
@@ -87,7 +87,6 @@ struct TensorType {
 
   std::shared_ptr<TensorTypeImpl> tensor_type_impl_;
 };
-
 ```
 
 ## Type Promotion
@@ -125,7 +124,7 @@ In operator implementation, asynchronous multi-thread execution causes the order
 The following operators are related to the deterministic computing feature. If an operator is not listed in the corresponding specification list, the current chip version does not support that operator.
 
 - The following operators are involved but do not support deterministic computing:
-  - resizegradD
+  - ResizeGradD
   - WeightQuantBatchMatmulV2
 
 - The following operators are involved and support deterministic computing:

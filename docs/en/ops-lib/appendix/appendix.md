@@ -1,10 +1,10 @@
 # Appendix
 
-<!-- md-trans-meta sourceCommit=96217e9acd4da744a739b8f94b020fbe0cc7fcca translatedAt=2026-10-20T07:14:09.470Z pushedAt=2026-10-21T02:33:30.164Z nl=2 -->
+<!-- md-trans-meta sourceCommit=e7f1288150290b95a89d9b8a1e66fd93b5e5e5f7 translatedAt=2026-12-08T05:51:57.582Z pushedAt=2026-12-21T11:49:54.487Z nl=2 -->
 
-- **[nnopbase API](https://gitcode.com/cann/opbase/blob/9.3.0/docs/en/api/nnopbase/opdev/0_opdev_api_list.md)**
+- **[nnopbase APIs](https://gitcode.com/cann/opbase/blob/9.3.0/docs/en/api/nnopbase/opdev/0_opdev_api_list.md)**
 
-- **[op_common API](https://gitcode.com/cann/opbase/blob/9.3.0/docs/en/api/op_common/0_op_common_list.md)**
+- **[op_common APIs](https://gitcode.com/cann/opbase/blob/9.3.0/docs/en/api/op_common/0_op_common_list.md)**
 
 - **[Operator Performance Improvement Series](performance_improve_series.md)**
 

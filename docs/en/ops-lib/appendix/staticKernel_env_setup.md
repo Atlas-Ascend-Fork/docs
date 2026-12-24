@@ -1,6 +1,6 @@
 # Environment Setup
 
-<!-- md-trans-meta sourceCommit=96217e9acd4da744a739b8f94b020fbe0cc7fcca translatedAt=2026-10-20T07:16:57.532Z pushedAt=2026-10-21T02:33:30.167Z nl=2 -->
+<!-- md-trans-meta sourceCommit=5710f2893cd57dd7468eebd57f2e29fe77e846fd translatedAt=2026-12-08T05:53:43.972Z pushedAt=2026-12-21T11:49:54.490Z nl=2 -->
 
 ## Installing the Software Packages
 

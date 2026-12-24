@@ -1,25 +1,25 @@
-# Introduction
+# Overview
 
-<!-- md-trans-meta sourceCommit=ed69a6e4ddc089b45629fd67e49093ec3f403d7e translatedAt=2026-10-20T07:17:17.620Z pushedAt=2026-10-21T02:33:30.168Z nl=2 -->
+<!-- md-trans-meta sourceCommit=82bc989b6892c6776f2b34780a159486651f9407 translatedAt=2026-12-08T05:54:02.290Z pushedAt=2026-12-21T11:49:54.490Z nl=2 -->
 
-This document introduces the background knowledge for using static kernels to improve operator execution performance, covering use scenarios, tuning principles, and usage constraints. It is intended for developers who need to improve operator execution performance in network models.
+This document introduces the background knowledge of using static kernels to improve operator execution performance, covering usage scenarios, tuning principles, and usage constraints. It is intended for developers who need to improve operator execution performance in network models.
 
 ## Before You Start
 
 **Usage Scenarios**
 
-For networks with only static shapes or dynamic-shape networks with infrequent shape changes, if you want to quickly improve network execution performance, you can use the operator compilation tool (op\_compiler) to build a static kernel package during network deployment to improve operator call performance.
+For networks with only static shapes or dynamic-shape networks with infrequent shape changes, if you want to quickly improve network execution performance, you can use the operator compiler (op\_compiler) to build a static kernel package during network deployment to improve operator call performance.
 
 **Tuning Principles**
 
-Static kernel compilation means that the operator shape size is specified at compilation time, and the shape size does not need to be specified at runtime. The operator compilation tool obtains the determined shape information based on the input operator information statistics file, and compiles an operator binary for each shape, thereby improving operator execution efficiency and performance.
+Static kernel compilation means that the operator shape size is specified at compilation time, and the shape size does not need to be specified at runtime. The operator compiler obtains the determined shape information based on the input operator information statistics file, and compiles an operator binary for each shape, thereby improving operator execution efficiency and performance.
 
 The advantages of static kernel compilation are as follows:
 
 - The sizes of all tensors are known at compilation time, resulting in high storage space utilization.
 - Targeted optimization can be performed for the actual shape size at compilation time.
-- AI processors are good at executing parallel instructions but not at logical computation. Too many scalar operations may interrupt the execution of parallel instructions, leading to performance degradation. Static compilation can complete scalar computation at compilation time, improving performance to a certain extent.
-- The compilation tool knows the exact operation data size at compilation time, so it does not insert additional synchronization, and does not cause parallel execution of multiple instructions to become serial execution, improving performance to a certain extent.
+- AI processors are good at running parallel instructions but not at logical computation. Too many scalar operations may interrupt the running of parallel instructions, thereby degrading performance. Static compilation can complete scalar computation at compilation time, which improves performance to a certain extent.
+- The compilation tool knows the exact operation data size at compilation time, so it does not insert additional synchronization, which prevents parallel execution of multiple instructions from becoming serial execution and improves performance to a certain extent.
 
 **Constraints**
 
@@ -41,9 +41,9 @@ The static compilation mode supports the following product models:
 
 **Figure 1** Schematic diagram of using static kernels to improve performance
 
-![fig1](../figures/staticKernel_flowchart.png "Schematic diagram of using static kernels to improve performance")
+![Schematic diagram of using static kernels to improve performance](../figures/staticKernel_flowchart.png "Schematic diagram of using static kernels to improve performance")
 
-The basic process of improving operator execution performance in a network model by compiling static kernels is shown in the preceding figure. The overall tuning steps are as follows:
+The basic process of improving operator execution performance in a network model by compiling static kernels is shown in Figure 1. The overall tuning steps are as follows:
 
 1. Dump operator information.
 
@@ -54,9 +54,9 @@ The basic process of improving operator execution performance in a network model
 
 2. Compile the static kernel package.
 
-    Use the **operator compilation tool** to compile the dumped operator information statistics file (\*.json) and generate a kernel package.
+    Use the **operator compiler** to compile the dumped operator information statistics file (\*.json) and generate a kernel package.
 
-    > **Note:** The operator compilation tool (op\_compiler) is a command-line tool provided by CANN for compiling operators and generating operator binary files. When the operator shape is fixed or changes infrequently, you can use this tool to compile and install a static kernel package to improve operator call performance. For details about this tool, see [Operator Compilation Tool](https://hiascend.com/document/redirect/CannCommunityopcompiler).
+    > **Note:** The operator compiler (op\_compiler) is a command-line tool provided by CANN for building operators and generating operator binary files. When the operator shape is fixed or changes infrequently, you can use this tool to build and install a static kernel package to improve operator call performance. For details about this tool, see [Operator Compiler](https://hiascend.com/document/redirect/CannCommunityopcompiler).
 
 3. Install the static kernel package.
 
