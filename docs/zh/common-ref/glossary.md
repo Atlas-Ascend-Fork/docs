@@ -1072,7 +1072,7 @@
 </tr>
 <tr id="row2089174110419"><td class="cellrowborder" valign="top" width="14%" headers="mcps1.1.6.1.1 "><p id="p88912412049"><a name="p88912412049"></a><a name="p88912412049"></a><strong id="b1153571719369"><a name="b1153571719369"></a><a name="b1153571719369"></a>LoRA</strong></p>
 </td>
-<td class="cellrowborder" valign="top" width="60%" headers="mcps1.1.6.1.2 "><p id="p2089114113416"><a name="p2089114113416"></a><a name="p2089114113416"></a>Low-Rank AdaTorchNPUtion，低秩自适应。是一种高效的参数微调方法。</p>
+<td class="cellrowborder" valign="top" width="60%" headers="mcps1.1.6.1.2 "><p id="p2089114113416"><a name="p2089114113416"></a><a name="p2089114113416"></a>Low-Rank Adaptation，低秩自适应。是一种高效的参数微调方法。</p>
 </td>
 <td class="cellrowborder" valign="top" width="26%" headers="mcps1.1.6.1.3 "><p id="p198918417418"><a name="p198918417418"></a><a name="p198918417418"></a>MindIE</p>
 </td>
