@@ -1,10 +1,10 @@
 # Environment Variables Automatically Configured After Installation
 
-<!-- md-trans-meta sourceCommit=c14717642ba24270f72de4d02bcb447c5802b043 translatedAt=2026-10-16T07:28:03.327Z pushedAt=2026-10-20T07:59:38.328Z nl=2 -->
+<!-- md-trans-meta sourceCommit=5415d27a3107447bd9c980b627c21b7e71829d04 translatedAt=2026-12-08T03:28:32.485Z pushedAt=2026-12-21T11:52:24.842Z nl=2 -->
 
 This section describes the basic environment variables related to program compilation and execution that are configured by default through the **set_env.sh** script after the CANN software installation is complete, as well as the environment variables related to the installation packages that need to be manually configured during subsequent program compilation and execution.
 
-After the CANN software installation is complete, the basic environment variables required for program compilation and execution are automatically configured by default. However, these environment variables become invalid after the user process ends. You can also configure them with one click by using the following environment variable scripts.
+After the CANN software installation is complete, the basic environment variables required for program compilation and execution are automatically configured by default. However, these environment variables become invalid after the user process ends. You can also configure them with one click by using the **set_env.sh** environment variable script.
 
 <!-- npu="950,A3,910b,910,310p,310b" id1 -->
 ```bash

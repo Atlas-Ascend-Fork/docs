@@ -1,6 +1,6 @@
 # ASCEND_WORK_PATH
 
-<!-- md-trans-meta sourceCommit=96217e9acd4da744a739b8f94b020fbe0cc7fcca translatedAt=2026-10-16T07:26:14.826Z pushedAt=2026-10-20T07:59:38.327Z nl=2 -->
+<!-- md-trans-meta sourceCommit=5415d27a3107447bd9c980b627c21b7e71829d04 translatedAt=2026-12-08T03:28:31.097Z pushedAt=2026-12-21T11:50:51.401Z nl=2 -->
 
 ## Function Description
 
@@ -130,9 +130,7 @@ If developers want files generated during compilation and running to be stored i
 export ASCEND_WORK_PATH=/repo/task001/172.16.1.12_01_03
 ```
 
-The configured path must be an existing directory, and the execution user must have read, write, and execute permissions on it. The last field of the path must uniquely identify the current machine.
-
-It is recommended that this unique identifier be composed of **machineID**, **vmID**, and **dockerID**, for example, **machineID_vmID_dockerID**.
+The last field of the path must uniquely identify the current machine. It is recommended that this unique identifier be formed by concatenating **machineID**, **vmID**, and **dockerID**, for example, "machineID_vmID_dockerID".
 
 - **machineID**: IP address of the current machine.
 - **vmID**: VM ID.
