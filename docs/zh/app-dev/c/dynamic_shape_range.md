@@ -1,6 +1,6 @@
 # 动态Shape输入（设置Shape范围）
 
-本节介绍动态Shape输入场景下，如何设置Shape范围，介绍其关键接口、接口调用流程及示例代码。
+本节介绍动态Shape输入场景下，如何设置Shape范围，以及涉及的关键接口、接口调用流程及示例代码。
 
 ## 接口调用流程
 
@@ -27,7 +27,7 @@
 
 4. 在成功加载模型之后，执行模型之前，调用aclmdlSetDatasetTensorDesc接口设置动态Shape输入的Tensor描述信息（主要是设置Shape信息）。
 
-    在调用aclCreateTensorDesc接口，创建Tensor描述信息时，设置Shape信息，包括维度个数、维度大小，此处设置的维度个数、维度大小必须在模型构建时设置的输入Shape范围内，模型构建的详细说明请参见[模型编译](model_build.md)。
+    在调用aclCreateTensorDesc接口创建Tensor描述信息时，设置Shape信息，包括维度个数、维度大小，此处设置的维度个数、维度大小必须在模型构建时设置的输入Shape范围内，模型构建的详细说明请参见[模型编译](model_build.md)。
 <a id="li187839613215"></a>
 5. （可选）创建Allocator描述符、注册Allocator。
 
@@ -99,18 +99,18 @@ void ModelExecute()
         aclDataBuffer *dataBuffer = aclmdlGetDatasetBuffer(output_, 0);
         void *data = aclGetDataBufferAddr(dataBuffer);
     void *outHostData = nullptr;
-        // 调用aclrtGetRunMode接口获取软件栈的运行模式，并根据运行模式判断是否进行数据传输
-        aclrtRunMode runMode;
-        ret = aclrtGetRunMode(&runMode);
-        if (runMode == ACL_HOST) {
-            ret = aclrtMallocHost(&outHostData, outputDesc_size);
+    // 调用aclrtGetRunMode接口获取软件栈的运行模式，并根据运行模式判断是否进行数据传输
+    aclrtRunMode runMode;
+    ret = aclrtGetRunMode(&runMode);
+    if (runMode == ACL_HOST) {
+        ret = aclrtMallocHost(&outHostData, outputDesc_size);
        // 由于动态shape申请的内存比较大，而真实数据的大小是outputDesc_size，所以此处用真实数据大小去拷贝内存
         ret = aclrtMemcpy(outHostData, outputDesc_size, data, outputDesc_size, ACL_MEMCPY_DEVICE_TO_HOST);
         fwrite(outHostData, outputDesc_size, sizeof(char), outputFile);
             ret = aclrtFreeHost(outHostData);
     } else {
-        // if app is running in host, write model output data into result file
-                fwrite(data, outputDesc_size, sizeof(char), outputFile);
+           // write model output data into result file
+           fwrite(data, outputDesc_size, sizeof(char), outputFile);
     }
     fclose(outputFile);
         // ......
@@ -157,9 +157,9 @@ void SetTensorDesc()
 // 4. 创建Allocator描述符、注册Allocator
 // 假设allocator是用户想要注册的Allocator对象，
 void RegisterCustomAllocator(aclrtAllocator allocator, aclrtStream stream) {
-    // 6.1 创建 AllocatorDesc
+    // 4.1 创建 AllocatorDesc
     aclrtAllocatorDesc allocatorDesc = aclrtAllocatorCreateDesc();
-    // 6.2 初始化AllocatorDesc，设置Allocator内存申请、释放相关的回调函数。CustomMallocFunc、CustomFreeFunc、CustomMallocAdviseFunc、CustomGetBlockAddrFunc是以“C”风格的方式定义的回调函数，会以函数指针的方式传入AllocatorDesc。
+    // 4.2 初始化AllocatorDesc，设置Allocator内存申请、释放相关的回调函数。CustomMallocFunc、CustomFreeFunc、CustomMallocAdviseFunc、CustomGetBlockAddrFunc是以“C”风格的方式定义的回调函数，会以函数指针的方式传入AllocatorDesc。
     aclrtAllocatorSetObjToDesc(allocatorDesc, allocator);
     aclrtAllocatorSetAllocFuncToDesc(allocatorDesc, CustomMallocFunc);
     aclrtAllocatorSetFreeFuncToDesc(allocatorDesc, CustomFreeFunc);

@@ -244,7 +244,7 @@ uint32_t modelInputSize = aclmdlGetInputSizeByIndex(modelDesc, 0);
 // 获取每个Batch输入数据的大小
 uint32_t singleBuffSize = modelInputSize / batchSize;
 
-// 定义该变量，用于累加batch size是否达到8 Batch
+// 定义该变量，用于累加batch size
 uint32_t cnt = 0;
 // 定义该变量，用于描述每个文件读入内存时的位置偏移
 uint32_t pos = 0;

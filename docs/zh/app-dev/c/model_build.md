@@ -13,7 +13,7 @@ atc --model=$HOME/module/resnet50*.onnx --framework=5 --output=$HOME/module/out/
 - --model：ResNet-50网络的模型文件的路径。
 - --framework：原始框架类型。5表示ONNX。
 - --output：resnet50.om模型文件的路径。请注意，记录保存该om模型文件的路径，后续开发应用时需要使用。
-- --soc\_version：AI处理器的版本。_<soc\_version\>_请根据实际情况替换。
+- --soc\_version：AI处理器的版本。<soc\_version\>请根据实际情况替换。
 
 **注意事项：**
 

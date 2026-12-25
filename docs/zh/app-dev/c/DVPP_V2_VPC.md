@@ -21,7 +21,7 @@ VPC（Vision Preprocessing Core）负责图像处理功能，支持对图片做�
     调用hi\_mpi\_vpc\_resize接口，对图片进行缩放。hi\_mpi\_vpc\_resize接口是异步接口，调用该接口成功仅表示任务下发成功，还需要调用hi\_mpi\_vpc\_get\_process\_result接口等待任务完成。
 
     - 可以跟hi\_mpi\_vpc\_resize接口在同一个线程中调用hi\_mpi\_vpc\_get\_process\_result接口，也可以新起一个线程调用hi\_mpi\_vpc\_get\_process\_result接口，后者多线程并行，提高效率，但用户需自行实现线程间同步。
-    - 调用缩放接口时，通过将输入图片和输出图片的格式设置成不同的，达到转换图片格式的目的。
+    - 调用缩放接口时，通过将输入图片和输出图片的格式设置成不同的格式，达到转换图片格式的目的。
     <!-- npu="950,A3,910b,910,310p,310b" id1 -->
     - 如果在Host上调用DVPP接口，图像处理的结果数据都在Device的内存中，如果想访问结果数据，需要将结果数据传输回Host侧。
     <!-- end id1 -->

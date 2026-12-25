@@ -44,10 +44,10 @@ uint32_t update_id= 0;
 aclmdlBundleGetModelId(bundle_id, 2, &update_id);
 
 // 若不需要更新权重，就执行权重初始化图和推理图
-// 4.执行权重初始化图，准备模型输入、输出请参见模型推理下其它推理特性章节的示例代码
+// 4.执行权重初始化图，准备模型输入、输出请参见模型推理下其他推理特性章节的示例代码
 aclmdlExecute(init_id, init_mdl_input, init_mdl_output);
 
-// 5. 执行推理图，准备模型输入、输出请参见模型推理下其它推理特性章节的示例代码
+// 5. 执行推理图，准备模型输入、输出请参见模型推理下其他推理特性章节的示例代码
 aclmdlExecute(infer_id, infer_mdl_input, infer_mdl_output);
 
 // 若需要更新权重，则需要执行权重更新图之后，再执行推理图
@@ -65,10 +65,10 @@ std::vector<int64_t> refresh_dims{1, 3, 224, 224};
 auto refresh_tensor_desc = aclCreateTensorDesc(ACL_FLOAT, refresh_dims.size(), refresh_dims.data(), ACL_FORMAT_ND);
 aclmdlSetDatasetTensorDesc(update_mdl_input, refresh_tensor_desc, need_refresh_index);
 
-// 8. 执行权重更新图，准备模型输入、输出请参见模型推理下其它推理特性章节的示例代码
+// 8. 执行权重更新图，准备模型输入、输出请参见模型推理下其他推理特性章节的示例代码
 aclmdlExecute(update_id, update_mdl_input, update_mdl_output);
 
-// 9. 执行推理图，准备模型输入、输出请参见模型推理下其它推理特性章节的示例代码
+// 9. 执行推理图，准备模型输入、输出请参见模型推理下其他推理特性章节的示例代码
 aclmdlExecute(infer_id, infer_mdl_input, infer_mdl_output);
 
 // 10. 卸载捆绑模型

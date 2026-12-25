@@ -60,7 +60,7 @@ int  ModelSetDynamicAIPP()
     uint64_t batchNumber2 = 1;
     aclmdlAIPP *aippDynamicSet2 = aclmdlCreateAIPP(batchNumber2);
     ret = aclmdlSetAIPPSrcImageSize(aippDynamicSet2, 224, 224);
-    // 此处可以继续调用其它AIPP参数设置接口
+    // 此处可以继续调用其他AIPP参数设置接口
     // 设置模型推理时的动态aipp参数值
     ret = aclmdlSetAIPPByInputIndex(modelId_, input_, dataNeedDynamicAipp[1], aippDynamicSet2);
     ret = aclmdlDestroyAIPP(aippDynamicSet2);

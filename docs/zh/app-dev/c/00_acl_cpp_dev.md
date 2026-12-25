@@ -2,7 +2,9 @@
 
 - [环境准备](environment_preparation.md)
 - [快速入门](quickstart.md)
+  <!-- npu="960,950,A3,910b,910,310p,310b" id1 -->
   - [编程模型](https://gitcode.com/cann/runtime/blob/master/docs/zh/quick_start/Runtime_programming_model.md)
+  <!-- end id1 -->
   - [入门样例](getting_started_sample.md)
   - [头文件和库文件说明](header_and_library_files_desc.md)
 
@@ -13,15 +15,21 @@
 - [同步管理](synchronization_management.md)
   - [基于Event同步](https://gitcode.com/cann/runtime/blob/master/docs/zh/dev_guide/03-05_event_management.md)
   - [基于Notify同步](https://gitcode.com/cann/runtime/blob/master/docs/zh/dev_guide/03-06_notify_management.md)
+  <!-- npu="960,950,A3,910b" id7 -->
   - [内存语义同步](https://gitcode.com/cann/runtime/blob/master/docs/zh/dev_guide/03-07_memory_semantic_synchronization.md)
+  <!-- end id7 -->
 
 - [单算子调用](single_operator_invoke.md)
   - [CANN内置算子调用](CANN_built_in_operators.md)
   - [CANN自定义算子调用](CANN_custom_operators.md)
     - [AI Core自定义算子加载](https://gitcode.com/cann/runtime/blob/master/docs/zh/dev_guide/03-03_kernel_loading_and_execution.md)
 
+<!-- npu="960,950,A3,910b,910,310p,310b" id2 -->
 - [专用加速器](dedicated_accelerators.md)
+  <!-- npu="A3,910b" id3 -->
   - [随机数生成（Random）](system_tasks_random.md)
+  <!-- end id3 -->
+  <!-- npu="950,A3,910b,910,310p,310b" id4 -->
   - [媒体数据处理（DVPP）](DVPP.md)
     - [媒体数据处理功能简介](DVPP_overview.md)
     - [媒体数据处理多版本接口的差异](DVPP_multiple_versions_differences.md)
@@ -36,6 +44,7 @@
         - [VDEC视频解码](DVPP_V2_VDEC.md)
         - [VENC视频编码](DVPP_V2_VENC.md)
 
+      <!-- npu="310b" id5 -->
       - [Camera场景视频数据获取和处理](Camera_video_obtaining_and_processing.md)
         - [视频数据获取功能](video_obtaining.md)
         - [视频数据获取+VPSS视频处理功能](video_obtaining_VPSS_processing.md)
@@ -43,6 +52,7 @@
       - [NVR场景视频解码、处理和显示](NVR_video_decoding_processing_displaying.md)
       - [NVR场景语音对讲](NVR_voice_intercom.md)
       - [音频获取&音频播放](audio_obtaining_and_playback.md)
+      <!-- end id5 -->
 
     - [媒体数据处理V1](DVPP_V1.md)
       - [VPC图片处理典型功能](DVPP_V1_VPC.md)
@@ -67,8 +77,12 @@
         - [合理使用VDEC解码跳帧](DVPP_V2_properly_using_VDEC_decoding_frame_skipping.md)
         - [VPC处理时合理选择输出格式](DVPP_V2_VPC_properly_selecting_output_format.md)
         - [合理设置队列深度](DVPP_V2_properly_set_queue_depth.md)
+  <!-- end id4 -->
 
+  <!-- npu="310p" id6 -->
   - [特征向量检索（FV）](feature_vector_search.md)
+  <!-- end id6 -->
+<!-- end id2 -->
 
 - [模型推理](model_inference.md)
   - [模型推理简介](model_inference_overview.md)
@@ -118,18 +132,28 @@
         - [查找量化场景下的精度损失层](identify_quantization_precision_loss_layers.md)
         - [配置skip\_layers跳过量化损失大的层](set_skip_layers.md)
 
+<!-- npu="960,950,A3,910b,310p" id8 -->
 - [ACL Graph](ACL_Graph.md)
   - [单流捕获](https://gitcode.com/cann/runtime/blob/master/docs/zh/dev_guide/04-01_single_stream_capture.md)
   - [跨流捕获](https://gitcode.com/cann/runtime/blob/master/docs/zh/dev_guide/04-02_cross_stream_capture.md)
   - [任务更新](https://gitcode.com/cann/runtime/blob/master/docs/zh/dev_guide/04-03_task_update.md)
+<!-- end id8 -->
 
+<!-- npu="960,950,A3,910b,910,310p,310b" id11 -->
 - [多设备编程](https://gitcode.com/cann/runtime/blob/master/docs/zh/dev_guide/05_multi_device_programming.md)
+<!-- end id11 -->
 
 - [Context管理](https://gitcode.com/cann/runtime/blob/master/docs/zh/dev_guide/06_context_management.md)
 
+<!-- npu="960,950,A3,910b,910,310p,310b" id12 -->
 - [进程间通信](https://gitcode.com/cann/runtime/blob/master/docs/zh/dev_guide/07_inter_process_communication.md)
+<!-- end id12 -->
+<!-- npu="960,950,A3,910b,910,310p" id10 -->
 - [集合通信](hccl.md)
+<!-- end id10 -->
+<!-- npu="950,A3,910b" id9 -->
 - [单边通信](hixl.md)
+<!-- end id9 -->
 - [应用调试](app_debug.md)
   - [获取运行时错误码](https://gitcode.com/cann/runtime/blob/master/docs/zh/dev_guide/10_runtime_troubleshooting.md)
   - [查看日志](view_logs.md)

@@ -47,20 +47,23 @@
 // 此处的..表示相对路径，相对可执行文件所在的目录
 // 例如，编译出来的可执行文件存放在out目录下，此处的..就表示out目录的上一级目录
 const char* omModelPath = "../model/resnet50.om";
+size_t modelWorkSize_, modelWeightSize_;
+void *modelWorkPtr_ = nullptr;
+void *modelWeightPtr_ = nullptr;
 // ......
 
 // 2. 根据模型文件获取模型执行时所需的权值内存大小、工作内存大小。
-aclError ret = aclmdlQuerySize(omModelPath, &modelMemSize_, &modelWeightSize_);
+aclError ret = aclmdlQuerySize(omModelPath, &modelWorkSize_, &modelWeightSize_);
 
 // 3. 根据工作内存大小，申请Device上模型执行的工作内存。
-ret = aclrtMalloc(&modelMemPtr_, modelMemSize_, ACL_MEM_MALLOC_HUGE_FIRST);
+ret = aclrtMalloc(&modelWorkPtr_, modelWorkSize_, ACL_MEM_MALLOC_HUGE_FIRST);
 
 // 4. 根据权值内存的大小，申请Device上模型执行的权值内存。
 ret = aclrtMalloc(&modelWeightPtr_, modelWeightSize_, ACL_MEM_MALLOC_HUGE_FIRST);
 
 // 5. 加载离线模型文件，由用户自行管理模型运行的内存(包括权值内存、工作内存)。
 // 模型加载成功，返回标识模型的ID。
-ret = aclmdlLoadFromFileWithMem(omModelPath, &modelId_, modelMemPtr_, modelMemSize_, modelWeightPtr_, modelWeightSize_);
+ret = aclmdlLoadFromFileWithMem(omModelPath, &modelId_, modelWorkPtr_, modelWorkSize_, modelWeightPtr_, modelWeightSize_);
 
 // ......
 ```

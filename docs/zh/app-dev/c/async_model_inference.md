@@ -101,7 +101,7 @@ pthread_t tid;
 // 2.2 指定处理Stream上回调函数的线程
 aclrtSubscribeReport(tid, stream_);
 
-// 2.3 创建回调函数，用户处理模型推理的结果，由用户自行定义
+// 2.3 创建回调函数，处理模型推理的结果，由用户自行定义
 void ModelProcess::CallBackFunc(void *arg)
 {
     std::map<aclmdlDataset *, aclmdlDataset *> *dataMap =
