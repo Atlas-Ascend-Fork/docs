@@ -40,15 +40,15 @@
     </tr>
     <tr>
       <td style="font-size:14px">4</td>
-      <td style="font-size:14px">xxx</td>
-      <td style="font-size:14px">xxx</td>
-      <td style="white-space: nowrap; font-size:14px">xxx</td>
+      <td style="font-size:14px">新增Kernel Launch和模型执行阻塞模式的相关API及环境变量说明</td>
+      <td style="font-size:14px">在Runtime运行时API的“Stream管理”章节新增aclrtNonBlockingLaunchBegin和aclrtNonBlockingLaunchEnd的接口说明；在环境变量参考的“资源配置”章节新增ASCEND_RT_LAUNCH_BLOCKING环境变量的说明。</td>
+      <td style="white-space: nowrap; font-size:14px"><a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/API/runtimeapi/docs/zh/api_ref/06_stream_management.md">Runtime运行时API</a>、<a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/maintenref/envvar/docs/zh/env_vars/ASCEND_RT_LAUNCH_BLOCKING.md">环境变量参考</a></td>
     </tr>
     <tr>
       <td style="font-size:14px">5</td>
-      <td style="font-size:14px">xxx</td>
-      <td style="font-size:14px">xxx</td>
-      <td style="white-space: nowrap; font-size:14px">xxx</td>
+      <td style="font-size:14px">增加废弃接口说明</td>
+      <td style="font-size:14px">在Runtime运行时API的“概述”章节增加9.3.0版本废弃接口的说明</td>
+      <td style="white-space: nowrap; font-size:14px"><a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/API/runtimeapi/docs/zh/api_ref/01_overview.md">Runtime运行时API</a></td>
     </tr>
     <tr>
       <td style="font-size:14px">6</td>
