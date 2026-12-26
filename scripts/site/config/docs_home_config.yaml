@@ -168,7 +168,7 @@ documents:
   - id: "doc_pyptoopdev"
     category_id: "cat_programming"
     name: "PyPTO算子开发"
-    url: "https://gitcode.com/cann/pypto/blob/master/docs/zh/guide/index_hiascend.md"
+    url: "https://gitcode.com/cann/pypto/blob/master/docs/zh/guide/index.md"
     group: "pypto"
     relations:
       - field: "related_docs"
@@ -177,7 +177,7 @@ documents:
   - id: "doc_pyptoapi"
     category_id: "cat_programming"
     name: "PyPTO API"
-    url: "https://gitcode.com/cann/pypto/blob/master/docs/zh/api/index_hiascend.md"
+    url: "https://gitcode.com/cann/pypto/blob/master/docs/zh/api/index.md"
     group: "pypto"
 
   - id: "doc_ptoisa"
@@ -217,6 +217,11 @@ documents:
     category_id: "cat_tools"
     name: "HCCL性能测试工具"
     url: "https://gitcode.com/cann/oam-tools/blob/master/docs/zh/user_guide/hccl_test/README.md"
+
+  - id: "doc_pyptotool"
+    category_id: "cat_tools"
+    name: "PyPTO Toolkit工具"
+    url: "https://gitcode.com/cann/pypto-vscode/blob/master/docs/zh/README.md"
 
   # ---------- 参考 ----------
   - id: "doc_troubleshotting"

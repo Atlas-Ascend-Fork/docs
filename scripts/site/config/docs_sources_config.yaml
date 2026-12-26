@@ -30,6 +30,7 @@ repo_dirs:
   hixl: [docs]
   pypto: [docs]
   pto-isa: [docs]
+  pypto-vscode: [docs]
   cannbot-dsl: [docs]
   oam-tools: [docs]
   amct: [docs]

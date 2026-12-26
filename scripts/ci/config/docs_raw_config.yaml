@@ -36,6 +36,7 @@ repo_dirs:
   metadef: [docs, example, inc, .claude]
   pypto: [docs, examples]
   pto-isa: [docs]
+  pypto-vscode: [docs]
   tensorflow: [docs]
   sip: [docs, example]
   opbase: [docs, examples, include]

@@ -304,7 +304,7 @@ function sanitizeCannMarkdown(src) {
   // 保护行内代码（反引号段）：其中的所有字符必须原样保留，不参与下方的
   // 标签剥离 / 注释移除 / 花括号转义等任何替换，全部替换完成后再还原。
   const codeSpans = []
-  src = src.replace(/`+[^`\n]*`+/g, (m) => {
+  src = src.replace(/(`+)[^`\n]+?\1/g, (m) => {
     codeSpans.push(m)
     return `\u0000CANNSANITIZECODE${codeSpans.length - 1}\u0000`
   })
