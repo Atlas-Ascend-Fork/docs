@@ -35,6 +35,10 @@ Atlas推理系列产品
 Atlas训练系列产品
 <!-- end id2 -->
 
+<!-- npu="310b" id7 -->
+Atlas 200I/500 A2推理产品
+<!-- end id7 -->
+
 <!-- npu="910b" id3 -->
 Atlas A2系列产品
 <!-- end id3 -->
@@ -46,3 +50,7 @@ Atlas A3系列产品
 <!-- npu="950" id5 -->
 Ascend 950PR&950DT系列产品
 <!-- end id5 -->
+
+<!-- npu="960" id6 -->
+Ascend 960DT系列产品
+<!-- end id6 -->

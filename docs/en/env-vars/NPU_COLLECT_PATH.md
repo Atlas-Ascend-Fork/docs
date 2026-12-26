@@ -49,6 +49,6 @@ export NPU_COLLECT_PATH=$HOME/demo/
   - When using the **op_compiler** operator build tool, configure **oom** in the configuration file specified by the **--op_debug_config** parameter. For detailed configuration, see [*Operator Build Tool*](https://hiascend.com/document/redirect/CannCommunityopcompiler).
   <!-- end id1 -->
   - When building graphs in Ascend Graph mode, configure **oom** in the configuration file specified by the **op_debug_config** or **OP_DEBUG_CONFIG** parameter. For detailed configuration, see [*Graph Development*](https://hiascend.com/document/redirect/CannCommunityGraphguide).
-  <!-- npu="950,A3,910b,910,310p" id2 -->
+  <!-- npu="960,950,A3,910b,910,310p" id2 -->
   - When migrating a training script developed based on the TensorFlow Python API to an AI processor for training, configure **oom** in the configuration file specified by the **op_debug_config** parameter. For detailed configuration, see [*TensorFlow Product Documentation*](https://www.hiascend.com/document/detail/en/TensorFlowCommunity/latest/index/index.html).
   <!-- end id2 -->

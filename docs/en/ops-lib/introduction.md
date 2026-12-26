@@ -6,14 +6,10 @@
 
 This document is intended for **operator call** scenarios and helps you quickly and correctly call the built-in operators of [CANN](https://www.hiascend.com/cann) (Compute Architecture for Neural Networks). These operators are deeply optimized and have good hardware affinity, which accelerates network computation on AI processors.
 
-<!-- npu="950,A3,910b,910,310p,310b" id1 -->
 - If you need to **develop or debug custom operators**, see [Ascend C Operator Development Guide](https://hiascend.com/document/redirect/CannCommunityOpdevAscendC).
-<!-- end id1 -->
 - If you encounter issues when calling operators, see [Troubleshooting](https://hiascend.com/document/redirect/CannCommunitytrouble) to locate and analyze the issues.
 
-<!-- npu="950,A3,910b,910,310p,310b" id2 -->
 The source code of CANN built-in operators is open-sourced in the GitCode [CANN > Operator Library](https://gitcode.com/cann) project, where you can learn more about the community ecosystem and the operator development/contribution process.
-<!-- end id2 -->
 
 ## Operator Library Architecture
 

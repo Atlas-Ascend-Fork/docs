@@ -32,3 +32,7 @@ export OP_PCIE_THROUGH_ACCESS_HOST_MEM_CHECK_ENABLE=1
 <!-- npu="950" id1 -->
 Ascend 950PR&950DT系列产品
 <!-- end id1 -->
+
+<!-- npu="960" id2 -->
+Ascend 960DT系列产品
+<!-- end id2 -->

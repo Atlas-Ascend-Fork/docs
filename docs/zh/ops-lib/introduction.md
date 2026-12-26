@@ -4,14 +4,10 @@
 
 本手册主要面向**算子调用**场景，旨在帮助您快速、正确地调用[CANN](https://www.hiascend.com/cann)（Compute Architecture for Neural Networks）内置算子。这些算子经过深度优化，具备良好的硬件亲和性，能够加速网络在AI处理器上的计算。
 
-<!-- npu="950,A3,910b,910,310p,310b" id1 -->
 - 如果您需要进行**自定义算子开发或调试**，请参考《[Ascend C算子开发指南](https://hiascend.com/document/redirect/CannCommunityOpdevAscendC)》。
-<!-- end id1 -->
 - 如果您在调用算子过程中出现问题，请参考《[故障处理](https://hiascend.com/document/redirect/CannCommunitytrouble)》进行问题定位和分析。
 
-<!-- npu="950,A3,910b,910,310p,310b" id2 -->
 CANN内置算子的源码已在GitCode [CANN>算子库](https://gitcode.com/cann)项目开放，您可以进一步了解社区生态和算子开发/贡献流程。
-<!-- end id2 -->
 
 ## 算子库架构
 

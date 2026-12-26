@@ -47,6 +47,6 @@ export NPU_COLLECT_PATH=$HOME/demo/
   - 使用op_compiler算子编译工具时，在--op_debug_config参数指定的配置文件中配置oom，详细配置请参见[《算子编译工具》](https://hiascend.com/document/redirect/CannCommunityopcompiler)。
   <!-- end id1 -->
   - 使用Ascend Graph方式构图时，在op_debug_config或OP_DEBUG_CONFIG参数指定的配置文件中配置oom，详细配置请参见[《图开发》](https://gitcode.com/cann/ge/blob/master/docs/zh/user_guides/graph_dev/README.md)。
-  <!-- npu="950,A3,910b,910,310p" id2 -->
+  <!-- npu="960,950,A3,910b,910,310p" id2 -->
   - 基于TensorFlow的Python API开发的训练脚本迁移到AI处理器上执行训练时，将op_debug_config参数指定的配置文件中配置oom，详细配置请参见[《TensorFlow 产品文档》](https://www.hiascend.com/document/detail/zh/TensorFlowCommunity/latest/index/index.html)。
   <!-- end id2 -->

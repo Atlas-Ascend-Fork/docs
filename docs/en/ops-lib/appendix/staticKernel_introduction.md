@@ -34,7 +34,7 @@ The static compilation mode supports the following product models:
 - <term>Atlas A2 products</term>
 <!-- end id3 -->
 <!-- npu="950" id4 -->
-- <term>Ascend 950PR & 950DT products</term>
+- <term>Ascend 950PR&950DT products</term>
 <!-- end id4 -->
 
 ## Overall Process
