@@ -3,7 +3,7 @@
 CANN算子是基于Ascend IR定义的算子，文档中所列出的算子仅适用于当前产品型号，如果原型中有算子不在该手册中，则说明当前产品型号不支持该算子；请单击如下附件获取不同产品型号支持的规格清单：
 
 <!-- npu="950" id7 -->
-[算子规格说明\(Ascend950)](https://cann-doc.obs.cn-north-4.myhuaweicloud.com/ascendir_ops_list/9.3.0/zh/ascend950_ops_list.zip)
+[算子规格说明\(Ascend 950PR&950DT系列产品)](https://cann-doc.obs.cn-north-4.myhuaweicloud.com/ascendir_ops_list/9.3.0/zh/ascend950_ops_list.zip)
 <!-- end id7 -->
 
 <!-- npu="A3" id5 -->

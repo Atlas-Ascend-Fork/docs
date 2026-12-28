@@ -5,7 +5,7 @@
 CANN operators are defined based on Ascend IR. The operators listed in this document apply only to the current product model. If an operator in the prototype is not included in this manual, the current product model does not support that operator. You can click the following attachments to obtain the specification lists supported by different product models:
 
 <!-- npu="950" id7 -->
-[Operator Specifications \(Ascend950)](https://cann-doc.obs.cn-north-4.myhuaweicloud.com/ascendir_ops_list/9.3.0/en/ascend950_ops_list.zip)
+[Operator Specifications \(Ascend 950PR&950DT Products)](https://cann-doc.obs.cn-north-4.myhuaweicloud.com/ascendir_ops_list/9.3.0/en/ascend950_ops_list.zip)
 <!-- end id7 -->
 
 <!-- npu="A3" id5 -->
