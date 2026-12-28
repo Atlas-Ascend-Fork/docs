@@ -104,6 +104,12 @@
       <td style="font-size:14px">IR_BUILD参数以及options参数适配OM2特性。</td>
       <td style="white-space: nowrap; font-size:14px"><a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/API/ascendgraphapi/atlasgeapi_07_0001.html">GE图引擎API</a></td>
     </tr>
+        <tr>
+      <td style="font-size:14px">14</td>
+      <td style="font-size:14px">新增算子开发工具章节</td>
+      <td style="font-size:14px">新增通路事件过滤使用说明。</td>
+      <td style="white-space: nowrap; font-size:14px"><a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/devaids/optool/MindStudio/26.3.0/zh/user_guide/msot_user_guide.md">算子开发工具用户指南</a></td>
+    </tr>
   </tbody>
 </table>
 
