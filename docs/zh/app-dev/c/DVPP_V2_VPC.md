@@ -62,6 +62,9 @@ inputPic.picture_height_stride = 1080;
 inputPic.picture_buffer_size = inputPic.picture_width_stride * inputPic.picture_height_stride * 3 / 2;
 
 // 3.2 准备输入图片数据
+// 申请Device内存，用于媒体数据处理
+ret = hi_mpi_dvpp_malloc(0, &inputPic.picture_address, inputPic.picture_buffer_size);
+
 // 将输入图片读入Device内存中，该自定义函数ReadPicFile由用户实现
 ReadPicFile(picName, inputPic.picture_address, inputPic.picture_buffer_size);
 
@@ -76,7 +79,7 @@ outputPic.picture_buffer_size = outputPic.picture_width_stride * outputPic.pictu
 ret = hi_mpi_dvpp_malloc(0, &outputPic.picture_address, outputPic.picture_buffer_size);
 
 // 初始化内存
-memset(outputPic.picture_address, 0, outputPic.picture_buffer_size);
+aclrtMemset(outputPic.picture_address, outputPic.picture_buffer_size, 0, outputPic.picture_buffer_size);
 
 // 3.4 调用缩放接口
 uint32_t taskID = 0;
@@ -156,7 +159,7 @@ for (uint32_t i = 0; i < multiCount; i++) {
     ret = hi_mpi_dvpp_malloc(0, &outputPic.picture_address, outputPic.picture_buffer_size);
 
     // 初始化内存
-    memset(outputPic.picture_address, 0, outputPic.picture_buffer_size);
+    aclrtMemset(outputPic.picture_address, outputPic.picture_buffer_size, 0, outputPic.picture_buffer_size);
     
     // 表示从输入图片中抠出以左上角为原点、分辨率960*540的子图
     cropRegionInfos[i].dest_pic_info = outputPic;

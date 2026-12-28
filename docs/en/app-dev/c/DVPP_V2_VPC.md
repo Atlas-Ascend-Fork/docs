@@ -64,6 +64,9 @@ inputPic.picture_height_stride = 1080;
 inputPic.picture_buffer_size = inputPic.picture_width_stride * inputPic.picture_height_stride * 3 / 2;
 
 // 3.2 Prepare the input image data.
+// Allocate device memory for media data processing.
+ret = hi_mpi_dvpp_malloc(0, &inputPic.picture_address, inputPic.picture_buffer_size);
+
 // Read the input image into the device memory. The custom function ReadPicFile is implemented by the user.
 ReadPicFile(picName, inputPic.picture_address, inputPic.picture_buffer_size);
 
@@ -78,7 +81,7 @@ outputPic.picture_buffer_size = outputPic.picture_width_stride * outputPic.pictu
 ret = hi_mpi_dvpp_malloc(0, &outputPic.picture_address, outputPic.picture_buffer_size);
 
 // Initialize the memory.
-memset(outputPic.picture_address, 0, outputPic.picture_buffer_size);
+aclrtMemset(outputPic.picture_address, outputPic.picture_buffer_size, 0, outputPic.picture_buffer_size);
 
 // 3.4 Call the resizing API.
 uint32_t taskID = 0;
@@ -158,7 +161,7 @@ for (uint32_t i = 0; i < multiCount; i++) {
     ret = hi_mpi_dvpp_malloc(0, &outputPic.picture_address, outputPic.picture_buffer_size);
 
     // Initialize the memory.
-    memset(outputPic.picture_address, 0, outputPic.picture_buffer_size);
+    aclrtMemset(outputPic.picture_address, outputPic.picture_buffer_size, 0, outputPic.picture_buffer_size);
     
     // Crop a sub-image with a resolution of 960*540 from the input image, using the upper-left corner as the origin.
     cropRegionInfos[i].dest_pic_info = outputPic;
