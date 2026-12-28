@@ -88,15 +88,21 @@
     </tr>
     <tr>
       <td style="font-size:14px">11</td>
-      <td style="font-size:14px">xxx</td>
-      <td style="font-size:14px">xxx</td>
-      <td style="white-space: nowrap; font-size:14px">xxx</td>
+      <td style="font-size:14px">AMCT(Caffe)、AMCT(TensorFlow)、AMCT(TensorFlow,Ascend)章节</td>
+      <td style="font-size:14px">软件删除，资料同步删除上述章节中的特性。</td>
+      <td style="white-space: nowrap; font-size:14px"><a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/devaids/amct/atlasamct_16_0001.html">AMCT模型压缩工具</a></td>
     </tr>
     <tr>
       <td style="font-size:14px">12</td>
-      <td style="font-size:14px">xxx</td>
-      <td style="font-size:14px">xxx</td>
-      <td style="white-space: nowrap; font-size:14px">xxx</td>
+      <td style="font-size:14px">ATC中的参数</td>
+      <td style="font-size:14px"><ul><li style="font-size:14px">ATC中的参数适配OM2特性。</li><li style="font-size:14px">新增OM2模型介绍。</li><li style="font-size:14px">新增OM2模型内部结构介绍。</li></ul></td>
+      <td style="white-space: nowrap; font-size:14px"><a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/devaids/atctool/atlasatc_16_0001.html">ATC离线模型编译工具</a></td>
+    </tr>
+    <tr>
+      <td style="font-size:14px">13</td>
+      <td style="font-size:14px">GE图引擎接口中的参数适配OM2特性</td>
+      <td style="font-size:14px">IR_BUILD参数以及options参数适配OM2特性。</td>
+      <td style="white-space: nowrap; font-size:14px"><a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/API/ascendgraphapi/atlasgeapi_07_0001.html">GE图引擎API</a></td>
     </tr>
   </tbody>
 </table>
