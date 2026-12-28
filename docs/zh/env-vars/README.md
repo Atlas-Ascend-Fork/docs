@@ -9,16 +9,16 @@
   - [CANN_KNOWLEDGE_BANK_PROCESS_NUM](./CANN_KNOWLEDGE_BANK_PROCESS_NUM.md)
 <!-- npu="960,950,A3,910b,910,310p,310b" id5 -->
 - [资源配置](./_dump_resource_config.md)
-  <!-- npu="950,A3,910b,910,310p,310b" id4 -->
+  <!-- npu="960,950,A3,910b,910,310p,310b" id4 -->
   - [ASCEND_RT_VISIBLE_DEVICES](https://gitcode.com/cann/runtime/blob/master/docs/zh/env_vars/ASCEND_RT_VISIBLE_DEVICES.md)
   <!-- end id4 -->
   <!-- npu="A3,910b,310p" id3 -->
   - [AUTO_USE_UC_MEMORY](https://gitcode.com/cann/runtime/blob/master/docs/zh/env_vars/AUTO_USE_UC_MEMORY.md)
   <!-- end id3 -->
-  <!-- npu="950,A3,910b" id11 -->
+  <!-- npu="960,950,A3,910b" id11 -->
   - [ASCEND_RT_LAUNCH_BLOCKING](https://gitcode.com/cann/runtime/blob/master/docs/zh/env_vars/ASCEND_RT_LAUNCH_BLOCKING.md)
   <!-- end id11 -->
-  <!-- npu="950" id13 -->
+  <!-- npu="960,950" id13 -->
   - [CANN_RT_ENABLE_CUSTOM_AICPU_KERNEL_SYSTEM_PRIVILEGE](https://gitcode.com/cann/runtime/blob/master/docs/zh/env_vars/CANN_RT_ENABLE_CUSTOM_AICPU_KERNEL_SYSTEM_PRIVILEGE.md)
   <!-- end id13 -->
   <!-- npu="960" id14 -->
@@ -35,10 +35,10 @@
 <!-- npu="950,A3,910b,910,310p" id1 -->
 - [集合通信](./hccl_env.md)
 <!-- end id1 -->
-<!-- npu="950,A3,910b,910,310p" id6 -->
+<!-- npu="960,950,A3,910b,910,310p" id6 -->
 - [算子执行](./_dump_opexe.md)
   - [ACLNN_CACHE_LIMIT](./ACLNN_CACHE_LIMIT.md)
-  <!-- npu="950" id10 -->
+  <!-- npu="960,950" id10 -->
   - [OP_PCIE_THROUGH_ACCESS_HOST_MEM_CHECK_ENABLE](./OP_PCIE_THROUGH_ACCESS_HOST_MEM_CHECK_ENABLE.md)
   <!-- end id10 -->
 <!-- end id6 -->
