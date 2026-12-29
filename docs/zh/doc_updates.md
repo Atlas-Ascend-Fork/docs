@@ -110,6 +110,30 @@
       <td style="font-size:14px">新增通路事件过滤使用说明。</td>
       <td style="white-space: nowrap; font-size:14px"><a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/devaids/optool/MindStudio/26.3.0/zh/user_guide/msot_user_guide.md">算子开发工具</a></td>
     </tr>
+    <tr>
+      <td style="font-size:14px">15</td>
+      <td style="font-size:14px">新增SIMT API章节并扩展PyPTO Pro API内容</td>
+      <td style="font-size:14px"><ul><li style="font-size:14px">SIMT API新增“同步控制”、“Warp函数”章节。</li><li style="font-size:14px">新增“AI CPU API”章节，收录numel等AI CPU kernel接口。</li><li style="font-size:14px">SIMD API新增“标量原子操作”、“量化”章节，Tile计算新增“离散与聚合”、“排序”、“向量掩码”分组，Reg API新增累加器类接口。</li><li style="font-size:14px">Tensor API新增pypto.Tensor.__setitem__等接口，索引说明更名为pypto.Tensor.__getitem__，并完成数据类型章节调整。</li></ul></td>
+      <td style="white-space: nowrap; font-size:14px"><a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/API/pyptoapi/docs/zh/api/index_hiascend.md">PyPTO API</a></td>
+    </tr>
+    <tr>
+      <td style="font-size:14px">16</td>
+      <td style="font-size:14px">重构PyPTO算子开发指南章节</td>
+      <td style="font-size:14px"><ul><li style="font-size:14px">新增AI CPU算子开发：新增快速入门，编程范式，开发指导及配套FAQ。</li><li style="font-size:14px">SIMT内容增强：更新“SIMT计算”、SIMT编程范式章节。</li><li style="font-size:14px">“算子开发”章节更名为“AI Core算子开发”，“高级编程”移入其下并新增SuperKernel章节。</li><li style="font-size:14px">重构“调试调优”章节：按AI Core与AI CPU拆分，“内存检测”更名为“异常检测工具”，新增AI CPU功能调试内容。</li><li style="font-size:14px">离线编译、JIT编译章节更新。</li></ul></td>
+      <td style="white-space: nowrap; font-size:14px"><a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/programug/pyptoopdevg/docs/zh/guide/introduction.md">PyPTO算子开发</a></td>
+    </tr>
+    <tr>
+      <td style="font-size:14px">17</td>
+      <td style="font-size:14px">新增CANNBot-DSL算子开发章节</td>
+      <td style="font-size:14px">新增《CANNBot-DSL算子开发》文档，涵盖入门教程、编程指南（编程模型、SIMD/SIMT编程等）、算子实践与附录内容。</td>
+      <td style="white-space: nowrap; font-size:14px"><a href="https://gitcode.com/cann/cannbot-dsl/blob/master/docs/zh/guide/README.md">CANNBot-DSL算子开发</a></td>
+    </tr>
+    <tr>
+      <td style="font-size:14px">18</td>
+      <td style="font-size:14px">新增CANNBot-DSL API章节</td>
+      <td style="font-size:14px">新增CANNBot-DSL API章节，按SIMD、SIMT、Utils、AI CPU、通信（试验）五类提供接口说明。</td>
+      <td style="white-space: nowrap; font-size:14px"><a href="https://gitcode.com/cann/cannbot-dsl/blob/master/docs/zh/api/README.md">CANNBot-DSL API</a></td>
+    </tr>
   </tbody>
 </table>
 
