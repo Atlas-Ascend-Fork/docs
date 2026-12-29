@@ -4,7 +4,7 @@
 
 ## 接口调用流程
 
-如果模型输入Shape是动态的，在模型执行之前调用aclmdlSetDatasetTensorDesc设置该输入的tensor描述信息（主要是设置Shape信息），在模型执行之后，调用aclmdlGetDatasetTensorDesc接口获取模型动态输出的Tensor描述信息，再进一步调用aclTensorDesc下的操作接口获取输出Tensor数据占用的内存大小、Tensor的Format信息、Tensor的维度信息等。
+如果模型输入Shape是动态的，在模型执行之前调用aclmdlSetDatasetTensorDesc设置该输入的Tensor描述信息（主要是设置Shape信息），在模型执行之后，调用aclmdlGetDatasetTensorDesc接口获取模型动态输出的Tensor描述信息，再进一步调用aclTensorDesc下的操作接口获取输出Tensor数据占用的内存大小、Tensor的Format信息、Tensor的维度信息等。
 
 关键原理说明如下：
 
@@ -59,7 +59,7 @@
 ```cpp
 ......
 
-// 此例中假设模型的第一个输入为动态输入，其index为0；模型的第一个输出为动态输出，其index为0。
+// 此例中假设模型的第一个输入为动态输入，其index为0；模型的第一个输出为动态输出，其index为0
 
 // 1. 模型加载，加载成功后，再设置动态输入的Tensor描述信息，主要设置动态输入的Shape信息
 ......
@@ -104,7 +104,7 @@ void ModelExecute()
     ret = aclrtGetRunMode(&runMode);
     if (runMode == ACL_HOST) {
         ret = aclrtMallocHost(&outHostData, outputDesc_size);
-       // 由于动态shape申请的内存比较大，而真实数据的大小是outputDesc_size，所以此处用真实数据大小去拷贝内存
+       // 由于动态Shape申请的内存比较大，而真实数据的大小是outputDesc_size，所以此处用真实数据大小去拷贝内存
         ret = aclrtMemcpy(outHostData, outputDesc_size, data, outputDesc_size, ACL_MEMCPY_DEVICE_TO_HOST);
         fwrite(outHostData, outputDesc_size, sizeof(char), outputFile);
             ret = aclrtFreeHost(outHostData);
@@ -196,13 +196,13 @@ void ModelExecute(aclrtStream stream)
         ret = aclrtGetRunMode(&runMode);
         if (runMode == ACL_HOST) {
             ret = aclrtMallocHost(&outHostData, outputDesc_size);
-           // 由于动态shape申请的内存比较大，而真实数据的大小是outputDesc_size，所以此处用真实数据大小去拷贝内存
+           // 由于动态Shape申请的内存比较大，而真实数据的大小是outputDesc_size，所以此处用真实数据大小去拷贝内存
         ret = aclrtMemcpy(outHostData, outputDesc_size, data, outputDesc_size, ACL_MEMCPY_DEVICE_TO_HOST);
         fwrite(outHostData, outputDesc_size, sizeof(char), outputFile);
             ret = aclrtFreeHost(outHostData);
         } else {
-        // if app is running in host, write model output data into result file
-                fwrite(data, outputDesc_size, sizeof(char), outputFile);
+            // write model output data into result file
+            fwrite(data, outputDesc_size, sizeof(char), outputFile);
         }
     fclose(outputFile);
         // ......

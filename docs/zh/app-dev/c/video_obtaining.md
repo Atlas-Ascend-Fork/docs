@@ -85,12 +85,12 @@
     1. 调用hi\_mpi\_vi\_set\_dev\_attr、hi\_mpi\_vi\_enable\_dev接口，配置VI设备的属性并启用VI设备。
     2. 调用hi\_mpi\_vi\_set\_dev\_bind\_pipe接口，完成设备和PIPE的绑定关系设置。
     3. 调用接口hi\_mpi\_vi\_create\_pipe创建PIPE。
-        1. 如果用户只需要获取RAW图，不需要图像经过VI处理和转换，则在hi\_mpi\_vi\_create\_pipe创建pipe时，可执行以下操作：
+        1. 如果用户只需要获取RAW图，不需要图像经过VI处理和转换，则在hi\_mpi\_vi\_create\_pipe创建PIPE时，可执行以下操作：
             1. 将pipe\_bypass\_mode设置为HI\_VI\_PIPE\_BYPASS\_BE，不经过ISP BE处理。
             2. 设置hi\_vi\_pipe\_attr.depth大小为hi\_vi\_dump\_attr.depth，除了dump所需图像队列外，不额外申请多余的图像资源。
             3. 需要调用hi\_mpi\_vi\_set\_chn\_attr，不需要调用hi\_mpi\_vi\_enable\_chn接口启用VI通道。
 
-        2. 如果用户除了获取RAW图，还需要继续将图像送给VI处理和转换，则
+        2. 如果用户除了获取RAW图，还需要继续将图像送给VI处理和转换，则需执行以下操作：
             1. 在hi\_mpi\_vi\_create\_pipe创建PIPE时，需要合理设置hi\_vi\_pipe\_attr.depth的值，该值需要考虑在hi\_vi\_dump\_attr.depth大小的基础上，额外预留部分VI PIPE内部处理所需队列深度，一般为hi\_vi\_dump\_attr.depth + 3。
             2. 需要继续调用hi\_mpi\_vi\_set\_chn\_attr、hi\_mpi\_vi\_enable\_chn接口，启用VI通道，并调用接口hi\_mpi\_vi\_get\_chn\_frame获取VI处理后的图像结果数据并处理，处理完成后调用hi\_mpi\_vi\_release\_chn\_frame接口释放对应图像的内存资源。
 
@@ -101,7 +101,7 @@
 
     ![](figures/user_specified_raw_image.png)
 
-    用户回灌图片场景，图片的数据来源不再是外部的摄像头设备，但因为当前版本还不支持虚拟PIPE，只能通过物理PIPE进行灌图，所以即使数据不从Sensor输入，仍旧需要设置对应dev并调用hi\_mpi\_vi\_set\_dev\_bind\_pipe接口做dev和pipe的绑定。
+    用户回灌图片场景，图片的数据来源不再是外部的摄像头设备，但因为当前版本还不支持虚拟PIPE，只能通过物理PIPE进行灌图，所以即使数据不从Sensor输入，仍旧需要设置对应DEV并调用hi\_mpi\_vi\_set\_dev\_bind\_pipe接口做DEV和PIPE的绑定。
 
     1. 调用hi\_mpi\_vi\_create\_pipe接口创建PIPE。
     2. 调用hi\_mpi\_vi\_set\_pipe\_frame\_source接口将PIPE的图像数据来源设置为VI\_PIPE\_FRAME\_SOURCE\_USER。

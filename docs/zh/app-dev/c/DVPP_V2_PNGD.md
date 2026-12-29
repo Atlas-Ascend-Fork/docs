@@ -35,20 +35,20 @@ PNGD（PNG decoder）负责PNG格式图片的解码。关于PNGD功能的详细�
 // ....
 
 // 1.初始化媒体数据处理系统
-int32_t ret = hi_mpi_sys_init();
+hi_mpi_sys_init();
 
 // 2.创建通道
 hi_pngd_chn chnId;
 hi_pngd_chn_attr chnAttr; // hi_pngd_chn_attr是保留参数，无需设置
-ret = hi_mpi_pngd_create_chn(chnId, &chnAttr);
+hi_mpi_pngd_create_chn(chnId, &chnAttr);
 
 // 3.发送码流
 // 3.1 申请输入内存
 uint8_t* inputAddr = nullptr;
+uint8_t* hostInputAddr = nullptr;
 // inputsize表示输入图片占用的内存大小，此处以1024 byte为例，用户需根据实际情况计算内存大小
 int32_t inputSize = 1024;
-ret = hi_mpi_dvpp_malloc(0, &inputAddr, inputSize);
-// 将输入图片读入内存中，该自定义函数ReadStreamFile由用户实现
+// 该自定义函数ReadStreamFile由用户实现，包括调用aclrtMallocHost接口申请Host内存hostInputAddr、调用hi_mpi_dvpp_malloc接口申请Device内存inputAddr、输入图片读入内存中等
 ReadStreamFile(fileName, inputAddr, inputSize);
 
 // 3.2 构造存放输入图片信息的结构体
@@ -63,7 +63,7 @@ if (g_runMode == ACL_HOST) {
 stStream.len  = inputSize;
 stStream.type = HI_PT_PNG;
 
-ret = hi_mpi_png_get_image_info(&stStream, &stImgInfo);
+hi_mpi_png_get_image_info(&stStream, &stImgInfo);
 if (g_runMode == ACL_HOST) {
     // 如果不使用Host上的数据，需及时释放
     aclrtFreeHost(hostInputAddr);
@@ -81,38 +81,31 @@ outPicInfo.picture_height_stride = stImgInfo.height_stride;
 outPicInfo.picture_buffer_size   = stImgInfo.img_buf_size;
 outPicInfo.picture_format = HI_PIXEL_FORMAT_UNKNOWN;
 
-ret = hi_mpi_dvpp_malloc(0, &outBuffer, outPicInfo.buffer_size);
+hi_mpi_dvpp_malloc(0, &outBuffer, outPicInfo.buffer_size);
 
 outPicInfo.picture_address = (uint64_t)outBuffer;
 
 // 3.4 发送需解码的输入图片
-ret = hi_mpi_pngd_send_stream(chnId, &stream, &outPicInfo, 0);
+hi_mpi_pngd_send_stream(chnId, &stStream, &outPicInfo, 0);
 
 // 4.接收解码结果
 // 4.1 获取解码结果
 hi_pic_info picInfo;
 hi_img_stream stream;
-ret = hi_mpi_pngd_get_image_data(chnId, &picInfo, &stream, 0);
-if (ret == HI_SUCCESS) { // Decode success
-    printf("[%s][%d] Chn %u GetFrame Success, Decode Success \n",__FUNCTION__, __LINE__, chnId);
-} else if (ret == HI_ERR_PNGD_BUF_EMPTY){ // Decoding
-    printf("[%s][%d] Chn %u Decoding, try again \n",__FUNCTION__, __LINE__, chnId);
-} else { // Decode fail
-    printf("[%s][%d] Chn %u GetFrame Success, Decode Fail \n",__FUNCTION__, __LINE__, chnId);
-}
+hi_mpi_pngd_get_image_data(chnId, &picInfo, &stream, 0);
 
-// 4.2 获取PNGD的输出图片数据，在outputPic.picture_address指向的内存中
+// 4.2 获取PNGD的输出图片数据，在picInfo.picture_address指向的内存中
 ......
 
 // 4.3 释放输入、输出内存
-ret = hi_mpi_dvpp_free(frame.v_frame.virt_addr[0]);
-ret = hi_mpi_dvpp_free(stream.addr);
+hi_mpi_dvpp_free(inputAddr);
+hi_mpi_dvpp_free(outBuffer);
 
 // 5.销毁通道
-ret = hi_mpi_pngd_destroy_chn(chnId);
+hi_mpi_pngd_destroy_chn(chnId);
 
 // 6.媒体数据处理系统去初始化
-ret = hi_mpi_sys_exit();
+hi_mpi_sys_exit();
 
 // ....
 ```

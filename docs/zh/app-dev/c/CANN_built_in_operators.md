@@ -44,32 +44,41 @@ CANN算子主要包含如下几类：
 
 关键接口说明如下，过程中使用的acl前缀接口详细介绍可参考《Runtime运行时API》。
 
-1. **初始化：**调用aclInit接口实现初始化。
+1. **初始化**
 
-2. **运行时资源申请：**调用aclrtSetDevice、aclrtCreateStream等接口，依次申请运行时资源即Device、Context、Stream。
+   调用aclInit接口实现初始化。
 
-3. **数据内存申请和传输。**
+2. **运行时资源申请**
+
+   调用aclrtSetDevice、aclrtCreateStream等接口，依次申请运行时资源即Device、Context、Stream。
+
+3. **数据内存申请和传输**
 
     1. 调用aclrtMalloc接口申请Device上的内存，存放待执行算子的输入、输出数据。
     2. 调用aclCreateTensor、aclCreateIntArray等构造算子输入、输出参数，相关接口详见《[算子库](https://gitcode.com/cann/docs/blob/master/docs/zh/ops-lib/0_README.md)》中“公共接口”。
 
     如果需要将Host上数据传输到Device，则需要调用aclrtMemcpy接口（同步接口）或aclrtMemcpyAsync接口（异步接口）通过内存复制的方式实现数据传输。
 
-4. **计算workspace并执行算子**。
+4. **计算workspace并执行算子**
     1. 调用aclnnXxxGetWorkspaceSize接口获取算子入参，并计算该算子执行时需要的workspace大小。
     2. 调用aclrtMalloc接口，根据workspace大小申请Device侧内存。
     3. 调用aclnnXxx接口执行计算并得到结果。
 
-5. 调用aclrtSynchronizeStream接口**阻塞应用运行**，直到指定Stream中的所有任务都完成。
-6. 调用aclrtFree接口**释放内存**。
+5. **同步等待**
 
-    如果需要将Device上的算子执行结果数据传输到Host，则需要调用aclrtMemcpy接口（同步接口）或aclrtMemcpyAsync接口（异步接口）通过内存复制的方式实现数据传输，然后再释放内存。
+   调用aclrtSynchronizeStream接口**阻塞应用运行**，直到指定Stream中的所有任务都完成。
 
-7. **运行时资源释放**。
+6. **释放内存**
+
+   调用aclrtFree接口释放内存。如果需要将Device上的算子执行结果数据传输到Host，则需要调用aclrtMemcpy接口（同步接口）或aclrtMemcpyAsync接口（异步接口）通过内存复制的方式实现数据传输，然后再释放内存。
+
+7. **运行时资源释放**
     1. 调用aclDestroyTensor、aclDestroyIntArray等接口释放算子输入、输出参数，相关接口详见《[算子库](https://gitcode.com/cann/docs/blob/master/docs/zh/ops-lib/0_README.md)》中“公共接口”。
     2. 所有数据释放后，调用aclrtDestroyStream、aclrtResetDevice等接口，依次释放运行时资源即Stream、Context、Device。
 
-8. **去初始化：**调用aclFinalize接口实现去初始化。
+8. **去初始化**
+
+   调用aclFinalize接口实现去初始化。
 
 <a id="section9465185611515"></a>
 

@@ -9,7 +9,7 @@ PNGD（PNG decoder）负责PNG格式图片的解码。关于PNGD功能的详细�
 **图 1**  PNG图片解码  
 ![](figures/PNGD_API_call_process_V1.png "PNG图片解码")
 
-当前系统支持png图片的解码，支持输出RGB、RGBA编码格式的图片，关键接口的说明如下：
+当前系统支持PND图片的解码，支持输出RGB、RGBA编码格式的图片，关键接口的说明如下：
 
 1. 调用aclInit接口初始化系统。
 2. 调用aclrtSetDevice接口指定计算设备。
@@ -43,16 +43,16 @@ PNGD（PNG decoder）负责PNG格式图片的解码。关于PNGD功能的详细�
 // 1. 创建图片数据处理通道时的通道描述信息，dvppChannelDesc_是acldvppChannelDesc类型
 dvppChannelDesc_ = acldvppCreateChannelDesc();
 
-// 2. 创建图片数据处理的通道。
+// 2. 创建图片数据处理的通道
 aclError ret = acldvppCreateChannel(dvppChannelDesc_);
 
 // 3. 申请输入内存（区分运行状态）
-// 调用aclrtGetRunMode接口获取软件栈的运行模式，如果调用aclrtGetRunMode接口获取软件栈的运行模式为ACL_HOST，则需要通过aclrtMemcpy接口将输入图片数据传输到Device，数据传输完成后，需及时释放内存；否则直接申请并使用Device的内存
+// 调用aclrtGetRunMode接口获取软件栈的运行模式，如果运行模式为ACL_HOST，则需要通过aclrtMemcpy接口将输入图片数据传输到Device，数据传输完成后，需及时释放内存；否则直接申请并使用Device的内存
 aclrtRunMode runMode;
 ret = aclrtGetRunMode(&runMode);
+void* inputHostBuff = nullptr;
 if(runMode == ACL_HOST){
     // 申请Host内存inputHostBuff，并将输入图片读入该地址，inDevBufferSize为读入图片大小
-    void* inputHostBuff = nullptr;
     inputHostBuff = malloc(inDevBufferSize);
     // 将输入图片读入内存中，该自定义函数ReadPicFile由用户实现
     ReadPicFile(picName, inputHostBuff, inDevBufferSize);
@@ -71,13 +71,13 @@ if(runMode == ACL_HOST){
 // 4. 申请解码输出内存decodeOutDevBuffer_
 // 计算PNGD处理结果所需的内存大小
 uint32_t decodeOutBufferSize = 0;
-ret = acldvppPngPredictDecSize(inputHostBuff, inDevBufferSize, PIXEL_FORMAT_RGB_888, &decodeOutBufferSize);
+ret = acldvppPngPredictDecSize(inDevBuffer_, inDevBufferSize, PIXEL_FORMAT_RGB_888, &decodeOutBufferSize);
 ret = acldvppMalloc(&decodeOutDevBuffer_, decodeOutBufferSize);
 // 及时释放内存
 free(inputHostBuff);
 
 // 5. 创建解码输出图片的描述信息，设置各属性值
-// decodeOutputDesc是acldvppPicDesc类型
+// decodeOutputDesc_是acldvppPicDesc类型
 decodeOutputDesc_ = acldvppCreatePicDesc();
 acldvppSetPicDescData(decodeOutputDesc_, decodeOutDevBuffer_);
 acldvppSetPicDescFormat(decodeOutputDesc_, PIXEL_FORMAT_RGB_888); 

@@ -41,7 +41,7 @@ int  ModelSetDynamicAIPP()
     if (dataNeedDynamicAipp.size() != 2) {
         return -1;
     }
-    // 创建第一个动态aipp配置参数
+    // 创建第一个动态AIPP配置参数
     uint64_t batchNumber1 = 1;
     aclmdlAIPP *aippDynamicSet1 = aclmdlCreateAIPP(batchNumber1);
     ret = aclmdlSetAIPPSrcImageSize(aippDynamicSet1, 256, 224);

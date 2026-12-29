@@ -30,9 +30,9 @@ VPC（Vision Preprocessing Core）负责图像处理功能，支持对图片做�
             - 抠图区域cropArea的宽高与贴图区域pasteArea宽高不一致时会对图片再做一次缩放操作。
             - 如果用户需要将目标图片读入内存用于存放输出图片，将贴图区域叠加在目标图片上，则需要编写代码逻辑：在申请输出内存后，将目标图片读入输出内存。
 
-    - 关于缩放
+    - 关于缩放：
         - 调用acldvppVpcResizeAsync异步接口，将输入图片缩放到输出图片大小。
-        - 缩放后输出图片内存根据YUV420SP格式计算，计算公式：对齐后的宽\*对齐后的高\*3/2
+        - 缩放后输出图片内存根据YUV420SP格式计算，计算公式：对齐后的宽\*对齐后的高\*3/2。
 
     - 对于异步接口，还需调用aclrtSynchronizeStream接口阻塞程序运行，直到指定Stream中的所有任务都完成。
 
@@ -61,11 +61,11 @@ aclError ret = acldvppSetResizeConfigInterpolation(resizeConfig_, 0);
 // 2. 创建图片数据处理通道时的通道描述信息，dvppChannelDesc_是acldvppChannelDesc类型
 dvppChannelDesc_ = acldvppCreateChannelDesc();
 
-// 3. 创建图片数据处理的通道。
+// 3. 创建图片数据处理的通道
 ret = acldvppCreateChannel(dvppChannelDesc_);
 
 // 4. 申请输入内存（区分运行状态）
-// 调用aclrtGetRunMode接口获取软件栈的运行模式，如果调用aclrtGetRunMode接口获取软件栈的运行模式为ACL_HOST，则需要通过aclrtMemcpy接口将输入图片数据传输到Device，数据传输完成后，需及时释放内存；否则直接申请并使用Device的内存
+// 调用aclrtGetRunMode接口获取软件栈的运行模式，如果运行模式为ACL_HOST，则需要通过aclrtMemcpy接口将输入图片数据传输到Device，数据传输完成后，需及时释放内存；否则直接申请并使用Device的内存
 aclrtRunMode runMode;
 ret = aclrtGetRunMode(&runMode);
 // inputPicWidth、inputPicHeight分别表示图片的对齐后宽、对齐后高，此处以YUV420SP格式的图片为例
@@ -139,7 +139,7 @@ if(runMode == ACL_HOST){
     // 数据使用完成后，释放内存
     free(vpcOutHostBuffer);
 } else { 
-    // 此时运行在device侧，处理结果也在Device侧，可以根据需要操作处理结果后，释放Device侧内存
+    // 此时运行在Device侧，处理结果也在Device侧，可以根据需要操作处理结果后，释放Device侧内存
     (void)acldvppFree(resizeInDevBuffer_);
     (void)acldvppFree(resizeOutBufferDev_);
 }
@@ -163,11 +163,11 @@ dvppChannelDesc_ = nullptr;
 // 1. 创建图片数据处理通道时的通道描述信息，dvppChannelDesc_是acldvppChannelDesc类型
 dvppChannelDesc_ = acldvppCreateChannelDesc();
 
-// 2. 创建图片数据处理的通道。
+// 2. 创建图片数据处理的通道
 aclError ret = acldvppCreateChannel(dvppChannelDesc_);
 
 // 3. 申请输入内存（区分运行状态）
-// 调用aclrtGetRunMode接口获取软件栈的运行模式，如果调用aclrtGetRunMode接口获取软件栈的运行模式为ACL_HOST，则需要通过aclrtMemcpy接口将输入图片数据传输到Device，数据传输完成后，需及时释放内存；否则直接申请并使用Device的内存
+// 调用aclrtGetRunMode接口获取软件栈的运行模式，如果运行模式为ACL_HOST，则需要通过aclrtMemcpy接口将输入图片数据传输到Device，数据传输完成后，需及时释放内存；否则直接申请并使用Device的内存
 aclrtRunMode runMode;
 ret = aclrtGetRunMode(&runMode);
 // inputPicWidth、inputPicHeight分别表示图片的对齐后宽、对齐后高，此处以YUV420SP格式的图片为例
@@ -191,7 +191,7 @@ if(runMode == ACL_HOST){
     ReadPicFile(picName, inDevBuffer_, inBufferSize);
 }
 
-// 4. 申请色域转换输出内存outBufferDev_，内存大小outBufferSize_根据计算公式得出
+// 4. 申请格式转换输出内存outBufferDev_，内存大小outBufferSize_根据计算公式得出
 // outputPicWidth、outputPicHeight分别表示图片的对齐后宽、对齐后高，此处以YUV420SP格式的图片为例
 uint32_t outBufferSize_ = outputPicWidth * outputPicHeight * 3 / 2;
 ret = acldvppMalloc(&outBufferDev_, outBufferSize_);
@@ -270,11 +270,11 @@ cropArea_ = acldvppCreateRoiConfig(550, 749, 480, 679);
 // 2. 创建图片数据处理通道时的通道描述信息，dvppChannelDesc_是acldvppChannelDesc类型
 dvppChannelDesc_ = acldvppCreateChannelDesc();
 
-// 3. 创建图片数据处理的通道。
+// 3. 创建图片数据处理的通道
 ret = acldvppCreateChannel(dvppChannelDesc_);
 
 // 4. 申请输入内存（区分运行状态）
-// 调用aclrtGetRunMode接口获取软件栈的运行模式，如果调用aclrtGetRunMode接口获取软件栈的运行模式为ACL_HOST，则需要通过aclrtMemcpy接口将输入图片数据传输到Device，数据传输完成后，需及时释放内存；否则直接申请并使用Device的内存
+// 调用aclrtGetRunMode接口获取软件栈的运行模式，如果运行模式为ACL_HOST，则需要通过aclrtMemcpy接口将输入图片数据传输到Device，数据传输完成后，需及时释放内存；否则直接申请并使用Device的内存
 aclrtRunMode runMode;
 ret = aclrtGetRunMode(&runMode);
 // inputPicWidth、inputPicHeight分别表示图片的对齐后宽、对齐后高，此处以YUV420SP格式的图片为例
@@ -378,11 +378,11 @@ pasteArea_ = acldvppCreateRoiConfig(16, 215, 16, 215);
 // 2. 创建图片数据处理通道时的通道描述信息，dvppChannelDesc_是acldvppChannelDesc类型
 dvppChannelDesc_ = acldvppCreateChannelDesc();
 
-// 3. 创建图片数据处理的通道。
+// 3. 创建图片数据处理的通道
 ret = acldvppCreateChannel(dvppChannelDesc_);
 
 // 4. 申请输入内存（区分运行状态）
-// 调用aclrtGetRunMode接口获取软件栈的运行模式，如果调用aclrtGetRunMode接口获取软件栈的运行模式为ACL_HOST，则需要通过aclrtMemcpy接口将输入图片数据传输到Device，数据传输完成后，需及时释放内存；否则直接申请并使用Device的内存
+// 调用aclrtGetRunMode接口获取软件栈的运行模式，如果运行模式为ACL_HOST，则需要通过aclrtMemcpy接口将输入图片数据传输到Device，数据传输完成后，需及时释放内存；否则直接申请并使用Device的内存
 aclrtRunMode runMode;
 ret = aclrtGetRunMode(&runMode);
 // inputPicWidth、inputPicHeight分别表示图片的对齐后宽、对齐后高，此处以YUV420SP格式的图片为例
@@ -488,11 +488,11 @@ pasteAreas_[1] = acldvppCreateRoiConfig(16, 215, 16, 215);
 // 2. 创建图片数据处理通道时的通道描述信息，dvppChannelDesc_是acldvppChannelDesc类型
 dvppChannelDesc_ = acldvppCreateChannelDesc();
 
-// 3. 创建图片数据处理的通道。
+// 3. 创建图片数据处理的通道
 aclError ret = acldvppCreateChannel(dvppChannelDesc_);
 
 // 4. 申请输入内存（区分运行状态）
-// 调用aclrtGetRunMode接口获取软件栈的运行模式，如果调用aclrtGetRunMode接口获取软件栈的运行模式为ACL_HOST，则需要通过aclrtMemcpy接口将输入图片数据传输到Device，数据传输完成后，需及时释放内存；否则直接申请并使用Device的内存
+// 调用aclrtGetRunMode接口获取软件栈的运行模式，如果运行模式为ACL_HOST，则需要通过aclrtMemcpy接口将输入图片数据传输到Device，数据传输完成后，需及时释放内存；否则直接申请并使用Device的内存
 aclrtRunMode runMode;
 ret = aclrtGetRunMode(&runMode);
 // inputPicWidth、inputPicHeight分别表示图片的对齐后宽、对齐后高，此处以YUV420SP格式的图片为例
@@ -566,23 +566,22 @@ acldvppDestroyRoiConfig(pasteAreas_[0]);
 acldvppDestroyRoiConfig(pasteAreas_[1]);
 (void)acldvppFree(vpcInDevBuffer_);
 for(uint32_t index=0; index<2; ++index){
-if(runMode == ACL_HOST){ 
-    // 该模式下，由于处理结果在Device侧，因此需要调用内存复制接口传输结果数据后，再释放Device侧内存
-    // 申请Host内存vpcOutHostBuffer
-    void* vpcOutHostBuffer = nullptr;
-    vpcOutHostBuffer = malloc(vpcOutBufferSize_);
-    // 通过aclrtMemcpy接口将Device的处理结果数据传输到Host
-    ret = aclrtMemcpy(vpcOutHostBuffer, vpcOutBufferSize_, vpcOutBufferDev_, vpcOutBufferSize_, ACL_MEMCPY_DEVICE_TO_HOST);
-    // 释放掉输入输出的device内存
-    (void)acldvppFree(vpcOutBufferDev_);
-    // 数据使用完成后，释放内存
-    free(vpcOutHostBuffer);
-} else { 
-    // 此时运行在device侧，处理结果也在Device侧，可以根据需要操作处理结果后，释放Device侧内存
-    
-    (void)acldvppFree(vpcOutBufferDev_);
+    if(runMode == ACL_HOST){ 
+        // 该模式下，由于处理结果在Device侧，因此需要调用内存复制接口传输结果数据后，再释放Device侧内存
+        // 申请Host内存vpcOutHostBuffer
+        void* vpcOutHostBuffer = nullptr;
+        vpcOutHostBuffer = malloc(vpcOutBufferSize_);
+        // 通过aclrtMemcpy接口将Device的处理结果数据传输到Host
+        ret = aclrtMemcpy(vpcOutHostBuffer, vpcOutBufferSize_, vpcOutBufferDev_, vpcOutBufferSize_, ACL_MEMCPY_DEVICE_TO_HOST);
+        // 数据使用完成后，释放内存
+        free(vpcOutHostBuffer);
+    } else { 
+        // 此时运行在device侧，处理结果也在Device侧，可以根据需要操作处理结果后，释放Device侧内存
+        // ....
+    }
 }
-}
+// 释放内存
+(void)acldvppFree(vpcOutBufferDev_);
 acldvppDestroyBatchPicDesc(vpcInputBatchDesc_);
 acldvppDestroyBatchPicDesc(vpcOutputBatchDesc_);
 acldvppDestroyChannel(dvppChannelDesc_);

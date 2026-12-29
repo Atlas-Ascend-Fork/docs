@@ -14,7 +14,7 @@ CANN应用开发场景涉及Runtime、图引擎（Graph Engine，简称GE）和D
 | --- | --- | --- |
 | acl | 系统配置类接口 | Runtime |
 | aclrt | 运行时管理类的接口 | Runtime |
-| aclop | 单算子模型执行类的接口 | Runtime |
+| aclop | 单算子模型执行类的接口 | Graph Engine |
 | aclblas | blas类接口 | Graph Engine |
 | aclmdl | 模型推理类的接口 | Graph Engine |
 | acldvpp或aclvdec或aclvenc | 媒体数据处理的接口<br>其中，媒体数据处理V2版本下的接口命名例外，这一类接口命名以“hi_mpi”开头。 | DVPP（Digital Vision Pre-Processing） |

@@ -1,6 +1,6 @@
 # 单边通信
 
-HIXL（Huawei Xfer Library）是一个灵活、高效的昇腾单边通信库，面向集群场景提供简单、可靠、高效的点对点数据传输能力，并通过简易API开放给用户, 在多AI应用和多传输链路之间建立了桥梁。可用于构建大模型PD分离、RL后训练参数切换、模型参数缓存等多种业务场景。
+HIXL（Huawei Xfer Library）是一个灵活、高效的昇腾单边通信库，面向集群场景提供简单、可靠、高效的点对点数据传输能力，并通过简易API开放给用户，在多AI应用和多传输链路之间建立了桥梁。可用于构建大模型PD分离、RL后训练参数切换、模型参数缓存等多种业务场景。
 
 本节仅针对HIXL做简要介绍，关于HIXL的详细使用方法可参见《HIXL单边通信库》。
 
@@ -84,7 +84,7 @@ HIXL（Huawei Xfer Library）是一个灵活、高效的昇腾单边通信库，
     CHECK_HIXL(hixl_engine.Connect(remote_engine));
     ```
 
-3. 在Client侧向Server侧发起数据读写。并分别在Client侧和Server侧检查读写值是否正常。
+3. 在Client侧向Server侧发起数据读写，并分别在Client侧和Server侧检查读写值是否正常。
     - Client侧：
 
         ```cpp
@@ -116,7 +116,7 @@ HIXL（Huawei Xfer Library）是一个灵活、高效的昇腾单边通信库，
     CHECK_HIXL(hixl_engine.Disconnect(remote_engine));
     ```
 
-5. 在Client侧和Server侧分别内存解注册、释放内存并销毁HIXL引擎，最后与设备解绑。
+5. 在Client侧和Server侧分别解注册内存、释放内存并销毁HIXL引擎，最后与设备解绑。
     - Client侧：
 
         ```cpp

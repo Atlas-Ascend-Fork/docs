@@ -115,7 +115,7 @@
 modelDesc_ = aclmdlCreateDesc();
 aclError ret = aclmdlGetDesc(modelDesc_, modelId_);
 
-// 2. 准备模型推理的输入数据结构
+// 2. 准备模型推理的输入、输出数据结构
 // (1)申请输入内存
 size_t modelInputSize;
 void *modelInputBuffer = nullptr;
@@ -133,10 +133,10 @@ ret = aclmdlAddDatasetBuffer(input_, inputData);
 // (1)创建aclmdlDataset类型的数据，描述模型推理的输出，output_为aclmdlDataset类型
 output_ = aclmdlCreateDataset();
 
-// (2)获取模型的输出个数.
+// (2)获取模型的输出个数
 size_t outputSize = aclmdlGetNumOutputs(modelDesc_);
 
-// (3)循环为每个输出申请内存，并将每个输出添加到aclmdlDataset类型的数据中.
+// (3)循环为每个输出申请内存，并将每个输出添加到aclmdlDataset类型的数据中
 for (size_t i = 0; i < outputSize; ++i) {
     size_t buffer_size = aclmdlGetOutputSizeByIndex(modelDesc_, i);
     void *outputBuffer = nullptr;
@@ -241,8 +241,6 @@ uint32_t deviceId = 0;
 
 // 获取模型第一个输入的大小
 uint32_t modelInputSize = aclmdlGetInputSizeByIndex(modelDesc, 0);
-// 获取每个Batch输入数据的大小
-uint32_t singleBuffSize = modelInputSize / batchSize;
 
 // 定义该变量，用于累加batch size
 uint32_t cnt = 0;

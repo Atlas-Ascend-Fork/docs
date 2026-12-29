@@ -16,7 +16,7 @@ VPC（Vision Preprocessing Core）负责图像处理功能，支持对图片做�
 3. 调用hi\_mpi\_sys\_init接口进行**媒体数据处理系统初始化**。
 4. 调用 hi\_mpi\_vpc\_sys\_create\_chn接口**创建通道**。
 5. 调用hi\_mpi\_dvpp\_malloc接口**申请Device上的内存**，存放输入或输出数据。
-6. **执行图像处理任务，**此步骤以缩放为例说明。
+6. **执行图像处理任务**，此步骤以缩放为例说明。
 
     调用hi\_mpi\_vpc\_resize接口，对图片进行缩放。hi\_mpi\_vpc\_resize接口是异步接口，调用该接口成功仅表示任务下发成功，还需要调用hi\_mpi\_vpc\_get\_process\_result接口等待任务完成。
 
@@ -48,7 +48,8 @@ int32_t ret = hi_mpi_sys_init();
 
 // 2.创建通道
 hi_vpc_chn chnId;
-hi_vpc_chn_attr stChnAttr;
+hi_vpc_chn_attr stChnAttr {};
+stChnAttr.attr = 32;
 ret = hi_mpi_vpc_sys_create_chn(&chnId, &stChnAttr);
 
 // 3.执行缩放
@@ -65,7 +66,7 @@ inputPic.picture_buffer_size = inputPic.picture_width_stride * inputPic.picture_
 // 申请Device内存，用于媒体数据处理
 ret = hi_mpi_dvpp_malloc(0, &inputPic.picture_address, inputPic.picture_buffer_size);
 
-// 将输入图片读入Device内存中，该自定义函数ReadPicFile由用户实现
+// 该自定义函数ReadPicFile由用户实现，将输入图片读入Device内存中
 ReadPicFile(picName, inputPic.picture_address, inputPic.picture_buffer_size);
 
 // 3.3 构造存放输出图片信息的结构体
@@ -123,7 +124,8 @@ int32_t ret = hi_mpi_sys_init();
 
 // 2.创建通道
 hi_vpc_chn chnId;
-hi_vpc_chn_attr stChnAttr;
+hi_vpc_chn_attr stChnAttr {};
+stChnAttr.attr = 32;
 ret = hi_mpi_vpc_sys_create_chn(&chnId, &stChnAttr);
 
 // 3.执行抠图

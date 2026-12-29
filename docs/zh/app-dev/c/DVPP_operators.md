@@ -80,7 +80,7 @@ int64_t GetShapeSize(const std::vector<int64_t>& shape)
 // 自定义函数，用于创建Tensor
 template <typename T>
 int32_t CreateAclTensor(const std::vector<T>& hostData, const std::vector<int64_t>& shape, void** deviceAddr,
-    aclDataType dataType, aclTensor** tensor, aclFormat tensorFormat, bool needCopy = true) {
+    aclDataType dataType, aclTensor** tensor, aclFormat tensorFormat) {
     auto size = GetShapeSize(shape) * sizeof(T);
 
     // 申请Device内存
@@ -105,7 +105,7 @@ int32_t encode_jpeg(aclrtStream stream) {
     constexpr uint32_t jpegeHeaderSize = 640U;
     constexpr uint32_t startAlignBytes = 128U;
     constexpr uint32_t memoryAlignSize = 2097152U; // 2M: 2*1024*1024
-    int64_t inChannel = 0;
+    int64_t inChannel = 3;
     uint32_t inWidth = 1920;
     uint32_t inHeight = 1080;
 
@@ -132,7 +132,7 @@ int32_t encode_jpeg(aclrtStream stream) {
 
     // 每次执行完，输出Tensor Shape会被修改，因此性能测试将输出Tensor构造放到循环内部，否则第二次执行会被内部拦截
     // 放到内部时，最后执行完文件无法保留，因为内存提前释放了
-    CreateAclTensor(outputPic, outShape, &outDeviceAddr, aclDataType::ACL_UINT8, &out, ACL_FORMAT_ND, false);
+    CreateAclTensor(outputPic, outShape, &outDeviceAddr, aclDataType::ACL_UINT8, &out, ACL_FORMAT_ND);
     ScopeGuard autoCloseOutTensor([out, outDeviceAddr] { aclDestroyTensor(out); aclrtFree(outDeviceAddr); });
 
     // 3. 调用CANN算子库API
@@ -268,7 +268,7 @@ int32_t main()
         mkdir -p build 
         ```
 
-    2. 进入build所在目录，执行cmake命令编译，再执行make命令生成可执行文件。
+    2. 进入build目录，执行cmake命令编译，再执行make命令生成可执行文件。
 
         ```bash
         cd build

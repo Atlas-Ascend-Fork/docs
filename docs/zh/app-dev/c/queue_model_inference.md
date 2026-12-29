@@ -98,7 +98,7 @@ for (size_t index = 0; index < sizeof(testFile) / sizeof(testFile[0]); ++index) 
          // 显示每张图片的top5置信度的类别编号
          map<float, int, greater<float> > resultMap;
          for (size_t j = 0; j < retDataSize / sizeof(float); ++j) {
-            resultMap[*outData] = j;
+            resultMap.insert(make_pair(*outData, j));
             outData++;
          }
          int cnt = 0;
