@@ -23,7 +23,7 @@
     <tr>
       <td style="font-size:14px">1</td>
       <td style="font-size:14px">新增/优化Ascend C算子开发章节</td>
-      <td style="font-size:14px"><ul><li style="font-size:14px">算子实践参考CV融合编程新增基于SSBuffer的核间通信介绍。</li><li style="font-size:14px">新增SIMT算子性能优化手段：指令优化——原地加法指令优化、控制流——分支处理predicate优化、内存访问——使用SoA布局提升哈希表查找效率。</li><li style="font-size:14px">新增SIMD算子性能优化手段：使用hifloat8_t实现Matmul性能优化。</li><li style="font-size:14px">新增“Device侧C++语言支持”章节，介绍C++11、C++14、C++17语言特性、Lambda表达式等在Ascend C Device侧的支持情况。</li><li style="font-size:14px">新增编程指南（通信类）章节。</li><li style="font-size:14px">技术附录新增“浮点计算”章节。</li><li style="font-size:14px">新增Tensor API矢量Reg接口编程指南（关联PR：<a href="https://gitcode.com/cann/asc-devkit/merge_requests/7307">#7307</a>）。</li><li style="font-size:14px">算子实践参考补充Tensor API和C API相关案例和说明（关联PR：<a href="https://gitcode.com/cann/asc-devkit/merge_requests/7426">#7426</a>）。</li></ul></td>
+      <td style="font-size:14px"><ul><li style="font-size:14px">算子实践参考CV融合编程新增基于SSBuffer的核间通信介绍。</li><li style="font-size:14px">新增SIMT算子性能优化手段：指令优化——原地加法指令优化、控制流——分支处理predicate优化、内存访问——使用SoA布局提升哈希表查找效率。</li><li style="font-size:14px">新增SIMD算子性能优化手段：使用hifloat8_t实现Matmul性能优化。</li><li style="font-size:14px">新增“Device侧C++语言支持”章节，介绍C++11、C++14、C++17语言特性、Lambda表达式等在Ascend C Device侧的支持情况。</li><li style="font-size:14px">新增编程指南（通信类）章节。</li><li style="font-size:14px">技术附录新增“浮点计算”章节。</li><li style="font-size:14px">新增Tensor API矢量Reg接口编程指南。</li><li style="font-size:14px">算子实践参考补充Tensor API和C API相关案例和说明。</li></ul></td>
       <td style="white-space: nowrap; font-size:14px"><a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/programug/Ascendcopdevg/asc-devkit/docs/zh/guide/getting_started/ascend_c_overview_and_learning_path.md">Ascend C算子开发</a></td>
     </tr>
     <tr>
@@ -40,14 +40,14 @@
     </tr>
     <tr>
       <td style="font-size:14px">4</td>
-      <td style="font-size:14px">新增Kernel Launch和模型执行阻塞模式的相关API及环境变量说明</td>
-      <td style="font-size:14px">在Runtime运行时API的“Stream管理”章节新增aclrtNonBlockingLaunchBegin和aclrtNonBlockingLaunchEnd的接口说明；在环境变量参考的“资源配置”章节新增ASCEND_RT_LAUNCH_BLOCKING环境变量的说明。</td>
-      <td style="white-space: nowrap; font-size:14px"><a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/API/runtimeapi/docs/zh/api_ref/06_stream_management.md">Runtime运行时API</a>、<a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/maintenref/envvar/docs/zh/env_vars/ASCEND_RT_LAUNCH_BLOCKING.md">环境变量参考</a></td>
+      <td style="font-size:14px">新增API及环境变量说明</td>
+      <td style="font-size:14px"><ul><li>在Runtime运行时API的“Stream管理”章节新增aclrtNonBlockingLaunchBegin和aclrtNonBlockingLaunchEnd的接口说明。</li><li>在环境变量参考的“资源配置”章节新增ASCEND_RT_LAUNCH_BLOCKING环境变量的说明。</li></ul></td>
+      <td style="white-space: nowrap; font-size:14px"><ul><li><a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/API/runtimeapi/docs/zh/api_ref/06_stream_management.md">Runtime运行时API</a></li><li><a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/maintenref/envvar/docs/zh/env_vars/ASCEND_RT_LAUNCH_BLOCKING.md">环境变量参考</a></li></ul></td>
     </tr>
     <tr>
       <td style="font-size:14px">5</td>
-      <td style="font-size:14px">增加废弃接口说明</td>
-      <td style="font-size:14px">在Runtime运行时API的“概述”章节增加9.3.0版本废弃接口的说明</td>
+      <td style="font-size:14px">新增废弃接口说明</td>
+      <td style="font-size:14px">在Runtime运行时API的“概述”章节增加9.3.0版本废弃接口的说明。</td>
       <td style="white-space: nowrap; font-size:14px"><a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/API/runtimeapi/docs/zh/api_ref/01_overview.md">Runtime运行时API</a></td>
     </tr>
     <tr>
@@ -88,13 +88,13 @@
     </tr>
     <tr>
       <td style="font-size:14px">11</td>
-      <td style="font-size:14px">AMCT(Caffe)、AMCT(TensorFlow)、AMCT(TensorFlow,Ascend)章节</td>
-      <td style="font-size:14px">软件删除，资料同步删除上述章节中的特性。</td>
+      <td style="font-size:14px">删除AMCT相关特性章节</td>
+      <td style="font-size:14px">软件删除，资料同步删除AMCT(Caffe)、AMCT(TensorFlow)和AMCT(TensorFlow,Ascend)章节中的特性。</td>
       <td style="white-space: nowrap; font-size:14px"><a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/devaids/amct/atlasamct_16_0001.html">AMCT模型压缩工具</a></td>
     </tr>
     <tr>
       <td style="font-size:14px">12</td>
-      <td style="font-size:14px">ATC中的参数</td>
+      <td style="font-size:14px">ATC参数适配OM2特性</td>
       <td style="font-size:14px"><ul><li style="font-size:14px">ATC中的参数适配OM2特性。</li><li style="font-size:14px">新增OM2模型介绍。</li><li style="font-size:14px">新增OM2模型内部结构介绍。</li></ul></td>
       <td style="white-space: nowrap; font-size:14px"><a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/devaids/atctool/atlasatc_16_0001.html">ATC离线模型编译工具</a></td>
     </tr>
@@ -104,11 +104,11 @@
       <td style="font-size:14px">IR_BUILD参数以及options参数适配OM2特性。</td>
       <td style="white-space: nowrap; font-size:14px"><a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/API/ascendgraphapi/atlasgeapi_07_0001.html">GE图引擎API</a></td>
     </tr>
-        <tr>
+    <tr>
       <td style="font-size:14px">14</td>
       <td style="font-size:14px">新增算子开发工具章节</td>
       <td style="font-size:14px">新增通路事件过滤使用说明。</td>
-      <td style="white-space: nowrap; font-size:14px"><a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/devaids/optool/MindStudio/26.3.0/zh/user_guide/msot_user_guide.md">算子开发工具用户指南</a></td>
+      <td style="white-space: nowrap; font-size:14px"><a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/devaids/optool/MindStudio/26.3.0/zh/user_guide/msot_user_guide.md">算子开发工具</a></td>
     </tr>
   </tbody>
 </table>
