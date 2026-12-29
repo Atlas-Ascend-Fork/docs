@@ -1,6 +1,6 @@
 # TransposeReshapeFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:52:02.873Z pushedAt=2026-11-16T06:27:04.465Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:10:30.573Z pushedAt=2026-12-23T13:42:55.600Z nl=2 -->
 
 ## Description
 

@@ -1,6 +1,6 @@
 # ConvConcatFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:44:50.494Z pushedAt=2026-11-16T06:27:04.279Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:03:10.116Z pushedAt=2026-12-23T13:42:55.424Z nl=2 -->
 
 ## Description
 
@@ -73,7 +73,7 @@ Scenario 5:
 
 ![](../figures/ConvConcatFusionPass_12.png)
 
-Scenario 6: When cube and vector operations are not separated on AI Core, the following scenarios are also involved:
+Scenario 6: When cube and vector operations are not separated on AI Core, the following scenarios are involved.
 
 ![](../figures/ConvConcatFusionPass_13.png)
 

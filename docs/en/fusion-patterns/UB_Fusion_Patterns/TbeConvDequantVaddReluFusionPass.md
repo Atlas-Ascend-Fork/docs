@@ -1,6 +1,6 @@
 # TbeConvDequantVaddReluFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:56:10.958Z pushedAt=2026-11-16T06:27:04.588Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:15:30.969Z pushedAt=2026-12-23T13:42:55.714Z nl=2 -->
 
 ## Description
 
@@ -8,11 +8,11 @@ Fuses the operators into one Conv2D fusion operator in the following three modes
 
 ![](../figures/TbeConvDequantVaddReluFusionPass_1.png)
 
-Or
+or
 
 ![](../figures/TbeConvDequantVaddReluFusionPass_2.png)
 
-Or
+or
 
 ![](../figures/TbeConvDequantVaddReluFusionPass_3.png)
 

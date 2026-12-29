@@ -1,6 +1,6 @@
 # TbeAippConv2dAddRelu6MulMulFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:54:44.908Z pushedAt=2026-11-16T06:27:04.546Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:13:55.127Z pushedAt=2026-12-23T13:42:55.677Z nl=2 -->
 
 ## Description
 
@@ -8,19 +8,19 @@ Fuses any structure that matches the following patterns into a single fused oper
 
 ![](../figures/TbeAippConv2dAddRelu6MulMulFusionPass_1.png)
 
-Or
+or
 
 ![](../figures/TbeAippConv2dAddRelu6MulMulFusionPass_2.png)
 
-Or
+or
 
 ![](../figures/TbeAippConv2dAddRelu6MulMulFusionPass_3.png)
 
-Or
+or
 
 ![](../figures/TbeAippConv2dAddRelu6MulMulFusionPass_4.png)
 
-Or
+or
 
 ![](../figures/TbeAippConv2dAddRelu6MulMulFusionPass_5.png)
 

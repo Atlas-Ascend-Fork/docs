@@ -1,6 +1,6 @@
 # ConvToFullyConnectionFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:44:51.537Z pushedAt=2026-11-16T06:27:04.281Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:03:30.116Z pushedAt=2026-12-23T13:42:55.431Z nl=2 -->
 
 ## Description
 

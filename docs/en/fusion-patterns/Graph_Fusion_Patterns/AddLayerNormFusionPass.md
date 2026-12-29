@@ -1,6 +1,6 @@
 # AddLayerNormFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:41:30.867Z pushedAt=2026-11-16T06:27:04.193Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T11:59:40.226Z pushedAt=2026-12-23T13:42:55.343Z nl=2 -->
 
 ## Description
 
@@ -25,7 +25,7 @@
 
   ![](../figures/AddLayerNormFusionPass_7.png)
 
-  Or
+  or
 
   ![](../figures/AddLayerNormFusionPass_8.png)
 

@@ -1,6 +1,6 @@
 # TbeReduceElemwiseFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:57:56.821Z pushedAt=2026-11-16T06:27:04.637Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:17:30.897Z pushedAt=2026-12-23T13:42:55.762Z nl=2 -->
 
 ## Description
 
@@ -21,7 +21,7 @@ Pattern 2:
     - Only static scenarios are supported.
     - Elemwise1 is required and its quantity is 1.
     - CommReduce is required and its quantity is 1.
-    - Elemwise2 and Elemwise3 are optional. Their counts may be zero, but if present, each type must not exceed five.
+    - Elemwise2 and Elemwise3 are allowed not to exist, and the count of each is no more than 5.
     - Elemwise2 and Elemwise3 cannot be multi-input nodes.
 
 - **For pattern 2:**

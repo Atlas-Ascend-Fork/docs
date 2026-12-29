@@ -1,6 +1,6 @@
 # ApplyAddOutputPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:42:10.087Z pushedAt=2026-11-16T06:27:04.205Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:00:18.937Z pushedAt=2026-12-23T13:42:55.359Z nl=2 -->
 
 ## Description
 
@@ -8,7 +8,7 @@ Adds optional outputs and prechecks for operators in Table 1.
 
 **Table 1** Supported operators
 
-|Operator|Output 1|Output 2|Output 3|Precheck|
+|Operator|Output1|Output2|Output3|Precheck|
 |--|--|--|--|--|
 |ApplyRMSProp|ms|mom|-|ApplyRmsPropPreCheck|
 |FusedMulApplyMomentumWithoutAccumOut|accum|-|-|FusedMulApplyMomentumPreCheck|

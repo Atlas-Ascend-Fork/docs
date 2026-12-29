@@ -1,6 +1,6 @@
 # Conv2DTransposeBatchnormFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:44:08.357Z pushedAt=2026-11-16T06:27:04.262Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:02:20.624Z pushedAt=2026-12-23T13:42:55.409Z nl=2 -->
 
 ## Description
 

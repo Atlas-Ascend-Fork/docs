@@ -1,6 +1,6 @@
 # MatmulReduceSumUbFusion
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:54:27.427Z pushedAt=2026-11-16T06:27:04.538Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:13:34.953Z pushedAt=2026-12-23T13:42:55.669Z nl=2 -->
 
 ## Description
 
@@ -10,7 +10,7 @@ Performs UB fusion on BatchMatMul and ReduceSum in a subgraph that meets the fol
 
 ## Constraints
 
-- The input of BatchMatMul is not 1, and the output is 1D.
+- The inputs of BatchMatMul are not 1, and the output is 1D.
 - The output of ReduceSum is of type float32, and `keep_dim` is `false`.
 - BatchMatMul and BatchMatMulV2 are supported.
 - The shape of the BatchMatMul input data cannot exceed three dimensions. In addition, dimension 0 of the input data cannot be 1 and cannot exceed the maximum value of `uint16_t` when there are three dimensions.

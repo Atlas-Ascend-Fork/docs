@@ -1,10 +1,10 @@
 # IncreFlashAttentionQuantFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:46:57.585Z pushedAt=2026-11-16T06:27:04.328Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:05:24.316Z pushedAt=2026-12-23T13:42:55.478Z nl=2 -->
 
 ## Description
 
-Fuses IncreFlashAttention+AscendQuant into the IncreFlashAttention operator in the quantization scenario. The `scale` and `offset` parameters of `quant` are converted into the input parameters `quant_scale2` and `quant_offset2` of `ifa`.
+Fuses IncreFlashAttention+AscendQuant into the IncreFlashAttention operator in the quantization scenario. The scale and offset parameters of quant are converted into the input parameters quant\_scale2 and quant\_offset2 of ifa.
 
 ![](../figures/IncreFlashAttentionQuantFusionPass_1.png)
 

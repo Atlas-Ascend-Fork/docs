@@ -1,6 +1,6 @@
 # TileConstToAttrFusion
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:51:38.151Z pushedAt=2026-11-16T06:27:04.452Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:10:08.431Z pushedAt=2026-12-23T13:42:55.590Z nl=2 -->
 
 ## Description
 

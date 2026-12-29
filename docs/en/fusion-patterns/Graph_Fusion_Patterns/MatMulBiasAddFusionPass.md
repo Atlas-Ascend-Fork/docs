@@ -1,6 +1,6 @@
 # MatMulBiasAddFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:48:01.375Z pushedAt=2026-11-16T06:27:04.357Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:06:29.364Z pushedAt=2026-12-23T13:42:55.501Z nl=2 -->
 
 ## Description
 
@@ -8,7 +8,7 @@ Fuses the MatMul/MatMulV2/MatMulV3/BatchMatmul/BatchMatMulV2 and biasadd/add ope
 
 ![](../figures/MatMulBiasAddFusionPass_1.png)
 
-Fused into
+After:
 
 ![](../figures/MatMulBiasAddFusionPass_2.png)
 

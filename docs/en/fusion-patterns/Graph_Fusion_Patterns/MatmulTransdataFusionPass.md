@@ -1,6 +1,6 @@
 # MatmulTransdataFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:48:27.042Z pushedAt=2026-11-16T06:27:04.369Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:06:51.327Z pushedAt=2026-12-23T13:42:55.508Z nl=2 -->
 
 ## Description
 

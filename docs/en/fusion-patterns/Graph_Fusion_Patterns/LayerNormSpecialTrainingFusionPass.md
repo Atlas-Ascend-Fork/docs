@@ -1,6 +1,6 @@
 # LayerNormSpecialTrainingFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:47:41.461Z pushedAt=2026-11-16T06:27:04.348Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:06:04.283Z pushedAt=2026-12-23T13:42:55.492Z nl=2 -->
 
 ## Description
 

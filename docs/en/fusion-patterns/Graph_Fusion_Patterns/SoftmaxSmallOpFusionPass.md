@@ -1,6 +1,6 @@
 # SoftmaxSmallOpFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:50:36.365Z pushedAt=2026-11-16T06:27:04.427Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:09:13.409Z pushedAt=2026-12-23T13:42:55.566Z nl=2 -->
 
 ## Description
 

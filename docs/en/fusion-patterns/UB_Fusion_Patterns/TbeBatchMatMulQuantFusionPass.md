@@ -1,6 +1,6 @@
 # TbeBatchMatMulQuantFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:55:05.405Z pushedAt=2026-11-16T06:27:04.557Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:14:13.970Z pushedAt=2026-12-23T13:42:55.684Z nl=2 -->
 
 ## Description
 

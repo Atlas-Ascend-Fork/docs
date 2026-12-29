@@ -1,6 +1,6 @@
 # ATbeMatMulElemwiseFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:53:22.863Z pushedAt=2026-11-16T06:27:04.505Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:12:14.508Z pushedAt=2026-12-23T13:42:55.639Z nl=2 -->
 
 ## Description
 
@@ -8,7 +8,7 @@ Performs UB fusion on MatMul/GEMM and Elemwise in the subgraphs that meet the fo
 
 ![](../figures/ATbeMatMulElemwiseFusionPass_1.png)
 
-Or
+or
 
 ![](../figures/ATbeMatMulElemwiseFusionPass_2.png)
 

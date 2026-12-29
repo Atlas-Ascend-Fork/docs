@@ -1,6 +1,6 @@
 # TransposeSigmoidMulAddPowConcatFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:52:15.088Z pushedAt=2026-11-16T06:27:04.467Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:10:44.612Z pushedAt=2026-12-23T13:42:55.602Z nl=2 -->
 
 ## Description
 

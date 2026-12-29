@@ -1,6 +1,6 @@
 # AddRmsNormDynamicQuantFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:41:29.335Z pushedAt=2026-11-16T06:27:04.191Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T11:59:36.801Z pushedAt=2026-12-23T13:42:55.340Z nl=2 -->
 
 ## Description
 

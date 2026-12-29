@@ -1,6 +1,6 @@
 # Conv2DbpInputBiasAddFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:44:06.819Z pushedAt=2026-11-16T06:27:04.260Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:02:09.842Z pushedAt=2026-12-23T13:42:55.407Z nl=2 -->
 
 ## Description
 

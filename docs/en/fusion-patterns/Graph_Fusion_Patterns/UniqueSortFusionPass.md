@@ -1,12 +1,12 @@
 # UniqueSortFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:52:14.310Z pushedAt=2026-11-16T06:27:04.470Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:10:46.023Z pushedAt=2026-12-23T13:42:55.604Z nl=2 -->
 
 ## Description
 
 Splits the Unique or UniqueWithCount operator into a combination of Sort+AdjacentDifference+Cumsum+Scatter+UniqueConsecutive operators to complete the computation.
 
-The Unique or UniqueWithCount operator before splitting is an AI CPU operator, and the five operators (Sort, AdjacentDifference, Cumsum, Scatter, and UniqueConsecutive) after splitting are all AI Core operators.
+Before the split, the Unique/UniqueWithCount operator is an AI CPU operator. After the split, the Sort, AdjacentDifference, Cumsum, Scatter, and UniqueConsecutive operators are all AI Core operators.
 
 Scenario 1:
 

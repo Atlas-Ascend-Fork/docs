@@ -1,6 +1,6 @@
 # FusionVirtualOpSetSwitch
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:53:58.725Z pushedAt=2026-11-16T06:27:04.523Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:13:05.220Z pushedAt=2026-12-23T13:42:55.655Z nl=2 -->
 
 ## Description
 

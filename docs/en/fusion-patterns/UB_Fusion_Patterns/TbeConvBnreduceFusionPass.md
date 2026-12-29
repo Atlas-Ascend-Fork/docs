@@ -1,6 +1,6 @@
 # TbeConvBnreduceFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:56:06.458Z pushedAt=2026-11-16T06:27:04.583Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:15:26.444Z pushedAt=2026-12-23T13:42:55.712Z nl=2 -->
 
 ## Description
 
@@ -8,7 +8,7 @@ Performs UB fusion on the Convolution+bn_reduce nodes in the subgraphs that meet
 
 ![](../figures/TbeConvBnreduceFusionPass_1.png)
 
-Or
+or
 
 ![](../figures/TbeConvBnreduceFusionPass_2.png)
 

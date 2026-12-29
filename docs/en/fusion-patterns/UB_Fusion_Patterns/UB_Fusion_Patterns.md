@@ -1,6 +1,6 @@
 # UB Fusion Patterns
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:58:09.183Z pushedAt=2026-11-16T06:27:04.640Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:17:57.140Z pushedAt=2026-12-23T13:42:55.767Z nl=2 -->
 
 - [FusionVirtualOpSetSwitch](FusionVirtualOpSetSwitch.md)  
 

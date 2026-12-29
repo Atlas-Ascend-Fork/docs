@@ -1,6 +1,6 @@
 # SparseSoftMaxFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:50:55.200Z pushedAt=2026-11-16T06:27:04.435Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:09:24.883Z pushedAt=2026-12-23T13:42:55.573Z nl=2 -->
 
 ## Description
 

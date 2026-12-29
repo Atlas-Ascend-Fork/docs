@@ -1,6 +1,6 @@
 # AddLayerNormDynamicQuantFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:41:04.494Z pushedAt=2026-11-16T06:27:04.181Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T11:59:10.309Z pushedAt=2026-12-23T13:42:55.327Z nl=2 -->
 
 ## Description
 

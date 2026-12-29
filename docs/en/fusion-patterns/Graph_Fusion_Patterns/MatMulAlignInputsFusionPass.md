@@ -1,6 +1,6 @@
 # MatMulAlignInputsFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:47:55.384Z pushedAt=2026-11-16T06:27:04.354Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:06:24.875Z pushedAt=2026-12-23T13:42:55.496Z nl=2 -->
 
 ## Description
 

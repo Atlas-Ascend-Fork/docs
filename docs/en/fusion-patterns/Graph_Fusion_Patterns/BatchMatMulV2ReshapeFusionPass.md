@@ -1,6 +1,6 @@
 # BatchMatMulV2ReshapeFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:43:27.892Z pushedAt=2026-11-16T06:27:04.242Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:01:27.948Z pushedAt=2026-12-23T13:42:55.390Z nl=2 -->
 
 ## Description
 
@@ -18,7 +18,7 @@ Scenario 2: For MatMul+Reshape+Swish fusion, the rear Reshape ensures the fusion
 
 ![](../figures/BatchMatMulV2ReshapeFusionPass_3.png)
 
-After:
+fused into
 
 ![](../figures/BatchMatMulV2ReshapeFusionPass_4.png)
 
@@ -42,7 +42,7 @@ Scenario 3: Non-Atlas inference products, or trustlist use cases on Atlas infere
 
 ## Constraints
 
-- The fusion node is BatchMatmulV2, MatMulV2, or MatMul.
+- The fusion node is BatchMatMulV2, MatMulV2, or MatMul.
 - The input data type cannot be INT4 or INT8.
 - When the input optype is BatchMatMulV2, the left matrix must be 3D and the right matrix must be 2D.
 - When the input optype is MatMulV2, the dtype of the left input of the input node must be fp16.

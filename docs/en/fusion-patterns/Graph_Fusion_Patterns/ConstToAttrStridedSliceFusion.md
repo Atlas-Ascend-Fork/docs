@@ -1,6 +1,6 @@
 # ConstToAttrStridedSliceFusion
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:44:04.174Z pushedAt=2026-11-16T06:27:04.257Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:02:09.537Z pushedAt=2026-12-23T13:42:55.404Z nl=2 -->
 
 ## Description
 

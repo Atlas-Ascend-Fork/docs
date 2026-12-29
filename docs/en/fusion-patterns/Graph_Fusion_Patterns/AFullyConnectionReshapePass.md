@@ -1,6 +1,6 @@
 # AFullyConnectionReshapePass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:41:48.515Z pushedAt=2026-11-16T06:27:04.212Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T11:59:51.007Z pushedAt=2026-12-23T13:42:55.345Z nl=2 -->
 
 ## Description
 

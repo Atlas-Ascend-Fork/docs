@@ -1,6 +1,6 @@
 # MatmulReshapeFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:48:22.881Z pushedAt=2026-11-16T06:27:04.367Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:06:52.927Z pushedAt=2026-12-23T13:42:55.510Z nl=2 -->
 
 ## Description
 

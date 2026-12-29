@@ -1,6 +1,6 @@
 # DynamicQuantUpdateScatterFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:45:30.663Z pushedAt=2026-11-16T06:27:04.296Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:04:02.018Z pushedAt=2026-12-23T13:42:55.446Z nl=2 -->
 
 ## Description
 
@@ -8,11 +8,11 @@ Fuses the structure that meets the following patterns into the DynamicQuantUpdat
 
 ![](../figures/DynamicQuantUpdateScatterFusionPass_1.png)
 
-Or
+or
 
 ![](../figures/DynamicQuantUpdateScatterFusionPass_2.png)
 
-Or
+or
 
 ![](../figures/DynamicQuantUpdateScatterFusionPass_3.png)
 

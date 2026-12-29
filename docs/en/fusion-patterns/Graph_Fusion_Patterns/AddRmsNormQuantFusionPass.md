@@ -1,6 +1,6 @@
 # AddRmsNormQuantFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:41:44.280Z pushedAt=2026-11-16T06:27:04.195Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T11:59:56.851Z pushedAt=2026-12-23T13:42:55.350Z nl=2 -->
 
 ## Description
 
@@ -32,7 +32,7 @@ Scenario 2: Fuses the AddRmsNorm, Reshape, and Quantize operators that comply wi
 - The x1 input of AddRmsNorm supports only the float16 and bfloat16 data types, and the last axis of x1's shape must be 32-byte aligned.
 - The AddRmsNorm operator before fusion does not output rstd.
 - The AddRmsNormQuant operator after fusion does not output y2.
-- The number of elements in the inputs `scales` and `zero_points` before and after fusion must be the same as that of the input gamma. If the shape dimension of the input gamma before fusion is inconsistent with that of `scales` or `zero_point`, you are advised to follow scenario 2 for fusion.
+- The number of elements in the inputs `scales` and `zero_points` before and after fusion must be the same as that of the input gamma. If the shape dimension of the input gamma before fusion is inconsistent with that of `scales` or `zero_points`, you are advised to follow scenario 2 for fusion.
 
 ## Applicable Products
 

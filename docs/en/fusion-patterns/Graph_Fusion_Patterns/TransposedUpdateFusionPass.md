@@ -1,6 +1,6 @@
 # TransposedUpdateFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:51:56.829Z pushedAt=2026-11-16T06:27:04.459Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:10:27.965Z pushedAt=2026-12-23T13:42:55.609Z nl=2 -->
 
 ## Description
 

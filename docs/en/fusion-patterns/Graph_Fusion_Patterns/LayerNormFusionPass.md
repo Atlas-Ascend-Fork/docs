@@ -1,6 +1,6 @@
 # LayerNormFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:47:24.115Z pushedAt=2026-11-16T06:27:04.341Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:05:56.790Z pushedAt=2026-12-23T13:42:55.487Z nl=2 -->
 
 ## Description
 

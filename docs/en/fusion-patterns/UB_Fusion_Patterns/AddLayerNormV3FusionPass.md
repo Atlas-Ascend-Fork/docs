@@ -1,6 +1,6 @@
 # AddLayerNormV3FusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:53:18.811Z pushedAt=2026-11-16T06:27:04.502Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:12:10.957Z pushedAt=2026-12-23T13:42:55.634Z nl=2 -->
 
 ## Description
 
@@ -8,7 +8,7 @@ Performs UB fusion on the RealDiv+Add+LayerNormV3 structure or the Add+LayerNorm
 
 ![](../figures/AddLayerNormV3FusionPass_1.png)
 
-Or
+or
 
 ![](../figures/AddLayerNormV3FusionPass_2.png)
 

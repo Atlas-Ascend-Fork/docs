@@ -1,6 +1,6 @@
 # SameInputConv2dFixpipePass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:50:12.837Z pushedAt=2026-11-16T06:27:04.414Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:08:45.087Z pushedAt=2026-12-23T13:42:55.554Z nl=2 -->
 
 ## Description
 

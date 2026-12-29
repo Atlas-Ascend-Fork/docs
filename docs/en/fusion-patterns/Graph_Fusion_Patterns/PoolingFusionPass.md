@@ -1,6 +1,6 @@
 # PoolingFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:49:06.701Z pushedAt=2026-11-16T06:27:04.385Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:07:38.284Z pushedAt=2026-12-23T13:42:55.529Z nl=2 -->
 
 ## Description
 

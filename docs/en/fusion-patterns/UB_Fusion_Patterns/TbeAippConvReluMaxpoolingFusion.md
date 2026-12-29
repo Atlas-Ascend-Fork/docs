@@ -1,6 +1,6 @@
 # TbeAippConvReluMaxpoolingFusion
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:54:50.591Z pushedAt=2026-11-16T06:27:04.548Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:13:57.945Z pushedAt=2026-12-23T13:42:55.679Z nl=2 -->
 
 ## Description
 
@@ -62,14 +62,14 @@ Fusion can be performed only when Maxpoolv3 meets the following conditions:
 
 ## Applicable Products
 
-<!-- npu="310b" id4 -->
+<!-- npu="310b" id2 -->
 Atlas 200I/500 A2 inference products
-<!-- end id4 -->
-
-<!-- npu="310p" id2 -->
-Atlas inference products
 <!-- end id2 -->
 
-<!-- npu="910" id3 -->
-Atlas training products
+<!-- npu="310p" id3 -->
+Atlas inference products
 <!-- end id3 -->
+
+<!-- npu="910" id4 -->
+Atlas training products
+<!-- end id4 -->

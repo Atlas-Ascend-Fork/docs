@@ -1,6 +1,6 @@
 # ConvFormatRefreshFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:44:48.084Z pushedAt=2026-11-16T06:27:04.276Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:03:08.879Z pushedAt=2026-12-23T13:42:55.422Z nl=2 -->
 
 ## Description
 

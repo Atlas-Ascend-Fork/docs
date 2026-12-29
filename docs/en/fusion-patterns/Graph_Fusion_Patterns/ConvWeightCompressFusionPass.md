@@ -1,6 +1,6 @@
 # ConvWeightCompressFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:45:11.988Z pushedAt=2026-11-16T06:27:04.291Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:03:33.377Z pushedAt=2026-12-23T13:42:55.433Z nl=2 -->
 
 ## Description
 
@@ -19,7 +19,7 @@ After:
 The first node (Conv2D/FullyConnection/MatMulV2) must meet the following conditions:
 
 - The data type of the input with index 0 must be int8 or uint8.
-- AI Core must be supported.
+- Must support AI Cores.
 - The value of groups must not be greater than 1.
 - Weight compression or 2:4 structured sparsity must be supported.
 

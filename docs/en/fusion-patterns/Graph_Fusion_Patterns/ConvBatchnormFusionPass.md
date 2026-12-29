@@ -1,14 +1,14 @@
 # ConvBatchnormFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:44:27.254Z pushedAt=2026-11-16T06:27:04.269Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:02:43.731Z pushedAt=2026-12-23T13:42:55.417Z nl=2 -->
 
 ## Description
 
-Fuses the Conv2d+batchnorm or Conv3d+batchnorm operators into one operator; or fuses the DepthwiseConv2d+batchnorm operators into one operator when batchnorm has two inputs.
+Fuses Conv2d+BatchNorm or Conv3d+BatchNorm into a fused operator. When BatchNorm has 2 inputs, DepthwiseConv2d+BatchNorm is fused into a fused operator.
 
 ![](../figures/ConvBatchnormFusionPass_1.png)
 
-Fused into
+After:
 
 ![](../figures/ConvBatchnormFusionPass_1.png)
 

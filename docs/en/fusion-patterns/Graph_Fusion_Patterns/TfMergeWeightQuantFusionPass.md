@@ -1,6 +1,6 @@
 # TfMergeWeightQuantFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:51:34.094Z pushedAt=2026-11-16T06:27:04.449Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:10:08.185Z pushedAt=2026-12-23T13:42:55.592Z nl=2 -->
 
 ## Description
 

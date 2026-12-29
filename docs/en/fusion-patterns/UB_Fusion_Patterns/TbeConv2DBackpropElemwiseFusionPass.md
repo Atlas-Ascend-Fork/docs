@@ -1,6 +1,6 @@
 # TbeConv2DBackpropElemwiseFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:55:28.100Z pushedAt=2026-11-16T06:27:04.567Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:14:42.093Z pushedAt=2026-12-23T13:42:55.696Z nl=2 -->
 
 ## Description
 

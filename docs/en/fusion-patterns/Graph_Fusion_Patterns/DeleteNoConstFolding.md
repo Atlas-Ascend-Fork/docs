@@ -1,6 +1,6 @@
 # DeleteNoConstFolding
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:45:28.491Z pushedAt=2026-11-16T06:27:04.301Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:03:48.783Z pushedAt=2026-12-23T13:42:55.440Z nl=2 -->
 
 ## Description
 

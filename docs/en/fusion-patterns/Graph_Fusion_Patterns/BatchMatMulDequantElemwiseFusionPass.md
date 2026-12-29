@@ -1,6 +1,6 @@
 # BatchMatMulDequantElemwiseFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:42:45.275Z pushedAt=2026-11-16T06:27:04.222Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:00:41.513Z pushedAt=2026-12-23T13:42:55.371Z nl=2 -->
 
 ## Description
 

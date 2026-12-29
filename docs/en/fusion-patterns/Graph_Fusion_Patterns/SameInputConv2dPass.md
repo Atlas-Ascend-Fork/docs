@@ -1,6 +1,6 @@
 # SameInputConv2dPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:50:17.601Z pushedAt=2026-11-16T06:27:04.419Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:08:51.520Z pushedAt=2026-12-23T13:42:55.559Z nl=2 -->
 
 ## Description
 
@@ -12,7 +12,7 @@ After:
 
 ![](../figures/SameInputConv2dPass_2.png)
 
-Quantization use case:
+Quantization scenario:
 
 Fuses multiple Conv2D+AscendRequant operators into one Conv2D+AscendRequant+Split operator.
 

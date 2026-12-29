@@ -1,6 +1,6 @@
 # Conv3DQuantProcessFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:44:27.590Z pushedAt=2026-11-16T06:27:04.271Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:02:31.146Z pushedAt=2026-12-23T13:42:55.415Z nl=2 -->
 
 ## Description
 

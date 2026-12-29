@@ -1,6 +1,6 @@
 # Graph Fusion Patterns
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:47:05.658Z pushedAt=2026-11-16T06:27:04.336Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:06:29.773Z pushedAt=2026-12-23T13:42:55.498Z nl=2 -->
 
 - [PoolingFusionPass](PoolingFusionPass.md)
 
@@ -45,7 +45,7 @@
 - [BatchMatMulReduceMeanFusionPass](BatchMatMulReduceMeanFusionPass.md)
 
 <!-- npu="950,A3,910b,910,310p,310b" id10 -->
-- [PadDepthwiseConv2dFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/conv/depthwise_conv2d/docs/PadDepthwiseConv2dFusionPass_en.md)
+- [PadDepthwiseConv2dFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/conv/depthwise_conv2d/docs/PadDepthwiseConv2dFusionPass.md)
 <!-- end id10 -->
 
 <!-- npu="910,310p,310b" id11 -->
@@ -57,7 +57,7 @@
 <!-- end id12 -->
 
 <!-- npu="910,310p,310b" id13 -->
-- [Conv2DSqueezeBiasaddFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/conv/conv2d/docs/Conv2DSqueezeBiasaddFusionPass_en.md)
+- [Conv2DSqueezeBiasaddFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/conv/conv2d/docs/Conv2DSqueezeBiasaddFusionPass.md)
 <!-- end id13 -->
 
 <!-- npu="910,310p,310b" id14 -->
@@ -65,7 +65,7 @@
 <!-- end id14 -->
 
 <!-- npu="950,A3,910b,910,310p,310b" id15 -->
-- [AConv2dMulFusion](https://gitcode.com/cann/ops-nn/blob/9.3.0/conv/conv2d/docs/AConv2dMulFusion_en.md)
+- [AConv2dMulFusion](https://gitcode.com/cann/ops-nn/blob/9.3.0/conv/conv2d/docs/AConv2dMulFusion.md)
 <!-- end id15 -->
 
 - [DepthwiseDfFusionPass](DepthwiseDfFusionPass.md)
@@ -75,7 +75,7 @@
 <!-- end id16 -->
 
 <!-- npu="950,910,310p,310b" id17 -->
-- [ASplitConv2dConcatPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/conv/conv2d/docs/ASplitConv2dConcatPass_en.md)
+- [ASplitConv2dConcatPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/conv/conv2d/docs/ASplitConv2dConcatPass.md)
 <!-- end id17 -->
 
 - [Conv3DQuantProcessFusionPass](Conv3DQuantProcessFusionPass.md)
@@ -137,7 +137,7 @@
 <!-- end id23 -->
 
 <!-- npu="950,A3,910b,910,310p,310b" id24 -->
-- [PadConv2dFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/conv/conv2d/docs/PadConv2dFusionPass_en.md)
+- [PadConv2dFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/conv/conv2d/docs/PadConv2dFusionPass.md)
 <!-- end id24 -->
 
 - [Conv2DTransposeBatchnormFusionPass](Conv2DTransposeBatchnormFusionPass.md)
@@ -160,7 +160,7 @@
 - [YoloxBoundingBoxDecodeONNXFusionPass](YoloxBoundingBoxDecodeONNXFusionPass.md)
 <!-- end id28 -->
 
-- [MatMulUnsqueezeSqueezeFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/matmul/mat_mul_v3/docs/MatMulUnsqueezeSqueezeFusionPass_en.md)
+- [MatMulUnsqueezeSqueezeFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/matmul/mat_mul_v3/docs/MatMulUnsqueezeSqueezeFusionPass.md)
 
 - [LayerNormSpecialTrainingFusionPass](LayerNormSpecialTrainingFusionPass.md)
 
@@ -181,7 +181,7 @@
 <!-- end id32 -->
 
 <!-- npu="950,A3,910b" id33 -->
-- [BatchMatMul2MulFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/matmul/batch_mat_mul_v3/docs/BatchMatMul2MulFusionPass_en.md)
+- [BatchMatMul2MulFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/matmul/batch_mat_mul_v3/docs/BatchMatMul2MulFusionPass.md)
 <!-- end id33 -->
 
 <!-- npu="950,A3,910b,910,310p,310b" id34 -->
@@ -225,7 +225,7 @@
 <!-- end id43 -->
 
 <!-- npu="950,A3,910b" id44 -->
-- [WeightQuantBatchMatmulV2TransposeFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/matmul/weight_quant_batch_matmul_v2/docs/WeightQuantBatchMatmulV2TransposeFusionPass_en.md)
+- [WeightQuantBatchMatmulV2TransposeFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/matmul/weight_quant_batch_matmul_v2/docs/WeightQuantBatchMatmulV2TransposeFusionPass.md)
 <!-- end id44 -->
 
 <!-- npu="A3,910b,310p" id45 -->
@@ -233,7 +233,7 @@
 <!-- end id45 -->
 
 <!-- npu="950,A3,910b" id46 -->
-- [QuantBatchMatmulV3TransposeFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/matmul/quant_batch_matmul_v3/docs/QuantBatchMatmulV3TransposeFusionPass_en.md)
+- [QuantBatchMatmulV3TransposeFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/matmul/quant_batch_matmul_v3/docs/QuantBatchMatmulV3TransposeFusionPass.md)
 <!-- end id46 -->
 
 <!-- npu="A3,910b" id47 -->
@@ -307,7 +307,7 @@
 <!-- end id62 -->
 
 <!-- npu="950,A3,910b,310b" id63 -->
-- [MatmulReshapeTransposeFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/matmul/mat_mul_v3/docs/MatmulReshapeTransposeFusionPass_en.md)
+- [MatmulReshapeTransposeFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/matmul/mat_mul_v3/docs/MatmulReshapeTransposeFusionPass.md)
 <!-- end id63 -->
 
 <!-- npu="950,A3,910b" id64 -->
@@ -439,7 +439,7 @@
 <!-- end id96 -->
 
 <!-- npu="950,A3,910b" id97 -->
-- [EinsumPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/matmul/batch_mat_mul_v3/docs/EinsumPass_en.md)
+- [EinsumPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/matmul/batch_mat_mul_v3/docs/EinsumPass.md)
 <!-- end id97 -->
 
 <!-- npu="950,A3,910b" id98 -->
@@ -447,7 +447,7 @@
 <!-- end id98 -->
 
 <!-- npu="950,910b,910,310p,310b" id99 -->
-- [AABiasaddConvFusion](https://gitcode.com/cann/ops-nn/blob/9.3.0/conv/conv2d/docs/AABiasaddConvFusion_en.md)
+- [AABiasaddConvFusion](https://gitcode.com/cann/ops-nn/blob/9.3.0/conv/conv2d/docs/AABiasaddConvFusion.md)
 <!-- end id99 -->
 
 <!-- npu="A3,910b,310p,310b" id100 -->
@@ -455,7 +455,7 @@
 <!-- end id100 -->
 
 <!-- npu="950,A3,910b" id101 -->
-- [MatMulReshapeBiasAddFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/matmul/mat_mul_v3/docs/MatMulReshapeBiasAddFusionPass_en.md)
+- [MatMulReshapeBiasAddFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/matmul/mat_mul_v3/docs/MatMulReshapeBiasAddFusionPass.md)
 <!-- end id101 -->
 
 <!-- npu="910b,910,310p,310b" id102 -->
@@ -469,7 +469,7 @@
 <!-- end id103 -->
 
 <!-- npu="950,A3,910b" id104 -->
-- [BatchMatMul2TransposeBatchMatMulFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/matmul/transpose_batch_mat_mul/docs/BatchMatMul2TransposeBatchMatMulFusionPass_en.md)
+- [BatchMatMul2TransposeBatchMatMulFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/matmul/transpose_batch_mat_mul/docs/BatchMatMul2TransposeBatchMatMulFusionPass.md)
 <!-- end id104 -->
 
 <!-- npu="950" id105 -->
@@ -477,15 +477,15 @@
 <!-- end id105 -->
 
 <!-- npu="950" id106 -->
-- [MatMulToMatmulV3FusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/matmul/mat_mul_v3/docs/MatMulToMatmulV3FusionPass_en.md)
+- [MatMulToMatmulV3FusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/matmul/mat_mul_v3/docs/MatMulToMatmulV3FusionPass.md)
 <!-- end id106 -->
 
 <!-- npu="950" id107 -->
-- [BatchMatMulTransposeFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/matmul/batch_mat_mul_v3/docs/BatchMatMulTransposeFusionPass_en.md)
+- [BatchMatMulTransposeFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/matmul/batch_mat_mul_v3/docs/BatchMatMulTransposeFusionPass.md)
 <!-- end id107 -->
 
 <!-- npu="950,A3,910b" id108 -->
-- [MatmulToGemmOpFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/matmul/mat_mul_v3/docs/MatmulToGemmOpFusionPass_en.md)
+- [MatmulToGemmOpFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/matmul/mat_mul_v3/docs/MatmulToGemmOpFusionPass.md)
 <!-- end id108 -->
 
 <!-- npu="950" id109 -->
@@ -505,75 +505,75 @@
 <!-- end id112 -->
 
 <!-- npu="950" id113 -->
-- [GatherToGatherV2FusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/index/gather_v2/docs/GatherToGatherV2FusionPass_en.md)
+- [GatherToGatherV2FusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/index/gather_v2/docs/GatherToGatherV2FusionPass.md)
 <!-- end id113 -->
 
 <!-- npu="950" id114 -->
-- [LayerNormRemoveBroadcastFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/norm/layer_norm/docs/LayerNormRemoveBroadcastFusionPass_en.md)
+- [LayerNormRemoveBroadcastFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/norm/layer_norm/docs/LayerNormRemoveBroadcastFusionPass.md)
 <!-- end id114 -->
 
 <!-- npu="950,A3,910b" id115 -->
-- [InplaceAddLayerNormFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/norm/inplace_add_layer_norm/docs/InplaceAddLayerNormFusionPass_en.md)
+- [InplaceAddLayerNormFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/norm/inplace_add_layer_norm/docs/InplaceAddLayerNormFusionPass.md)
 <!-- end id115 -->
 
 <!-- npu="950" id116 -->
-- [MaxPoolGradFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/pooling/max_pool_v3_grad/docs/MaxPoolGradFusionPass_en.md)
+- [MaxPoolGradFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/pooling/max_pool_v3_grad/docs/MaxPoolGradFusionPass.md)
 <!-- end id116 -->
 
 <!-- npu="950" id117 -->
-- [MatMulBiasAddOpenFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/matmul/mat_mul_v3/docs/MatMulBiasAddOpenFusionPass_en.md)
+- [MatMulBiasAddOpenFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/matmul/mat_mul_v3/docs/MatMulBiasAddOpenFusionPass.md)
 <!-- end id117 -->
 
 <!-- npu="950" id118 -->
-- [GemmToMatmulFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/matmul/mat_mul_v3/docs/GemmToMatmulFusionPass_en.md)
+- [GemmToMatmulFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/matmul/mat_mul_v3/docs/GemmToMatmulFusionPass.md)
 <!-- end id118 -->
 
 <!-- npu="950" id119 -->
-- [ZZMatMulTOQBMMV3FusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/matmul/quant_batch_matmul_v3/docs/ZZMatMulTOQBMMV3FusionPass_en.md)
+- [ZZMatMulTOQBMMV3FusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/matmul/quant_batch_matmul_v3/docs/ZZMatMulTOQBMMV3FusionPass.md)
 <!-- end id119 -->
 
 <!-- npu="950,A3,910b" id120 -->
-- [QuantBatchMatmulV4ToV3FusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/matmul/quant_batch_matmul_v4/docs/QuantBatchMatmulV4ToV3FusionPass_en.md)
+- [QuantBatchMatmulV4ToV3FusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/matmul/quant_batch_matmul_v4/docs/QuantBatchMatmulV4ToV3FusionPass.md)
 <!-- end id120 -->
 
 <!-- npu="950" id121 -->
-- [QuantBatchMatmulV4TransposeFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/matmul/quant_batch_matmul_v4/docs/QuantBatchMatmulV4TransposeFusionPass_en.md)
+- [QuantBatchMatmulV4TransposeFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/matmul/quant_batch_matmul_v4/docs/QuantBatchMatmulV4TransposeFusionPass.md)
 <!-- end id121 -->
 
 <!-- npu="950,910b" id122 -->
-- [AntiQuantMatMulFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/matmul/weight_quant_batch_matmul_v2/docs/AntiQuantMatMulFusionPass_en.md)
+- [AntiQuantMatMulFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/matmul/weight_quant_batch_matmul_v2/docs/AntiQuantMatMulFusionPass.md)
 <!-- end id122 -->
 
 <!-- npu="950" id123 -->
-- [BucketizeFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/index/bucketize_v2/docs/BucketizeFusionPass_en.md)
+- [BucketizeFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/index/bucketize_v2/docs/BucketizeFusionPass.md)
 <!-- end id123 -->
 
 <!-- npu="950,A3,910b,910,310p,310b" id124 -->
-- [PermuteFusionPass](https://gitcode.com/cann/ops-math/blob/9.3.0/conversion/transpose/docs/PermuteFusionPass_en.md)
+- [PermuteFusionPass](https://gitcode.com/cann/ops-math/blob/9.3.0/conversion/transpose/docs/PermuteFusionPass.md)
 <!-- end id124 -->
 
-- [Globalavgpoolpass](https://gitcode.com/cann/ops-math/blob/9.3.0/math/reduce_mean/docs/GlobalavgpoolFusionPass_en.md)
+- [Globalavgpoolpass](https://gitcode.com/cann/ops-math/blob/9.3.0/math/reduce_mean/docs/GlobalavgpoolFusionPass.md)
 
-- [ReduceMeanWithCastFusionPass](https://gitcode.com/cann/ops-math/blob/9.3.0/math/reduce_mean/docs/ReduceMeanWithCastFusionPass_en.md)
+- [ReduceMeanWithCastFusionPass](https://gitcode.com/cann/ops-math/blob/9.3.0/math/reduce_mean/docs/ReduceMeanWithCastFusionPass.md)
 
 <!-- npu="950" id125 -->
-- [ConcatToConcatDFusionPass](https://gitcode.com/cann/ops-math/blob/9.3.0/conversion/concat_d/docs/ConcatToConcatDFusionPass_en.md)
+- [ConcatToConcatDFusionPass](https://gitcode.com/cann/ops-math/blob/9.3.0/conversion/concat_d/docs/ConcatToConcatDFusionPass.md)
 
-- [Conv2DFixPipeToExtendConv2DFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/conv/extend_conv2d/docs/Conv2DFixPipeToExtendConv2DFusionPass_en.md)
+- [Conv2DFixPipeToExtendConv2DFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/conv/extend_conv2d/docs/Conv2DFixPipeToExtendConv2DFusionPass.md)
 
-- [Conv2dToConv2dV2FusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/conv/conv2d_v2/docs/Conv2dToConv2dV2FusionPass_en.md)
+- [Conv2dToConv2dV2FusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/conv/conv2d_v2/docs/Conv2dToConv2dV2FusionPass.md)
 <!-- end id125 -->
 
 <!-- npu="950,A3" id126 -->
-- [QuantUnsqueezeConv2DFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/conv/conv2d/docs/QuantUnsqueezeConv2DFusionPass_en.md)
+- [QuantUnsqueezeConv2DFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/conv/conv2d/docs/QuantUnsqueezeConv2DFusionPass.md)
 <!-- end id126 -->
 
 <!-- npu="950" id127 -->
-- [LayerNormONNXFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/norm/layer_norm/docs/LayerNormONNXFusionPass_en.md)
+- [LayerNormONNXFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/norm/layer_norm/docs/LayerNormONNXFusionPass.md)
 
-- [LayerNormONNXMULFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/norm/layer_norm/docs/LayerNormONNXMULFusionPass_en.md)
+- [LayerNormONNXMULFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/norm/layer_norm/docs/LayerNormONNXMULFusionPass.md)
 
-- [MaximumMinimumGradFusionPass](https://gitcode.com/cann/ops-math/blob/9.3.0/math/maximum_grad/docs/MaximumMinimumGradFusionPass_en.md)
+- [MaximumMinimumGradFusionPass](https://gitcode.com/cann/ops-math/blob/9.3.0/math/maximum_grad/docs/MaximumMinimumGradFusionPass.md)
 
 - [GeluV2ONNXFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/activation/gelu_v2/docs/GeluV2ONNXFusionPass.md)
 <!-- end id127 -->
@@ -590,4 +590,30 @@
 - [FixPipeAPrequantFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/common/docs/FixPipeAPrequantFusionPass.md)
 
 - [FixPipeAReluQuantFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/common/docs/FixPipeAReluQuantFusionPass.md)
+
+- [FixPipeAbilityProcessPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/common/docs/FixPipeAbilityProcessPass.md)
+
+- [Conv2DBackpropFilterToV3FusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/conv/conv2d_backprop_filter/docs/Conv2DBackpropFilterToV3FusionPass.md)
+
+- [Conv2DBackpropInputToV2FusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/conv/conv2d_backprop_input/docs/Conv2DBackpropInputToV2FusionPass.md)
+
+- [Conv2DTQuantProcessFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/conv/conv2d_transpose/docs/Conv2DTQuantProcessFusionPass.md)
+
+- [Conv2DTransposeFixpipeFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/conv/conv2d_transpose/docs/Conv2DTransposeFixpipeFusionPass.md)
+
+- [Conv2DTransposeToV2FusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/conv/conv2d_transpose/docs/Conv2DTransposeToV2FusionPass.md)
+
+- [Conv3DBackpropFilterToV2FusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/conv/conv3d_backprop_filter/docs/Conv3DBackpropFilterToV2FusionPass.md)
+
+- [Conv3DBackpropInputToV2FusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/conv/conv3d_backprop_input/docs/Conv3DBackpropInputToV2FusionPass.md)
+
+- [Conv3DTransposeToV2FusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/conv/conv3d_transpose/docs/Conv3DTransposeToV2FusionPass.md)
 <!-- end id130 -->
+
+<!-- npu="950,910b,910,310p,310b" id131 -->
+- [TfTagNoConstFoldingFusionPass](https://gitcode.com/cann/ops-nn/blob/9.3.0/common/docs/TfTagNoConstFoldingFusionPass.md)
+<!-- end id131 -->
+
+<!-- npu="950" id132 -->
+- [ConcatToConcatDPrepareFusionPass](https://gitcode.com/cann/ops-math/blob/9.3.0/conversion/concat_d/docs/ConcatToConcatDPrepareFusionPass.md)
+<!-- end id132 -->

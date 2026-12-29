@@ -1,6 +1,6 @@
 # AInplaceSubFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:41:49.378Z pushedAt=2026-11-16T06:27:04.198Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T11:59:59.771Z pushedAt=2026-12-23T13:42:55.352Z nl=2 -->
 
 ## Description
 

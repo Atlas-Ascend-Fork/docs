@@ -1,14 +1,14 @@
 # MatmulLayerNormReduceFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:48:13.187Z pushedAt=2026-11-16T06:27:04.365Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:06:44.632Z pushedAt=2026-12-23T13:42:55.505Z nl=2 -->
 
 ## Description
 
-Fuses the structure that meets the following patterns into the MatmulLayerNormReduce+LayerNormUpdate operator.
+Fuses the structure that meets the following patterns into the MatmulLayerNormReduce and LayerNormUpdate operators.
 
 ![](../figures/MatmulLayerNormReduceFusionPass_1.png)
 
-Or
+or
 
 ![](../figures/MatmulLayerNormReduceFusionPass_2.png)
 

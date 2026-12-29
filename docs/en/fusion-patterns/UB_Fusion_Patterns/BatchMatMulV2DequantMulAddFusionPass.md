@@ -1,6 +1,6 @@
 # BatchMatMulV2DequantMulAddFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:53:42.185Z pushedAt=2026-11-16T06:27:04.515Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:12:35.730Z pushedAt=2026-12-23T13:42:55.647Z nl=2 -->
 
 ## Description
 

@@ -1,6 +1,6 @@
 # TbeConvSigmoidMulQuantFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:56:33.145Z pushedAt=2026-11-16T06:27:04.598Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:15:56.321Z pushedAt=2026-12-23T13:42:55.723Z nl=2 -->
 
 ## Description
 
@@ -8,7 +8,7 @@ Fuses the Conv+Sigmoid+Mul+Quant operators into one operator.
 
 ![](../figures/TbeConvSigmoidMulQuantFusionPass_1.png)
 
-Or
+or
 
 ![](../figures/TbeConvSigmoidMulQuantFusionPass_2.png)
 

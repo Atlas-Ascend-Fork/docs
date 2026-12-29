@@ -1,6 +1,6 @@
 # GroupedMatmulTransFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:46:57.923Z pushedAt=2026-11-16T06:27:04.331Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:05:20.965Z pushedAt=2026-12-23T13:42:55.476Z nl=2 -->
 
 ## Description
 
@@ -37,7 +37,7 @@ Pattern 3: In pseudo-quantization use cases for Ascend 950PR&950DT products, rem
 
 ![](../figures/GroupedMatmulTransFusionPass_5.png)
 
-Pattern 4: In MX/GB quantization use cases of Ascend 950PR&950DT products, removes Transpose or TransposeD from the graph, and attaches the transpose information of x and weight to the operator attributes, as shown below.
+Pattern 4: In MX/GB quantization use cases on Ascend 950PR&950DT products, Transpose or TransposeD is removed from the graph, and the transpose information of x and weight is set as an operator attribute, as shown in the following figure:
 
 ![](../figures/GroupedMatmulTransFusionPass_6.png)
 

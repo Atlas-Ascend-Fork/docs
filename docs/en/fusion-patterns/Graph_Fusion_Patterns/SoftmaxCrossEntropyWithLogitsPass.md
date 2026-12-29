@@ -1,6 +1,6 @@
 # SoftmaxCrossEntropyWithLogitsPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:50:17.192Z pushedAt=2026-11-16T06:27:04.417Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:08:52.128Z pushedAt=2026-12-23T13:42:55.557Z nl=2 -->
 
 ## Description
 

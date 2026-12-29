@@ -1,6 +1,6 @@
 # ConvCastFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:44:29.627Z pushedAt=2026-11-16T06:27:04.273Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:02:51.347Z pushedAt=2026-12-23T13:42:55.420Z nl=2 -->
 
 ## Description
 
@@ -12,7 +12,7 @@ After:
 
 ![](../figures/ConvCastFusionPass_2.png)
 
-Or
+or
 
 ![](../figures/ConvCastFusionPass_3.png)
 

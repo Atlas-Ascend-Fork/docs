@@ -1,6 +1,6 @@
 # TransdataTransposeTransdataBatchMatMulv2FusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:51:57.205Z pushedAt=2026-11-16T06:27:04.462Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:10:24.864Z pushedAt=2026-12-23T13:42:55.597Z nl=2 -->
 
 ## Description
 

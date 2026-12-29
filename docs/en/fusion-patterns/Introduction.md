@@ -1,6 +1,6 @@
-# Overview
+# Introduction
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:58:10.082Z pushedAt=2026-11-16T06:27:04.645Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:18:02.291Z pushedAt=2026-12-23T13:42:55.770Z nl=2 -->
 
 ## Overview
 
@@ -20,7 +20,7 @@ Graph fusion refers to the process of modifying a graph according to the fusion 
 - Saves the compute time by reducing the mathematical computation workload of operators. For example, Conv and BiasAdd can be fused into one operator, so that accumulation is directly completed in the L0C Buffer to spare the Add computation workload.
 - Accelerates post-fusion computation by utilizing hardware instructions. In the preceding example, graph fusion is performed to move the accumulation workload of "Conv+BiasAdd" structure to the L0C Buffer, thereby accelerating the computation process by utilizing the accumulation capability of L0C Buffer.
 
-Both graph fusion and fusion after split are supported.
+Graph fusion and fusion after split are both supported.
 
 - Graph fusion: Mathematical fusion is performed on operators in a graph to fuse operators into one or more operators, which is hardware irrelevant.
 
@@ -164,7 +164,7 @@ After a model is executed, you can check the execution order of fusion patterns 
 
     **cat \* |grep "Run buffer fusion pass successfully, pass name"**
 
-    An example of the command output is shown below. The fusion pattern order printed in the log is the actual execution order. Check the `fusion_result.json` file to see whether the fusion patterns have taken effect.
+    An example of the output is shown below. The order of fusion rules printed in the log is their actual execution order. Check fusion\_result.json to see whether the fusion rules have taken effect.
 
     ```text
     [INFO] FE(2018559,tc_ge_irrun_static_ifa_0003.bin):2025-06-09-09:55:36.632.602 [buffer_fusion.cc:135]2018968 RunRegisterBufferFusionPass:"Run buffer fusion pass successfully, pass name:TbeAippConvReluMaxpoolingFusion."

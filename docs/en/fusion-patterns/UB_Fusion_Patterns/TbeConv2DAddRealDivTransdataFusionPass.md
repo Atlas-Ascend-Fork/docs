@@ -1,6 +1,6 @@
 # TbeConv2DAddRealDivTransdataFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:55:39.431Z pushedAt=2026-11-16T06:27:04.569Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:15:11.435Z pushedAt=2026-12-23T13:42:55.706Z nl=2 -->
 
 ## Description
 
@@ -18,7 +18,7 @@ Performs UB fusion on the Conv2D, elemwise/broadcast, and transdata nodes. The `
 - When the second input of the RealDiv node meets the following three conditions, the operator is converted into a MUL operator and is not fused.
 
     - The type is Const/Constant.
-    - float32 data type.
+    - The data type is float32.
     - The value is less than -1e-6 or greater than 1e-6.
 
     In the ONNX model, the Div nodes in the graph are converted into RealDiv nodes. If the preceding conditions are met, the nodes are not fused.

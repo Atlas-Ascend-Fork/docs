@@ -1,6 +1,6 @@
 # ReluFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:49:34.568Z pushedAt=2026-11-16T06:27:04.399Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:08:06.127Z pushedAt=2026-12-23T13:42:55.541Z nl=2 -->
 
 ## Description
 
@@ -32,7 +32,7 @@ Atlas inference products
 
 <!-- npu="910" id5 -->
 Atlas training products
-<!-- end id5 -->Atlas training products
+<!-- end id5 -->
 
 <!-- npu="910b" id1 -->
 Atlas A2 products

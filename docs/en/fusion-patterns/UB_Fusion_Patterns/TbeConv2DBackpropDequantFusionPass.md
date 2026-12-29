@@ -1,6 +1,6 @@
 # TbeConv2DBackpropDequantFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:55:23.974Z pushedAt=2026-11-16T06:27:04.562Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:14:40.093Z pushedAt=2026-12-23T13:42:55.692Z nl=2 -->
 
 ## Description
 

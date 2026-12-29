@@ -1,6 +1,6 @@
 # AddRmsNormFusionGraphPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:41:27.238Z pushedAt=2026-11-16T06:27:04.188Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T11:59:33.076Z pushedAt=2026-12-23T13:42:55.338Z nl=2 -->
 
 ## Description
 

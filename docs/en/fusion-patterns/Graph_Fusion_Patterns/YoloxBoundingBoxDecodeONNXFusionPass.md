@@ -1,6 +1,6 @@
 # YoloxBoundingBoxDecodeONNXFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:52:34.425Z pushedAt=2026-11-16T06:27:04.480Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:11:09.953Z pushedAt=2026-12-23T13:42:55.616Z nl=2 -->
 
 ## Description
 

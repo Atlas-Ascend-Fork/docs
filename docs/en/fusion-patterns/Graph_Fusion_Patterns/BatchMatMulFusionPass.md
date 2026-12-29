@@ -1,6 +1,6 @@
 # BatchMatMulFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:43:00.664Z pushedAt=2026-11-16T06:27:04.227Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:00:59.303Z pushedAt=2026-12-23T13:42:55.376Z nl=2 -->
 
 ## Description
 

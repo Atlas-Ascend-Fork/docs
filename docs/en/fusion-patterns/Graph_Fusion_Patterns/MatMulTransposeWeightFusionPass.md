@@ -1,6 +1,6 @@
 # MatMulTransposeWeightFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:48:28.995Z pushedAt=2026-11-16T06:27:04.372Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:07:01.157Z pushedAt=2026-12-23T13:42:55.513Z nl=2 -->
 
 ## Description
 

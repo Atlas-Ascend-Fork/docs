@@ -1,6 +1,6 @@
 # TensorScatterUpdateFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:51:22.227Z pushedAt=2026-11-16T06:27:04.447Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:10:01.456Z pushedAt=2026-12-23T13:42:55.588Z nl=2 -->
 
 ## Description
 

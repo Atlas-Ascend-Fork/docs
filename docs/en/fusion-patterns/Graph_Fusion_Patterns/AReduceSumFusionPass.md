@@ -1,6 +1,6 @@
 # AReduceSumFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:42:16.045Z pushedAt=2026-11-16T06:27:04.208Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:00:15.155Z pushedAt=2026-12-23T13:42:55.357Z nl=2 -->
 
 ## Description
 

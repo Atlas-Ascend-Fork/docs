@@ -1,6 +1,6 @@
 # TbeConvDequantVaddReluQuantFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:56:09.862Z pushedAt=2026-11-16T06:27:04.585Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:15:34.642Z pushedAt=2026-12-23T13:42:55.716Z nl=2 -->
 
 ## Description
 
@@ -8,27 +8,27 @@ Fuses the operators into one conv2d fusion operator in the following seven patte
 
 ![](../figures/TbeConvDequantVaddReluQuantFusionPass_1.png)
 
-Or
+or
 
 ![](../figures/TbeConvDequantVaddReluQuantFusionPass_2.png)
 
-Or
+or
 
 ![](../figures/TbeConvDequantVaddReluQuantFusionPass_3.png)
 
-Or
+or
 
 ![](../figures/TbeConvDequantVaddReluQuantFusionPass_4.png)
 
-Or
+or
 
 ![](../figures/TbeConvDequantVaddReluQuantFusionPass_5.png)
 
-Or
+or
 
 ![](../figures/TbeConvDequantVaddReluQuantFusionPass_6.png)
 
-Or
+or
 
 ![](../figures/TbeConvDequantVaddReluQuantFusionPass_7.png)
 

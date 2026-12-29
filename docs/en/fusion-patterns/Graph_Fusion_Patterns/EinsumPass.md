@@ -1,6 +1,6 @@
 # EinsumPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:45:58.858Z pushedAt=2026-11-16T06:27:04.306Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:04:30.573Z pushedAt=2026-12-23T13:42:55.456Z nl=2 -->
 
 ## Description
 
@@ -226,7 +226,7 @@ Constructs a computational graph based on the expression of the Einsum operator.
         ![](../figures/EinsumPass_53.png)
 
     2. Dual-input:
-        1. Use case 1
+        1. Scenario 1
 
             ![](../figures/EinsumPass_54.png)
 

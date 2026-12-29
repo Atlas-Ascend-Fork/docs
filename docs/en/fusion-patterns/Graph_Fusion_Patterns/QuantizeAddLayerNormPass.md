@@ -1,6 +1,6 @@
 # QuantizeAddLayerNormPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:49:30.419Z pushedAt=2026-11-16T06:27:04.396Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:08:01.131Z pushedAt=2026-12-23T13:42:55.539Z nl=2 -->
 
 ## Description
 

@@ -1,6 +1,6 @@
 # PSROIPoolingFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:49:11.411Z pushedAt=2026-11-16T06:27:04.388Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:07:43.522Z pushedAt=2026-12-23T13:42:55.532Z nl=2 -->
 
 ## Description
 
@@ -12,7 +12,7 @@ After:
 
 ![](../figures/PSROIPoolingFusionPass_2.png)
 
-Or
+or
 
 ![](../figures/PSROIPoolingFusionPass_3.png)
 

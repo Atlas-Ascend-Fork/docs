@@ -1,6 +1,6 @@
 # Conv3DbpInputBiasAddFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:44:24.738Z pushedAt=2026-11-16T06:27:04.267Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:02:29.080Z pushedAt=2026-12-23T13:42:55.412Z nl=2 -->
 
 ## Description
 
@@ -10,4 +10,4 @@ Fuses the Conv3DBackpropInput+BiasAdd operators into the Conv3DTransposeD operat
 
 ## Constraints
 
-The output format of the Conv3DTransposeD operator is FLOAT16.
+The output data type of the Conv3DTransposeD operator is FLOAT16.

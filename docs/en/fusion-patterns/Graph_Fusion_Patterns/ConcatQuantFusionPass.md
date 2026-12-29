@@ -1,6 +1,6 @@
 # ConcatQuantFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:43:43.782Z pushedAt=2026-11-16T06:27:04.247Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:01:45.029Z pushedAt=2026-12-23T13:42:55.395Z nl=2 -->
 
 ## Description
 
@@ -12,7 +12,7 @@ After:
 
 ![](../figures/ConcatQuantFusionPass_2.png)
 
-Or
+or
 
 ![](../figures/ConcatQuantFusionPass_3.png)
 
@@ -20,7 +20,7 @@ After:
 
 ![](../figures/ConcatQuantFusionPass_4.png)
 
-Or
+or
 
 ![](../figures/ConcatQuantFusionPass_5.png)
 

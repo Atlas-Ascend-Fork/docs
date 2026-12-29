@@ -1,6 +1,6 @@
 # TbeFullyconnectionElemwiseDequantFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:57:33.240Z pushedAt=2026-11-16T06:27:04.626Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:17:06.621Z pushedAt=2026-12-23T13:42:55.754Z nl=2 -->
 
 ## Description
 
@@ -10,19 +10,19 @@ The dotted boxes in the fifth pattern indicate that these nodes may not be match
 
 ![](../figures/TbeFullyconnectionElemwiseDequantFusionPass_1.png)
 
-Or
+or
 
 ![](../figures/TbeFullyconnectionElemwiseDequantFusionPass_2.png)
 
-Or
+or
 
 ![](../figures/TbeFullyconnectionElemwiseDequantFusionPass_3.png)
 
-Or
+or
 
 ![](../figures/TbeFullyconnectionElemwiseDequantFusionPass_4.png)
 
-Or
+or
 
 ![](../figures/TbeFullyconnectionElemwiseDequantFusionPass_5.png)
 

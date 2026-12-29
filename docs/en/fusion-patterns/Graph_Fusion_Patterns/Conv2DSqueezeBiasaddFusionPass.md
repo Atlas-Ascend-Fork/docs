@@ -1,6 +1,6 @@
 # Conv2DSqueezeBiasaddFusionPass
 
-<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-11-06T09:44:08.257Z pushedAt=2026-11-16T06:27:04.264Z nl=2 -->
+<!-- md-trans-meta sourceCommit=unknown translatedAt=2026-12-16T12:02:13.994Z pushedAt=2026-12-23T13:42:55.429Z nl=2 -->
 
 ## Description
 
