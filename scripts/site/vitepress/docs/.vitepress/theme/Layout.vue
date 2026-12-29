@@ -4,7 +4,7 @@ import { useData, onContentUpdated, withBase } from 'vitepress'
 import { onMounted, computed, watch, nextTick } from 'vue'
 import HomeDocCatalog from './HomeDocCatalog.vue'
 import { initBreadcrumb } from './breadcrumb.mjs'
-import { initSidebarSearch } from './sidebar-search.mjs'
+import { initNavBar, updateNavBar } from './nav-bar.mjs'
 import { renderMermaidDiagrams } from './mermaid.mjs'
 import { setupImageZoom } from './image-zoom.mjs'
 import { setupSidebarResize, refreshSidebarResize } from './sidebar-resize.mjs'
@@ -46,6 +46,8 @@ function scrollSidebarToCurrent() {
 }
 
 function updatePageEnhancements() {
+  // 顶部导航：标记当前分类（首页 / 内页栏目样式不同，需在页面切换后重新测量折叠）
+  updateNavBar(page.value.relativePath)
   updateSearchScope()
   openContentLinksInNewTab()
   // 路由切换后重查侧边栏是否存在，控制拖拽手柄显隐
@@ -91,10 +93,10 @@ function openContentLinksInNewTab() {
 }
 
 onMounted(() => {
+  // 顶部导航栏增强（栏目图标 / 当前分类标记 / 溢出折叠 / 首页滚动转白底）
+  initNavBar()
   // 正文上方面包屑（🏠 + CANN开源文档 + 导航/侧边栏激活链）
   initBreadcrumb()
-  // 侧边栏顶部搜索框（导航栏搜索按钮改为内页侧边栏搜索）
-  initSidebarSearch()
   // 侧边栏宽度拖拽调节（创建手柄 + 恢复上次宽度）
   setupSidebarResize()
   updatePageEnhancements()

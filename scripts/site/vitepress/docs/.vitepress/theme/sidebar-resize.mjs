@@ -72,13 +72,13 @@ function setCollapsed(state, withAnim) {
   }
 }
 
-/** 展开态下分隔条（侧边栏右缘）的 X 坐标：侧栏固定左侧、宽度 = page-pad + sidebar-width */
+/** 展开态下分隔条（侧边栏右缘）的 X 坐标：侧栏固定于视口左侧，右缘 X = 侧栏自身宽度
+ *  （含左侧页边距；该边距为随视口连续取值的 clamp 表达式，无法直接解析为数值。
+ *  收起态下侧栏仅整体平移、宽度不变，仍可直接量取） */
 function expandedDividerX() {
-  const pad = parseFloat(
-    getComputedStyle(document.documentElement).getPropertyValue('--cann-page-pad')
-  ) || 0
-  const w = currentWidth() || DEFAULT
-  return pad + w
+  const sidebar = document.querySelector('.VPSidebar')
+  if (sidebar) return sidebar.getBoundingClientRect().width
+  return currentWidth() || DEFAULT
 }
 
 function restoreWidth() {
@@ -92,10 +92,18 @@ function restoreWidth() {
   }
 }
 
+/** 当前目录区宽度（--vp-sidebar-width 的实际生效值）。默认值为随视口变化的栅格表达式，
+ *  无法直接解析为数值，故按侧栏实际几何量取：整体宽度 − 左侧留白 − 右边框。 */
 function currentWidth() {
-  return parseFloat(
-    getComputedStyle(document.documentElement).getPropertyValue('--vp-sidebar-width')
-  )
+  const sidebar = document.querySelector('.VPSidebar')
+  if (sidebar) {
+    const cs = getComputedStyle(sidebar)
+    const w = sidebar.getBoundingClientRect().width
+      - (parseFloat(cs.paddingLeft) || 0)
+      - (parseFloat(cs.borderRightWidth) || 0)
+    if (Number.isFinite(w) && w > 0) return w
+  }
+  return DEFAULT
 }
 
 /** 当前可用的最大宽度：固定上限基础上，再按视口宽度收紧，避免挤压正文到不可用 */

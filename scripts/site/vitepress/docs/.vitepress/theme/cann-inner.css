@@ -1,5 +1,5 @@
 /* ============================================================
- * 文档中心主题样式（由 custom.css 与 cann-inner.css 合并而来）
+ * 文档中心主题样式
  * 前半部分：主题变量 / 首页 / 正文辅助 / 图片放大 / 侧栏交互 / 首页 Bento 布局；
  * 后半部分：内页三栏布局、侧栏与正文排版。
  * ============================================================ */
@@ -12,7 +12,6 @@
   background: var(--vp-c-bg);
 }
 
-/* 首页：内容顶部不留白，hero 铺满到顶，固定导航透明叠于其上（露出有色底纹） */
 .VPContent.is-home {
   padding-top: 0 !important;
 }
@@ -431,7 +430,7 @@ html {
   position: fixed;
   top: 0;
   bottom: 0;
-  left: calc(var(--cann-page-pad, 32px) + var(--vp-sidebar-width, 256px));
+  left: var(--doc-divider, 256px);
   width: 12px;
   transform: translateX(-6px);
   cursor: col-resize;
@@ -481,7 +480,7 @@ body.vp-sidebar-resizing {
   position: fixed;
   top: 50%;
   /* left 由 JS 按 .VPSidebar 实际右缘动态写入（宽屏下侧边栏居中，右缘不等于 --vp-sidebar-width） */
-  left: calc(var(--cann-page-pad, 32px) + var(--vp-sidebar-width, 256px));
+  left: var(--doc-divider, 256px);
   transform: translate(-50%, -50%);
   width: 16px;
   height: 46px;
@@ -524,18 +523,18 @@ body.vp-sidebar-resizing .vp-sidebar-collapse-tab {
   display: none;
 }
 
-/* 收起态：侧边栏滑出左侧，正文占满全宽，按钮移到视口左缘 */
+/* 收起态：侧边栏滑出左侧，正文占满画布全宽，按钮移到画布左缘（超宽视口下随画布居中偏移） */
 html.vp-sidebar-collapsed .VPSidebar {
   transform: translateX(-100%);
 }
 html.vp-sidebar-collapsed .VPContent.has-sidebar {
-  padding-left: 0 !important;
+  padding-left: var(--doc-canvas-shift, 0px) !important;
 }
 html.vp-sidebar-collapsed .vp-sidebar-resize-handle {
   display: none;
 }
 html.vp-sidebar-collapsed .vp-sidebar-collapse-tab {
-  left: 11px;
+  left: calc(11px + var(--doc-canvas-shift, 0px));
 }
 
 /* 收起/展开切换动画（拖拽时不加 transition 避免卡顿） */
@@ -875,9 +874,11 @@ html.vp-sidebar-animating .VPContent {
   --vp-code-font-size: 13px;
 }
 
-/* 侧栏顶栏底色（curtain）使用浅紫底色 */
-.VPSidebar {
-  --vp-sidebar-bg-color: #eeeeff;
+/* 桌面端隐藏侧栏顶帘 */
+@media (min-width: 960px) {
+  .VPSidebar .curtain {
+    display: none;
+  }
 }
 
 /* 侧栏宽度（全局变量，仅影响有侧栏的页面） */
@@ -885,70 +886,67 @@ html.vp-sidebar-animating .VPContent {
   --vp-sidebar-width: 256px;
 }
 
-/* ── 2. 三栏布局（侧栏 / 正文 / TOC 随屏幕变化） ── */
+/* ── 2. 三栏布局（侧栏 / 正文 / TOC 随屏幕变化） */
 :root {
   --cann-page-pad: 32px;
   --cann-content-max: 688px;
+  --cann-content-max-wide: 1190px;
   --cann-aside-width: 224px;
-  --cann-sb-offset: 32px;
 }
-@media (min-width: 960px) and (max-width: 1279px) {
+@media (min-width: 960px) {
   :root {
-    --cann-page-pad: 20px;
-    --cann-content-max: 650px;
-    --cann-sb-offset: 20px;
+    /* 左侧导航：画布取 min(视口宽, 1920px)，目录区宽度为画布按 12 / 24 栏拆分后的 3 / 5 / 4 栏（扣除栏间距）；
+       --doc-divider 为侧栏整体宽度（左侧留白 + 目录区 + 1px 右边框），--doc-tree-pad 为目录区右侧留白 */
+    --doc-grid: min(100vw, 1920px);
+    /* 视口宽于 1920px 画布（如浏览器缩小时）：画布整体居中，左右各外扩 (100vw - 1920px) / 2；
+       ≤1920px 时为 0，不影响现有布局 */
+    --doc-canvas-shift: max(0px, calc(50vw - 960px));
+    --doc-unit: calc((var(--doc-grid) - 64px + 16px) / 12);
+    --doc-auto: calc(3 * var(--doc-unit) - 16px);
+    --doc-edge: 32px;
+    --doc-tree-pad: 8px;
+    --vp-sidebar-width: var(--doc-auto);
+    --doc-divider: calc(var(--doc-edge) + var(--vp-sidebar-width) + 1px);
+    /* 页边距：20px（≤1120）→ 40px（1440）→ 60px（≥1760），顶栏留白随之同步 */
+    --cann-page-pad: clamp(20px, calc(6.25vw - 50px), 60px);
+    /* 右侧目录宽度：180px（≤1280）→ 224px（≈1586）→ 272px（≥1920） */
+    --cann-aside-width: clamp(180px, calc(14.375vw - 4px), 272px);
   }
 }
-@media (min-width: 1280px) and (max-width: 1439px) {
+@media (min-width: 1201px) {
   :root {
-    --cann-page-pad: 40px;
-    --cann-content-max: 700px;
-    --cann-aside-width: 180px;
-    --cann-sb-offset: 40px;
+    --doc-edge: 48px;
+    --doc-tree-pad: 12px;
+    --doc-unit: calc((var(--doc-grid) - 80px + 24px) / 24);
+    --doc-auto: calc(5 * var(--doc-unit) - 24px);
   }
 }
-@media (min-width: 1440px) and (max-width: 1759px) {
+@media (min-width: 1441px) {
   :root {
-    --cann-page-pad: 40px;
-    --cann-content-max: 820px;
-    --cann-aside-width: 224px;
-    --cann-sb-offset: 40px;
+    --doc-unit: calc((var(--doc-grid) - 128px + 32px) / 24);
+    --doc-auto: calc(4 * var(--doc-unit) - 32px);
   }
 }
-@media (min-width: 1760px) {
+@media (min-width: 1681px) {
   :root {
-    --cann-page-pad: 60px;
-    --cann-content-max: 1100px;
-    --cann-aside-width: 272px;
-    --cann-sb-offset: 60px;
+    /* 左侧留白叠加画布居中偏移：超宽视口下侧栏随 1920px 画布整体居中 */
+    --doc-edge: calc(64px + var(--doc-canvas-shift));
+    --doc-tree-pad: 16px;
   }
 }
 
 @media (min-width: 960px) {
-  /* 页面整体：左右留白 + 固定侧栏，取消 VitePress ≥1440 的居中偏移 */
+  /* 页面整体：左侧留白 + 固定侧栏，取消 VitePress ≥1440 的居中偏移；
+     超宽视口（>1920px）下右侧留白同步叠加画布居中偏移，使侧栏 / 正文 / 右侧目录随画布整体居中
+     （100% - 100vw 为滚动条宽度补偿：100vw 含滚动条而百分比参照的容器宽度不含） */
   .VPContent.has-sidebar {
-    padding-left: calc(var(--cann-page-pad) + var(--vp-sidebar-width)) !important;
-    padding-right: var(--cann-page-pad) !important;
+    padding-left: var(--doc-divider) !important;
+    padding-right: calc(var(--cann-page-pad) + var(--doc-canvas-shift) + 100% - 100vw) !important;
   }
   .VPSidebar {
-    width: calc(var(--cann-page-pad) + var(--vp-sidebar-width)) !important;
-    padding-left: var(--cann-page-pad) !important;
-    padding-right: 7px !important;
-  }
-  .VPNavBar.has-sidebar .container {
-    max-width: none !important;
-  }
-  .VPNavBar.has-sidebar .VPNavBarTitle .title,
-  .VPNavBarTitle .title {
-    padding-left: 0 !important;
-    width: auto !important;
-  }
-  .VPNavBar.has-sidebar .content {
-    padding-left: var(--cann-page-pad) !important;
-    padding-right: var(--cann-page-pad) !important;
-  }
-  .VPNavBar.has-sidebar .divider {
-    padding-left: 0 !important;
+    width: var(--doc-divider) !important;
+    padding-left: var(--doc-edge) !important;
+    padding-right: var(--doc-tree-pad) !important;
   }
 
   /* 正文 + 右侧 TOC */
@@ -959,9 +957,11 @@ html.vp-sidebar-animating .VPContent {
   .VPDoc .container {
     justify-content: flex-start !important;
   }
+  /* 960–1279（右侧目录未显示）：正文最宽 688px，紧随侧栏左对齐，右侧留白即 ≥1280 时目录所在区域，
+     跨过 1280px 时正文位置与宽度基本不变 */
   .VPDoc.has-aside .content-container {
     max-width: var(--cann-content-max) !important;
-    margin: 0 auto !important;
+    margin: 0 !important;
   }
   /* 无右侧目录（非 has-aside）时正文宽度使用默认 688px */
   .VPDoc:not(.has-aside) .content-container {
@@ -973,6 +973,14 @@ html.vp-sidebar-animating .VPContent {
   .VPDoc .aside-container,
   .VPDoc .aside-curtain {
     width: var(--cann-aside-width) !important;
+  }
+}
+
+/* ≥1280（右侧目录显示）：正文占满侧栏与目录之间的可用宽度（随视口连续变化），仅设上限防止超宽屏下行长过长 */
+@media (min-width: 1280px) {
+  .VPDoc.has-aside .content-container {
+    max-width: var(--cann-content-max-wide) !important;
+    margin: 0 auto !important;
   }
 }
 
@@ -1862,114 +1870,445 @@ html.vp-sidebar-animating .VPContent {
   line-height: 1;
 }
 
-/* ============================================================
- * 顶部导航 / 侧边栏搜索：
- * - 导航栏左上角显示 Ascend wordmark Logo，隐藏文字标题
- * - 导航栏搜索按钮隐藏，内页改为侧边栏顶部搜索框（与面包屑大致齐平）
- * ============================================================ */
-
-/* 顶部导航栏背景铺满整行：VitePress 默认在 has-sidebar 页面仅 .content-body 带白色底，
-   标题区左侧（page-pad 宽）为透明，透出侧边栏 curtain 的浅色底形成未占满的色条，
-   这里给 .VPNavBar 补一整条背景，使导航栏从左到右占满整页（首页保持透明叠于 hero 上）。 */
-.VPNavBar:not(.home) {
-  background-color: var(--vp-c-bg) !important;
+:root {
+  --vp-nav-height: 48px;
+  --nav-name-size: 18px;
+  --nav-icon-size: 16px;
+  --nav-icon-gap: 6px;
+  --nav-search-width: 160px;
+  --nav-search-icon: 34px;
+  --cann-nav-ink: #3b3e55;
+  --cann-nav-ink-strong: #252b3a;
 }
 
-/* 首页：导航透明叠于 hero 上，去掉下边框/阴影与分隔白条，露出 hero 的有色底纹 */
+@media (min-width: 1920px) {
+  :root {
+    --vp-nav-height: 64px;
+    --nav-name-size: 20px;
+    --nav-icon-size: 18px;
+    --nav-icon-gap: 8px;
+  }
+}
+
+/* ── 骨架：Logo 区回到文档流，菜单紧随其后，整行左右留白 ── */
+.VPNav .VPNavBar {
+  background-color: #ffffff !important;
+  transition: none;
+}
+.VPNav .VPNavBar > .wrapper {
+  padding: 0 var(--cann-page-pad) !important;
+}
+.VPNav .VPNavBar .wrapper > .container {
+  max-width: none;
+}
+.VPNav .VPNavBar .container > .title {
+  position: static !important;
+  z-index: auto;
+  padding: 0 !important;
+  width: auto !important;
+  height: var(--vp-nav-height);
+  background-color: transparent;
+}
+.VPNav .VPNavBar .container > .content {
+  padding: 0 !important;
+}
+.VPNav .VPNavBar .content-body {
+  justify-content: flex-start;
+  background-color: transparent !important;
+}
+.VPNav .VPNavBar .divider {
+  display: none;
+}
+
+/* 首页顶栏透明叠于 hero 上（移动端抽屉打开时为白底）；滚动后转白底。内页白底 + 底部 1px 分隔线 */
 .VPNavBar.home {
-  background: transparent !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  border-bottom: none !important;
-  box-shadow: none !important;
 }
-.VPNavBar.home .divider {
-  display: none !important;
+html:not(.cann-nav-scrolled) .VPNavBar.home:not(.screen-open) {
+  background-color: transparent !important;
+}
+.VPNavBar.home:not(.screen-open) {
+  border-bottom: none !important;
 }
 .VPNav:has(.VPNavBar.home) {
   border-bottom: none !important;
   box-shadow: none !important;
 }
+.VPNavBar:not(.home),
+html.cann-nav-scrolled .VPNavBar.home {
+  box-shadow: 0 1px 0 #e0e3ea;
+}
 
-/* 导航栏左上角：CANN Logo（CANNlogo.png），隐藏文字标题 */
+/* ── 左侧：CANN Logo + 竖分隔线 + 字标 ── */
+.VPNavBar .VPNavBarTitle a.title {
+  display: flex;
+  align-items: center;
+  color: #000;
+  font: 550 var(--nav-name-size)/28px var(--vp-font-family-base);
+  letter-spacing: normal;
+  border: none;
+}
+.VPNavBar .VPNavBarTitle .logo {
+  width: 54px;
+  height: auto;
+  margin: 0 2px;
+}
 .VPNavBarTitle .title > span {
-  display: none !important;
-}
-.VPNavBarTitle .logo {
-  height: 34px !important;
-  width: auto !important;
-  margin-right: 0 !important;
-}
-
-/* 标题区（左侧 Logo 区域）去掉自带的下边线：VitePress 会给 has-sidebar 的 .title 加一条
-   1px 分隔线（仅覆盖标题区宽度），会与导航栏底部整行分隔线在左侧区域叠成 2px 粗线。 */
-.VPNavBarTitle.has-sidebar .title {
-  border-bottom-color: transparent !important;
-}
-
-/* 桌面端隐藏导航栏搜索按钮（内页改由侧边栏顶部搜索框入口打开；移动端保留原入口）
-   .VPNavBarSearch 已被 config.mjs 的别名替换为 theme/pagefind/Search.vue（根类 .blog-search），
-   故此处一并隐藏 .blog-search，仅保留左上角 Ascend 图标。 */
-@media (min-width: 960px) {
-  .VPNavBarSearch {
-    display: none !important;
-  }
-  .blog-search {
-    display: none !important;
-  }
-}
-
-/* 侧边栏顶部搜索框 — fixed 挂到 body，贴在侧边栏顶部，与内容页面包屑大致齐平 */
-#cann-sidebar-search {
-  position: fixed;
-  top: calc(var(--vp-nav-height, 64px) + 12px);
-  left: var(--cann-sb-offset);
-  width: calc(var(--vp-sidebar-width, 256px) - 64px);
-  z-index: 40;
-  box-sizing: border-box;
-  display: flex;
+  display: inline-flex;
   align-items: center;
 }
+.VPNavBarTitle .title > span::before {
+  content: "";
+  width: 1px;
+  height: 16px;
+  margin: 0 16px 0 14px;
+  background: rgb(0 0 0 / 10%);
+}
 
-#cann-sidebar-search > div {
+/* ── 菜单：自字标右侧 48px 起左对齐；栏目间距随视口在 14~30px 间取值 ── */
+@media (min-width: 1140px) {
+  .VPNav .VPNavBar .container > .title {
+    margin-inline-end: 48px;
+  }
+  .VPNav .VPNavBarMenu {
+    position: relative;
+    gap: clamp(14px, 6vw - 54px, 30px);
+  }
+}
+.VPNav .VPNavBarMenu > [data-nav],
+.VPNav .VPNavBarMenu > .cann-nav-more {
   display: flex;
   align-items: center;
-  gap: 8px;
-  width: 100%;
-  padding: 3px 14px;
-  background: #ffffff;
-  border: 1px solid rgba(0, 0, 0, .14);
-  border-radius: 20px;
+  flex: none;
+  white-space: nowrap;
+}
+
+/* 栏目（首页为链接、分类为下拉分组）与「更多」按钮：图标在文字左侧 */
+.VPNav :is(.VPNavBarMenu, .VPNavScreenMenu) :is(a[data-nav], [data-nav] > .button),
+.VPNav .cann-nav-more {
+  display: flex;
+  align-items: center;
+  font: 600 14px/22px var(--vp-font-family-base);
+  letter-spacing: normal;
+  color: var(--cann-nav-ink);
+  border-radius: 0;
+}
+.VPNav :is(a[data-nav], [data-nav] > .button)::before {
+  content: "";
+  flex: none;
+  width: var(--nav-icon-size);
+  height: var(--nav-icon-size);
+  margin-right: var(--nav-icon-gap);
+  background: var(--nav-icon, url('./assets/navigation/reference.svg')) center / contain no-repeat;
+}
+.VPNav a[data-nav]:is(:hover, :focus-visible, [aria-current])::before,
+.VPNav [data-nav] > .button:is(:hover, :focus-visible, [aria-expanded="true"])::before,
+.VPNav [data-nav][aria-current] > .button::before {
+  background-image: var(--nav-active, url('./assets/navigation/reference-active.svg'));
+}
+.VPNav [data-nav="home"] { --nav-icon: url('./assets/navigation/home.svg'); --nav-active: url('./assets/navigation/home-active.svg'); }
+.VPNav [data-nav="ops"] { --nav-icon: url('./assets/navigation/ops.svg'); --nav-active: url('./assets/navigation/ops-active.svg'); }
+.VPNav [data-nav="comm"] { --nav-icon: url('./assets/navigation/comm.svg'); --nav-active: url('./assets/navigation/comm-active.svg'); }
+.VPNav [data-nav="graph"] { --nav-icon: url('./assets/navigation/graph.svg'); --nav-active: url('./assets/navigation/graph-active.svg'); }
+.VPNav [data-nav="programming"] { --nav-icon: url('./assets/navigation/programming.svg'); --nav-active: url('./assets/navigation/programming-active.svg'); }
+.VPNav [data-nav="runtime"] { --nav-icon: url('./assets/navigation/runtime.svg'); --nav-active: url('./assets/navigation/runtime-active.svg'); }
+.VPNav [data-nav="tools"] { --nav-icon: url('./assets/navigation/tools.svg'); --nav-active: url('./assets/navigation/tools-active.svg'); }
+.VPNav [data-nav="reference"] { --nav-icon: url('./assets/navigation/reference.svg'); --nav-active: url('./assets/navigation/reference-active.svg'); }
+
+/* 桌面菜单：栏目撑满导航高度，下拉分组只保留文字（隐藏 VitePress 自带箭头，箭头由分组 ::after 绘制） */
+.VPNav .VPNavBarMenu > a[data-nav] {
+  padding: 0;
+  height: var(--vp-nav-height);
+}
+.VPNav .VPNavBarMenu > [data-nav] > .button {
+  padding: 0;
+  height: var(--vp-nav-height);
+  color: inherit;
+  transition: none;
+}
+.VPNav .VPNavBarMenu > [data-nav] > .button > .text {
+  font: inherit;
+  color: inherit;
+  transition: none;
+}
+.VPNav .VPNavBarMenu .vpi-chevron-down {
+  display: none;
+}
+.VPNav .VPNavBarMenu .cann-has-dropdown::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin: 0 3px 0 7px;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.VPNav .VPNavBarMenu [data-nav]:has(> .button[aria-expanded="true"])::after {
+  transform: translateY(2px) rotate(225deg);
+}
+
+/* 悬停 / 选中 / 展开：文字与图标转为深色 */
+.VPNav .VPNavBarMenu > [data-nav]:is(:hover, :focus-within, [aria-current], :has(> .button[aria-expanded="true"])),
+.VPNav .VPNavBarMenu > .cann-nav-more:is(:hover, :focus-within, [aria-current], [aria-expanded="true"]),
+.VPNav .VPNavScreenMenu [data-nav]:is([aria-current], :has(> .button[aria-expanded="true"])),
+.VPNav .VPNavScreenMenu a[data-nav]:is(:hover, :focus-visible) {
+  color: var(--cann-nav-ink-strong);
+}
+
+/* 首页：选中项整项画线；内页：仅文字画线（排除左侧留白和展开箭头） */
+.VPNavBar.home .VPNavBarMenu > [data-nav][aria-current] {
+  box-shadow: inset 0 -2px currentColor;
+}
+.VPNavBar:not(.home) .VPNavBarMenu > a[data-nav][aria-current] > span,
+.VPNavBar:not(.home) .VPNavBarMenu > [data-nav][aria-current] > .button > .text {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  box-shadow: inset 0 -2px currentColor;
+}
+
+/* 内页菜单：只显示栏目文字与展开箭头，文字与首页对齐；字重 400，选中项加粗 */
+.VPNavBar:not(.home) .VPNavBarMenu > a[data-nav]::before,
+.VPNavBar:not(.home) .VPNavBarMenu > [data-nav] > .button::before {
+  content: none;
+}
+.VPNavBar:not(.home) .VPNavBarMenu > [data-nav] {
+  padding-inline-start: calc(var(--nav-icon-size) + var(--nav-icon-gap));
+}
+.VPNav:has(.VPNavBar:not(.home)) :is(.VPNavBarMenu, .VPNavScreenMenu) :is(a[data-nav], [data-nav] > .button) {
+  font-weight: 400;
+}
+.VPNav:has(.VPNavBar:not(.home)) :is(.VPNavBarMenu, .VPNavScreenMenu) [data-nav][aria-current] {
+  font-weight: 600;
+}
+/* 英文、数字等字符加粗后可能变宽：按选中态预留字宽，避免相邻栏目偏移 */
+.VPNavBar:not(.home) .VPNavBarMenu > a[data-nav]:not([aria-current]) > span::after,
+.VPNavBar:not(.home) .VPNavBarMenu > [data-nav]:not([aria-current]) > .button > .text > span:first-child::after {
+  display: block;
+  content: attr(data-nav-title);
+  visibility: hidden;
+  height: 0;
+  font-weight: 600;
+}
+.VPNavBar:not(.home) .VPNavBarMenu .cann-has-dropdown::after {
+  color: #7a8190;
+}
+
+/* ── 「更多」：放不下的尾部栏目折叠进来（面板列出这些分类下的文档，挂 body） ── */
+.VPNav .cann-nav-more {
+  height: var(--vp-nav-height);
+  padding: 0 0 0 calc(var(--nav-icon-size) + var(--nav-icon-gap));
+  background: none;
+  border: 0;
+  font-weight: 400;
   cursor: pointer;
+}
+.VPNavBar.home .cann-nav-more {
+  font-weight: 600;
+}
+.VPNav .cann-nav-more[aria-current] > span {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  font-weight: 600;
+  box-shadow: inset 0 -2px currentColor;
+}
+/* 被折叠的栏目与暂不需要的「更多」按钮：绝对定位 + 隐藏，保留固有宽度供重新测量 */
+.VPNav .VPNavBarMenu .cann-nav-overflow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.cann-nav-dropdown {
+  position: fixed;
+  z-index: 90;
+  min-width: 220px;
+  max-width: 380px;
+  max-height: calc(100vh - var(--vp-nav-height) - 24px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px;
+  background: #ffffff;
+  border: 1px solid #e5eaf2;
+  border-radius: 12px;
+  box-shadow: 0 16px 40px -16px rgba(15, 23, 42, .22);
+}
+.cann-nav-dropdown .cann-dd-group {
+  padding: 4px 0;
+}
+.cann-nav-dropdown .cann-dd-group + .cann-dd-group {
+  border-top: 1px solid #eef2f8;
+}
+.cann-nav-dropdown .cann-dd-title {
+  display: block;
+  padding: 6px 12px 4px;
+  font-size: 12px;
+  font-weight: 600;
   color: #86909c;
+}
+.cann-nav-dropdown .cann-dd-group[aria-current] .cann-dd-title {
+  color: var(--cann-nav-ink-strong);
+}
+.cann-nav-dropdown .cann-dd-item {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 8px;
   font-size: 13px;
-  font-family: var(--vp-font-family-base);
-  transition: border-color .15s, box-shadow .15s;
-  user-select: none;
+  line-height: 1.45;
+  color: #334155;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.cann-nav-dropdown .cann-dd-item:hover {
+  background: #f3f7fe;
+  color: #1d4ed8;
+}
+.cann-nav-dropdown .cann-dd-item[aria-current] {
+  background: #f0f5ff;
+  color: var(--cann-nav-ink-strong);
+  font-weight: 600;
 }
 
-#cann-sidebar-search > div:hover {
-  border-color: rgba(10, 89, 247, .45);
-  box-shadow: 0 0 0 3px rgba(10, 89, 247, .08);
-  color: #4e5969;
+/* ── 分类下拉（VitePress .VPMenu）：白底圆角卡片，居中对齐栏目 ── */
+.VPNav .VPNavBarMenuGroup .menu {
+  right: auto;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.VPNav .VPNavBarMenuGroup .menu .VPMenu {
+  min-width: 220px;
+  padding: 8px;
+  border: 1px solid #e5eaf2;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 16px 40px -16px rgba(15, 23, 42, .22);
+}
+.VPNav .VPNavBarMenuGroup .VPMenu .VPMenuLink .link {
+  padding: 0 12px;
+  border-radius: 8px;
+  line-height: 34px;
+  font-size: 13px;
+  font-weight: 400;
+  color: #334155;
+}
+.VPNav .VPNavBarMenuGroup .VPMenu .VPMenuLink .link:hover {
+  background-color: #f3f7fe;
+  color: #1d4ed8;
+}
+.VPNav .VPNavBarMenuGroup .VPMenu .VPMenuLink .link.active {
+  background-color: #f0f5ff;
+  color: var(--cann-nav-ink-strong);
+  font-weight: 600;
 }
 
-/* 桌面端给侧边栏顶部预留搜索框高度（含外层 padding） */
+/* ── 抽屉菜单（≤1139px）：栏目同样带图标 ── */
+.VPNav .VPNavScreenMenu a[data-nav],
+.VPNav .VPNavScreenMenuGroup[data-nav] > .button {
+  padding-left: 0;
+}
+.VPNav .VPNavScreenMenuGroup[data-nav] > .button {
+  width: 100%;
+}
+
+/* ── 右侧搜索入口（仅内页）：移到菜单之后并贴右;
+   ≥1140px（桌面菜单可见）：胶囊搜索框（图标 +「搜索文档」；
+   ≤1139px（汉堡菜单）：收起为纯图标按钮 */
+@media (min-width: 768px) {
+  .VPNav .VPNavBar.home .content-body > .blog-search {
+    display: none !important;
+  }
+  .VPNav .VPNavBar .content-body > .blog-search {
+    order: 100;
+    flex: none;
+    display: flex;
+    margin-left: auto;
+    padding-left: 0;
+  }
+  /* 汉堡按钮（≤1139px 显示）保持在最右侧，搜索入口位于其左 */
+  .VPNav .VPNavBar .content-body > .VPNavBarHamburger {
+    order: 101;
+  }
+  .VPNav .VPNavBar .content-body > .blog-search > .nav-search-btn-wait {
+    width: var(--nav-search-width);
+    height: 32px;
+    padding: 0 16px;
+    justify-content: flex-start;
+    gap: 8px;
+    border: 1px solid #c6cad3;
+    border-radius: 40px;
+    background: transparent;
+    box-shadow: none;
+    color: #737989;
+    font: 400 14px/22px var(--vp-font-family-base);
+  }
+  .VPNav .VPNavBar .blog-search .nav-search-btn-wait:hover {
+    border-color: var(--cann-nav-ink);
+    border-radius: 40px;
+    color: var(--cann-nav-ink);
+  }
+  .VPNav .VPNavBar .blog-search .nav-search-btn-wait .metaKey {
+    display: none;
+  }
+  .VPNav .VPNavBar .blog-search .nav-search-btn-wait .search-tip {
+    padding: 0;
+    color: inherit;
+    font-size: 14px;
+  }
+  .VPNav .VPNavBar .blog-search .nav-search-btn-wait svg {
+    width: 16px;
+    height: 16px;
+    color: var(--cann-nav-ink);
+  }
+}
+@media (max-width: 1139px) {
+  .VPNav .VPNavBar .content-body > .blog-search > .nav-search-btn-wait {
+    width: var(--nav-search-icon);
+    padding: 0;
+    justify-content: center;
+    border: 0;
+  }
+  .VPNav .VPNavBar .blog-search .nav-search-btn-wait .search-tip {
+    display: none;
+  }
+  .VPNav .VPNavBar .blog-search .nav-search-btn-wait svg {
+    width: 19px;
+    height: 19px;
+  }
+}
+
+/* ── 断点：≤1139px 收起菜单为汉堡按钮（VitePress 默认为 768px，带图标的栏目需要更宽的空间） ── */
+@media (max-width: 1139px) {
+  .VPNavBarMenu {
+    display: none !important;
+  }
+  .VPNavBarHamburger {
+    display: flex !important;
+  }
+  .VPNavScreen {
+    display: block !important;
+  }
+  .VPNav .VPNavBar > .wrapper {
+    padding: 0 4px 0 16px !important;
+  }
+  .cann-nav-dropdown {
+    display: none !important;
+  }
+}
+@media (max-width: 540px) {
+  .VPNavBar .VPNavBarTitle .logo {
+    width: 46px;
+  }
+  .VPNavBarTitle .title > span::before {
+    margin-inline: 8px;
+  }
+}
+
+/* 桌面端侧边栏固定于视口顶部，用 padding-top 让过导航栏；目录自导航栏下方 16px 起排 */
 @media (min-width: 960px) {
   .VPSidebar {
-    padding-top: 52px !important;
+    padding-top: calc(var(--vp-nav-height) + 16px) !important;
   }
-  .VPSidebar .nav {
-    padding-top: 52px !important;
-  }
-}
-
-/* 移动端无固定侧栏 / 侧边栏收起时：隐藏侧边栏搜索框 */
-@media (max-width: 959.98px) {
-  #cann-sidebar-search {
-    display: none !important;
-  }
-}
-html.vp-sidebar-collapsed #cann-sidebar-search {
-  display: none !important;
 }

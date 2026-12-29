@@ -61,10 +61,7 @@ function manualScopeToken(prefix) {
   return 'm' + b64.replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_')
 }
 
-// 页面 → 所属手册分组（sidebar groups 引用）映射：以「哪本手册的侧边栏真正列出了该页面」
-// 为准，而不是只按路径最长前缀推断。原因：侧边栏会跨仓库引用页面（如 ops-nn 仓库下托管的
-// *FusionPass 页面只被「图融合和UB融合规则参考」手册列出），其物理路径前缀却属于算子库手册，
-// 仅按最长前缀会给它打上算子库手册 token，导致在算子库手册内搜索时串出融合手册的内容。
+// 页面 → 所属手册分组（sidebar groups 引用）映射
 function normalizeManualRoute(route) {
   return String(route || '').split('#')[0].replace(/\/+$/, '') || '/'
 }
@@ -830,7 +827,7 @@ export default defineConfig({
         },
       },
       ...(process.env.PAGEFIND_DISABLED === '1' ? [] : [pagefindPlugin({
-        btnPlaceholder: '搜索',
+        btnPlaceholder: '搜索文档',
         placeholder: '搜索文档标题与正文…',
         emptyText: '未找到结果',
         heading: '共 {{searchResult}} 条结果',
@@ -842,7 +839,7 @@ export default defineConfig({
           ? 'node -e "process.exit(0)"'
           : `"${pagefindBinaryPath()}" --site "${resolve(import.meta.dirname, 'dist')}" --exclude-selectors "div.aside, a.header-anchor" --force-language zh`,
       })]),
-      {
+      ...(process.env.PAGEFIND_DISABLED === '1' ? [] : [{
         name: 'pagefind-search-component-override',
         config(cfg) {
           return {
@@ -853,7 +850,7 @@ export default defineConfig({
             },
           }
         },
-      },
+      }]),
       {
         name: 'copy-mermaid-browser-bundle',
         configResolved(config) {
@@ -874,6 +871,8 @@ export default defineConfig({
 
     // 必须以 / 开头，withBase 才会拼接部署基路径，否则内页（嵌套目录）相对引用会 404。
     logo: '/CANNlogo.png',
+    // 顶栏字标：Logo 右侧的 1px 竖分隔线之后显示（页面 <title> 仍取站点 title）。
+    siteTitle: 'Docs',
 
     // 侧边栏占位：完整数据运行时加载（theme/client-sidebars.js），此处仅保一个空项，
     // 使默认主题 hasSidebar 恒为真、侧边栏容器与移动端菜单正常渲染。
