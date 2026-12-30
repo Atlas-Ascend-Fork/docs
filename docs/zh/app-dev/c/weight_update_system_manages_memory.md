@@ -52,7 +52,7 @@ aclmdlExecute(infer_id, infer_mdl_input, infer_mdl_output);
 
 // 若需要更新权重，则需要执行权重更新图之后，再执行推理图
 // 6. 执行权重更新图
-// 如果不需要更新某一个权重，比如第0个，shape可以传入空tensor，但device内存必须有效。
+// 如果不需要更新某一个权重，比如第0个，shape可以传入空tensor，但device内存必须有效
 size_t no_need_refresh_index = 0;
 std::vector<int64_t> dims{0};
 // dims数组中的元素为0，表示空tensor

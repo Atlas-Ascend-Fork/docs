@@ -32,17 +32,17 @@ VDEC（Video Decoder）负责将H264/H265格式的视频码流解码为YUV/RGB�
         2. aclrtSubscribeReport接口：指定处理Stream上回调函数的线程，回调函数和线程是由用户调用aclvdecSetChannelDesc系列接口时指定的。
 
 2. **调用aclvdecSendFrame接口将视频码流解码成YUV420SP格式的图片。**
-    - **视频解码前，**需先执行以下操作：
+    - **视频解码前**，需先执行以下操作：
         - 调用acldvppCreateStreamDesc接口创建输入视频码流描述信息，并调用acldvppSetStreamDesc系列接口设置输入视频的内存地址、内存大小、码流格式等属性。
         - 调用acldvppCreatePicDesc接口创建输出图片描述信息，并调用acldvppSetPicDesc系列接口设置输出图片的内存地址、内存大小、图片格式等属性。
 
-    - **视频解码时：**
+    - **视频解码时**：
 
         aclvdecSendFrame接口内部封装了aclrtLaunchCallback接口，用于在Stream的任务队列中增加一个需要执行的回调函数。用户无需单独调用aclrtLaunchCallback接口。
 
     - **视频解码后**，视频解码的结果数据通过回调函数获取：
 
-        获取解码数据前，先获取retCode的值，判断解码是否成功，0表示解码成功，1表示解码失败。如果解码失败，需要根据日志中的返回码判断具体的问题，返回码请参见[返回码说明](#section197765691414)。
+        获取解码数据前，先获取retCode的值判断解码是否成功，0表示解码成功，1表示解码失败。如果解码失败，需要根据日志中的返回码判断具体的问题，返回码请参见[返回码说明](#section197765691414)。
 
         如果用户需要获取解码的帧序号，则可以在aclvdecSendFrame接口的userData参数处定义，然后解码的帧序号可以通过userData参数传递给VDEC的回调函数，用于确定回调函数中处理的是第几帧数据。
 
@@ -121,7 +121,7 @@ ret = aclvdecSetChannelDescOutPicFormat(vdecChannelDesc, static_cast<acldvppPixe
 ret = aclvdecCreateChannel(vdecChannelDesc);
 
 
-// 4. 调用aclrtGetRunMode接口获取软件栈的运行模式，如果调用aclrtGetRunMode接口获取软件栈的运行模式为ACL_HOST，则需要通过aclrtMemcpy接口将输入图片数据传输到Device，数据传输完成后，需及时释放内存；否则直接申请并使用Device的内存
+// 4. 调用aclrtGetRunMode接口获取软件栈的运行模式，如果运行模式为ACL_HOST，则需要通过aclrtMemcpy接口将输入码流数据传输到Device，数据传输完成后，需及时释放内存；否则直接申请并使用Device的内存
 aclrtRunMode runMode;
 ret = aclrtGetRunMode(&runMode);
 
@@ -138,12 +138,12 @@ while (count < 10) { // 假设码流有10帧数据，需要发送10次
         ReadStreamFile(picName, inputHostBuff, inBufferSize);
         // 申请Device内存inBufferDev
         ret = acldvppMalloc(&inBufferDev, inBufferSize);
-        // 通过aclrtMemcpy接口将输入图片数据传输到Device
+        // 通过aclrtMemcpy接口将输入码流数据传输到Device
         ret = aclrtMemcpy(inBufferDev, inBufferSize, inputHostBuff, inBufferSize, ACL_MEMCPY_HOST_TO_DEVICE);
         // 数据传输完成后，及时释放Host内存
         free(inputHostBuff);
     } else {
-        // 申请Device输入内存dataDev，inBufferSize为每帧输入码流大小
+        // 申请Device输入内存inBufferDev，inBufferSize为每帧输入码流大小
         ret = acldvppMalloc(&inBufferDev, inBufferSize);
         // 将输入一帧码流读入内存中，该自定义函数ReadStreamFile由用户实现
         ReadStreamFile(picName, inBufferDev, inBufferSize);
@@ -169,10 +169,10 @@ while (count < 10) { // 假设码流有10帧数据，需要发送10次
     ret = aclvdecSendFrame(vdecChannelDesc, streamInputDesc, picOutputDesc, nullptr, nullptr);
     // ......
     count++;
-    // 注意，aclvdecSendFrame为异步接口，输入内存(inBufferDev)，输出内存(picOutBufferDev),输入描述符(streamInputDesc),输出描述符(picOutputDesc)不能提前释放，都需要在回调函数中释放
+    // 注意，aclvdecSendFrame为异步接口，输入内存(inBufferDev)、输出内存(picOutBufferDev)、输入描述符(streamInputDesc)、输出描述符(picOutputDesc)不能提前释放，都需要在回调函数中释放
 }
 
-// 6. 释放图片处理通道、图片描述信息
+// 6. 释放视频解码处理通道、图片描述信息
 ret = aclvdecDestroyChannel(vdecChannelDesc);
 aclvdecDestroyChannelDesc(vdecChannelDesc);
 

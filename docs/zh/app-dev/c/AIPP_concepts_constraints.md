@@ -18,7 +18,7 @@ AIPP区分为静态AIPP和动态AIPP。您只能选择静态AIPP或动态AIPP方
 
 - **动态AIPP和动态Batch同时使用时**：
     - 调用aclmdlCreateAIPP接口设置batchSize时，batchSize要设置为最大batch size。
-    - 模型中需要进行动态AIPP处理的data节点，其对应的输入内存大小需按照最大Batch来申请。
+    - 模型中需要进行动态AIPP处理的data节点，其对应的输入内存大小需按照最大batch size来申请。
 
 - **动态AIPP和动态分辨率同时使用时**：
     - 若在设置动态AIPP参数时，开启了抠图或缩放或补边功能，则不能与动态分辨率同时使用。

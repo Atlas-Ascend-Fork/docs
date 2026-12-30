@@ -2,7 +2,7 @@
 
 ## 基本原理
 
-该部分主要实现了对特征检索的功能验证，生成随机底库，随机生成特征数据进行特征检索（当前支持1:N、M:N两种检索模式，下文的示例代码以1：N为例）。大致可分为初始化、添加特征到底库、底库搜索、精准修改或删除底库特征、去初始化几个主要步骤，具体接口调用方式如下：
+该部分主要实现了对特征检索的功能验证，生成随机底库，随机生成特征数据进行特征检索（当前支持1:N、M:N两种检索模式，下文的示例代码以1:N为例）。大致可分为初始化、添加特征到底库、底库搜索、精准修改或删除底库特征、去初始化几个主要步骤，具体接口调用方式如下：
 
 - **初始化**：调用aclInit接口进行初始化，调用aclfvCreateInitPara接口创建aclfvInitPara类型的数据来指定特征向量检索的初始化参数。
 - **添加特征到底库**：主要调用aclfvCreateFeatureInfo接口创建aclfvFeatureInfo类型数据来表示创建特征的描述信息，然后调用aclfvRepoAdd添加底库。
@@ -21,7 +21,7 @@
 aclrtRunMode runMode = ACL_HOST;
 
 // 1.初始化
-// 1.1 初始化特征检索模块，此处以底库特征数100000为例
+// 1.1 初始化特征检索参数，此处以底库特征数100000为例
 size_t fsNum = 100000;
 fvInitPara = aclfvCreateInitPara(fsNum);
 
@@ -77,29 +77,29 @@ for (size_t i = 0; i < 36; i++) {
 }
 
 // 创建内存并传输特征数据
-void *inputData = nullptr;
-aclrtMalloc(&inputData, 36, ACL_MEM_MALLOC_HUGE_FIRST);
-std::shared_ptr<void> inputDataPtr(inputData, [](void *p){(void)aclrtFree(p);});
+void *inputData1 = nullptr;
+aclrtMalloc(&inputData1, 36, ACL_MEM_MALLOC_HUGE_FIRST);
+std::shared_ptr<void> inputDataPtr(inputData1, [](void *p){(void)aclrtFree(p);});
 aclrtMemcpyKind kind = ACL_MEMCPY_DEVICE_TO_DEVICE;
 
-// 如果运行模式是ACL_HOST,将特征数据拷贝到Device侧，否则无需拷贝，其中dataLen为featureData指针申请的内存长度
-if (aclrtGetRunMode(&runMode) == ACL_HOST) {
+// 如果运行模式是ACL_HOST，将特征数据拷贝到Device侧，否则无需拷贝，其中dataLen为featureData指针申请的内存长度
+if (aclrtGetRunMode(&runMode) == ACL_SUCCESS && runMode == ACL_HOST) {
         kind = ACL_MEMCPY_HOST_TO_DEVICE;
 }
-aclrtMemcpy(inputData, 36, featureData, dataLen, kind);
+aclrtMemcpy(inputData1, 36, featureData, dataLen, kind);
 
 // 创建特征描述信息
 uint32_t id0 = 0;
 uint32_t id1 = 0;
 auto featureInfo1 = aclfvCreateFeatureInfo(id0, id1, offset, 36, 1,
-                                          reinterpret_cast<uint8_t *>(inputData), 36);
+                                          reinterpret_cast<uint8_t *>(inputData1), 36);
 std::shared_ptr<aclfvFeatureInfo> featureInfoPtr(featureInfo1,
                                           [](aclfvFeatureInfo *p){(void)aclfvDestroyFeatureInfo(p);});
 
 // 删除1个特征
 aclfvDel(featureInfo1);
 
-// 2.3 增加特征到其它底库,其中一级底库为1，二级底库为1
+// 2.3 增加特征到其它底库，其中一级底库为1，二级底库为1
 id0 = 1;
 id1 = 1;
 offset = 0; 
@@ -107,8 +107,8 @@ offset = 0;
 // 增加特征到底库步骤，参考2.1中的代码
 // ....
 
-// 3 底库检索（以1：N检索为例），主要包括特征检索预处理，特征1:N检索，特征检索结果处理三个部分
-// 3.1 特征检索预处理，对于1:N来说, queryCnt必须为1
+// 3.底库检索（以1:N检索为例），主要包括特征检索预处理，特征1:N检索，特征检索结果处理三个部分
+// 3.1 特征检索预处理，对于1:N来说，queryCnt必须为1
 uint32_t queryCnt = 1;
 uint32_t topK = 5;
 uint32_t dataLen = queryCnt * topK * sizeof(uint32_t);
@@ -176,25 +176,24 @@ aclfvSearch(SEARCH_1_N, searchInput.get(), searchResult.get());
 
 // 3.3 特征检索结果处理
 // 获取检索结果
-uint32_t dataLen = queryCnt * topK * sizeof(uint32_t);
-uint32_t *id0 = (uint32_t *)id0Dev.get();
-uint32_t *id1 = (uint32_t *)id1Dev.get();
+uint32_t *devid0 = (uint32_t *)id0Dev.get();
+uint32_t *devid1 = (uint32_t *)id1Dev.get();
 uint32_t *resultOffset= (uint32_t *)resultOffsetDev.get();
 float *resultDistance = (float *)resultDistanceDev.get();
 
 // 如果运行模式为ACL_HOST，则需要通过aclrtMemcpy接口将Device的检索结果回传到Host侧；否则无需回传
-if (aclrtGetRunMode(&runMode) == ACL_HOST) {
+if (aclrtGetRunMode(&runMode) == ACL_SUCCESS && runMode == ACL_HOST) {
         // 从Device侧拷贝数据到Host侧
-        id0 = (uint32_t *)malloc(dataLen);
-        id0Ptr.reset(id0);
-        id1 = (uint32_t *)malloc(dataLen);
-        id1Ptr.reset(id1);
+        devid0 = (uint32_t *)malloc(dataLen);
+        id0Ptr.reset(devid0);
+        devid1 = (uint32_t *)malloc(dataLen);
+        id1Ptr.reset(devid1);
         resultOffset = (uint32_t *)malloc(dataLen);
         resultOffsetPtr.reset(resultOffset);
         resultDistance = (float *)malloc(dataLen);
         resultDistancePtr.reset(resultDistance);
-        aclrtMemcpy(id0, dataLen, id0Dev.get(), dataLen, ACL_MEMCPY_DEVICE_TO_HOST);
-        aclrtMemcpy(id1, dataLen, id1Dev.get(), dataLen, ACL_MEMCPY_DEVICE_TO_HOST);
+        aclrtMemcpy(devid0, dataLen, id0Dev.get(), dataLen, ACL_MEMCPY_DEVICE_TO_HOST);
+        aclrtMemcpy(devid1, dataLen, id1Dev.get(), dataLen, ACL_MEMCPY_DEVICE_TO_HOST);
         aclrtMemcpy(resultOffset, dataLen, resultOffsetDev.get(), dataLen, ACL_MEMCPY_DEVICE_TO_HOST);
         aclrtMemcpy(resultDistance, dataLen, resultDistanceDev.get(), dataLen, ACL_MEMCPY_DEVICE_TO_HOST);
 }
@@ -202,14 +201,14 @@ if (aclrtGetRunMode(&runMode) == ACL_HOST) {
 // 展示底库中的数据
 for (uint32_t i = 0; i < queryCnt; i++) {
      for (uint32_t j = 0; j < topK; ++j) {
-          uint32_t i0 = id0[i * topK + j];
-          uint32_t i1 = id1[i * topK + j];
+          uint32_t i0 = devid0[i * topK + j];
+          uint32_t i1 = devid1[i * topK + j];
           uint32_t offset = resultOffset[i * topK + j];
           float distance = resultDistance[i * topK + j];
     }
 }
 
-// 4. 删除底库和数据
+// 4.删除底库和数据
 // 创建特征库范围并删除指定范围内的底库
 uint32_t id0Min = 0;
 uint32_t id0Max = 1023;

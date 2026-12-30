@@ -18,12 +18,12 @@ VENC（Video Encoder）将YUV420SP格式的图片编码成H264/H265格式的视�
 
             1. 回调函数需由用户提前创建，用于在视频编码后，获取编码数据，并及时释放相关资源，回调函数的原型请参见aclvencCallback。
 
-                视频编码结束后，建议用户在回调函数内及时释放输入图片内存、以及相应的图片描述信息。视频编码的输出内存由系统管理，不由用户管理，因此无需用户释放。
+                视频编码结束后，建议用户在回调函数内及时释放输入图片内存以及相应的图片描述信息。视频编码的输出内存由系统管理，不由用户管理，因此无需用户释放。
 
             2. 线程需由用户提前创建，并自定义线程函数，在线程函数内调用aclrtProcessReport接口，等待指定时间后，触发前一步中的回调函数。
 
             >**说明：** 
-            >推荐使用aclvencSetChannelDescParam接口设置通道描述信息的属性，通过枚举值来选择通过该接口设置某一个属性的值。
+            >推荐使用aclvencSetChannelDescParam接口设置通道描述信息的属性，通过枚举值来选择设置指定属性的值。
             >但为兼容旧版本，也可以调用aclvencSetChannelDesc系列接口设置通道描述信息的属性，每个属性的设置对应一个set接口。
 
     - aclvencCreateChannel接口内部封装了如下接口，无需用户单独调用：
@@ -87,7 +87,7 @@ void callback(acldvppPicDesc *input, acldvppStreamDesc *outputStreamDesc, void *
 }
 
 // 3. 创建视频编码处理通道时的通道描述信息，设置通道描述信息的属性，其中线程、callback回调函数需要用户提前创建
-// vencChannelDesc_是aclvdecChannelDesc类型
+// vencChannelDesc_是aclvencChannelDesc类型
 vencChannelDesc_ = aclvencCreateChannelDesc();
 aclError ret = aclvencSetChannelDescThreadId(vencChannelDesc_, threadId_);
 ret = aclvencSetChannelDescCallback(vencChannelDesc_, callback);
@@ -97,7 +97,7 @@ ret = aclvencSetChannelDescPicWidth(vencChannelDesc_, 128);
 ret = aclvencSetChannelDescPicHeight(vencChannelDesc_, 128);
 ret = aclvencSetChannelDescKeyFrameInterval(vencChannelDesc_, 16);
 
-// 4. 创建视频码流处理的通道、单帧编码配置数据
+// 4. 创建视频编码处理通道、单帧编码配置数据
 ret = aclvencCreateChannel(vencChannelDesc_);
 // vencFrameConfig_是aclvencFrameConfig类型
 vencFrameConfig_ = aclvencCreateFrameConfig();
@@ -137,18 +137,17 @@ ret = acldvppSetPicDescSize(inputPicDesc_, dataSize);
 // 6.2 设置单帧编码配置数据，不是结束帧
 ret = aclvencSetFrameConfigEos(vencFrameConfig_, 0);
 ret = aclvencSetFrameConfigForceIFrame(vencFrameConfig_, 0);
-// 6.3 创建输出码流描述信息
+// 6.3 执行视频编码
 acldvppStreamDesc *outputStreamDesc = nullptr;
-// 6.4 执行视频编码
 while (g_vencCnt > 0) {
         ret = aclvencSendFrame(vencChannelDesc_, inputPicDesc_,
             static_cast<void *>(outputStreamDesc), vencFrameConfig_, nullptr);
         g_vencCnt--;
     }
-// 6.5 设置单帧编码配置数据，是结束帧
+// 6.4 设置单帧编码配置数据，是结束帧
 ret = aclvencSetFrameConfigEos(vencFrameConfig_, 1);
 ret = aclvencSetFrameConfigForceIFrame(vencFrameConfig_, 0);
-// 6.6 执行最后一帧的视频编码
+// 6.5 执行最后一帧的视频编码
 ret = aclvencSendFrame(vencChannelDesc_, nullptr, nullptr, vencFrameConfig_, nullptr);
 
 // 7. 释放资源
@@ -159,6 +158,7 @@ ret = aclvencSendFrame(vencChannelDesc_, nullptr, nullptr, vencFrameConfig_, nul
 // 释放内存和销毁线程
 (void)acldvppFree(dataDev);
 void *res = nullptr;
+runFlag = false;
 int joinThreadErr = pthread_join(threadId_, &res);
 
 ......

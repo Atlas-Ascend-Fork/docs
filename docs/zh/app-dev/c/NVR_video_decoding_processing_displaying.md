@@ -10,7 +10,7 @@ NVR，全称Network Video Recorder，即网络视频录像机，是网络视频�
 
 1. **[视频解码显示流程](#section4761182923310)**
 
-    视频解码显示流程涉及视频解码模块\(VDEC\)、视频处理模块\(VPSS\)、视频输出模块\(VO\)、HDMI接口模块, 以及增强的功能，例如[Region区域管理功能](NVR_video_decoding_processing_displaying.md#section13836172315012)、[TDE图形绘制功能](NVR_video_decoding_processing_displaying.md#section107971821203)、[HIFB叠加图形层管理功能](NVR_video_decoding_processing_displaying.md#section53701215202019)。
+    视频解码显示流程涉及视频解码模块\(VDEC\)、视频处理模块\(VPSS\)、视频输出模块\(VO\)、HDMI接口模块以及增强的功能，例如[Region区域管理功能](NVR_video_decoding_processing_displaying.md#section13836172315012)、[TDE图形绘制功能](NVR_video_decoding_processing_displaying.md#section107971821203)、[HIFB叠加图形层管理功能](NVR_video_decoding_processing_displaying.md#section53701215202019)。
 
     在该流程中，通过调用hi\_mpi\_sys\_bind接口将VDEC通道与VPSS组绑定、将VPSS组与VO设备绑定，实现数据从VDEC到VPSS、从VPSS到VO的自动传输。通过底层寄存器，实现VO自动读取HIFB的输出数据。
 
@@ -18,7 +18,7 @@ NVR，全称Network Video Recorder，即网络视频录像机，是网络视频�
 
 2. **[视频解码智能分析流程](#section14704382225)**
 
-    视频解码智能分析流程涉及视频解码模块\(VDEC\)、视频处理模块\(VPSS\)、智能分析（模型推理）, 以及增强的功能，例如Region区域管理模块。区域管理功能的接口调用流程请参见[Region区域管理功能](NVR_video_decoding_processing_displaying.md#section13836172315012)。
+    视频解码智能分析流程涉及视频解码模块\(VDEC\)、视频处理模块\(VPSS\)、智能分析（模型推理）以及增强的功能，例如Region区域管理模块。区域管理功能的接口调用流程请参见[Region区域管理功能](NVR_video_decoding_processing_displaying.md#section13836172315012)。
 
 ![](figures/video_intelligent_analysis_process.png)
 
@@ -26,7 +26,7 @@ NVR，全称Network Video Recorder，即网络视频录像机，是网络视频�
 
 ## 视频解码显示流程
 
-视频解码显示流程涉及视频解码模块\(VDEC\)、视频处理模块\(VPSS\)、视频输出模块\(VO\)、HDMI接口模块, 以及增强的功能，例如[Region区域管理功能](#section13836172315012)、[TDE图形绘制功能](#section107971821203)、[HIFB叠加图形层管理功能](#section53701215202019)
+视频解码显示流程涉及视频解码模块\(VDEC\)、视频处理模块\(VPSS\)、视频输出模块\(VO\)、HDMI接口模块以及增强的功能，例如[Region区域管理功能](#section13836172315012)、[TDE图形绘制功能](#section107971821203)、[HIFB叠加图形层管理功能](#section53701215202019)
 
 **图 1** **业务启动、运行接口调用流程**  
 ![](figures/video_display_sevice_start_run.png "业务启动-运行接口调用流程")
@@ -40,7 +40,7 @@ NVR视频解码显示业务启动、运行接口调用流程说明如下：
     3. 解码前，需调用hi\_mpi\_vdec\_start\_recv\_stream接口通知解码器启动接收码流。
 
 3. **创建并启用VPSS组**（按需创建多个VPSS组）。
-    1. 调用hi\_mpi\_vpss\_create\_grp接口创建VPSS组
+    1. 调用hi\_mpi\_vpss\_create\_grp接口创建VPSS组。
     2. 调用hi\_mpi\_vpss\_start\_grp接口启用VPSS组。
     3. 调用hi\_mpi\_vpss\_set\_chn\_attr接口设置通道属性，在和VO模块配合工作时，通道属性需要设置为Auto模式。
     4. 调用hi\_mpi\_vpss\_enable\_chn接口启动VPSS通道。
@@ -50,16 +50,16 @@ NVR视频解码显示业务启动、运行接口调用流程说明如下：
 4. 调用hi\_mpi\_sys\_bind接口**绑定视频解码通道和VPSS组**，经过VDEC视频解码的输出数据直接被送入对应的VPSS组继续处理。
 以单个显示器输出4路视频显示为例，绑定信息如下表所示：
 
-   | VDEC通道 | VPSS Group | VO通道 | VO视频层 | VO设备号 | HDMI编号 |
+   | VDEC通道 | VPSS组 | VO通道 | VO视频层 | VO设备号 | HDMI编号 |
    | --- | --- | --- | --- | --- | --- |
    | 1 | 1 | 1 | VHD0 | 0 | HDMI0 |
    | 2 | 2 | 2 | VHD0 | 0 | HDMI0 |
    | 3 | 3 | 3 | VHD0 | 0 | HDMI0 |
    | 4 | 4 | 4 | VHD0 | 0 | HDMI0 |
 
-   以两个显示器输出、每个显示器输出4路视频显示为例，绑定信息如下表所示:
+   以两个显示器输出、每个显示器输出4路视频显示为例，绑定信息如下表所示：
 
-   | VDEC通道 | VPSS Group | VO通道 | VO视频层 | VO设备号 | HDMI编号 |
+   | VDEC通道 | VPSS组 | VO通道 | VO视频层 | VO设备号 | HDMI编号 |
    | --- | --- | --- | --- | --- | --- |
    | 1 | 1 | 1 | VHD0 | 0 | HDMI0 |
    | 2 | 2 | 2 | VHD0 | 0 | HDMI0 |
@@ -88,7 +88,7 @@ NVR视频解码显示业务启动、运行接口调用流程说明如下：
 
     **注意：**
 
-    1. 在视频解码通道和VPSS组绑定后，用户调用hi\_mpi\_vdec\_send\_stream发送码流时，接口参数中的vdec\_pic\_info可以设置为NULL, 此时的视频解码通道和VPSS模块绑定（参见[4](#li178971210115019)），解码结果数据直接被送入对应的VPSS组继续处理，不支持通过hi\_mpi\_vdec\_get\_frame接口获取解码结果数据。
+    1. 在视频解码通道和VPSS组绑定后，用户调用hi\_mpi\_vdec\_send\_stream发送码流时，接口参数中的vdec\_pic\_info可以设置为NULL，此时的视频解码通道和VPSS组绑定（参见[4](#li178971210115019)），解码结果数据直接被送入对应的VPSS组继续处理，不支持通过hi\_mpi\_vdec\_get\_frame接口获取解码结果数据。
     2. 视频解码支持两种模式，即回放模式和预览模式，可以通过hi\_mpi\_vdec\_get\_display\_mode和hi\_mpi\_vdec\_set\_display\_mode接口进行查询和设置，对于录像播放需要使用回放模式，此时支持播放控制。
 
 <br>
@@ -125,7 +125,7 @@ NVR视频解码显示业务资源释放接口调用流程说明如下：
 
 ## 视频解码智能分析流程
 
-视频解码智能分析流程涉及视频解码模块\(VDEC\)、视频处理模块\(VPSS\)、智能分析（模型推理）, 以及增强的功能，例如Region区域管理模块。区域管理功能的接口调用流程请参见[Region区域管理功能](#section13836172315012)。
+视频解码智能分析流程涉及视频解码模块\(VDEC\)、视频处理模块\(VPSS\)、智能分析（模型推理）以及增强的功能，例如Region区域管理模块。区域管理功能的接口调用流程请参见[Region区域管理功能](#section13836172315012)。
 
 **图 3** **业务启动、运行接口调用流程**  
 ![](figures/video_intelligent_analysis_sevice_start_run.png "业务启动-运行接口调用流程")
@@ -139,7 +139,7 @@ NVR视频解码显示业务资源释放接口调用流程说明如下：
     3. 解码前，需调用hi\_mpi\_vdec\_start\_recv\_stream接口通知解码器启动接收码流。
 
 3. **创建并启用VPSS组**（按需创建多个VPSS组）。
-    1. 调用hi\_mpi\_vpss\_create\_grp接口创建VPSS组
+    1. 调用hi\_mpi\_vpss\_create\_grp接口创建VPSS组。
     2. 调用hi\_mpi\_vpss\_start\_grp接口启用VPSS组。
     3. 调用hi\_mpi\_vpss\_set\_chn\_attr接口设置通道属性，通道属性需要设置为User模式。
     4. 调用hi\_mpi\_vpss\_enable\_chn接口启动VPSS通道。
@@ -152,7 +152,7 @@ NVR视频解码显示业务资源释放接口调用流程说明如下：
 
     **注意：**
 
-    在视频解码通道和VPSS组绑定后，用户调用hi\_mpi\_vdec\_send\_stream发送码流时，接口参数中的vdec\_pic\_info可以设置为NULL, 此时的视频解码通道和VPSS模块绑定（参见[4](#li178971210115019)），解码结果数据直接被送入对应的VPSS组继续处理，不支持通过hi\_mpi\_vdec\_get\_frame接口获取解码结果数据。
+    在视频解码通道和VPSS组绑定后，用户调用hi\_mpi\_vdec\_send\_stream发送码流时，接口参数中的vdec\_pic\_info可以设置为NULL，此时的视频解码通道和VPSS组绑定（参见[4](#li178971210115019)），解码结果数据直接被送入对应的VPSS组继续处理，不支持通过hi\_mpi\_vdec\_get\_frame接口获取解码结果数据。
 
 6. 调用hi\_mpi\_vpss\_get\_chn\_frame接口**获取VPSS处理后的图像数据**，可送入模型推理，推理结束后，最后调用hi\_mpi\_vpss\_release\_chn\_frame**释放一帧通道图像**。
 

@@ -80,8 +80,7 @@ uint8_t* inputAddr = nullptr;
 int32_t inputSize = 1024;
 ret = hi_mpi_dvpp_malloc(0, &inputAddr, inputSize);
 
-// 直接将输入码流数据读入Device内存
-// 将输入码流读入Device内存中，该自定义函数ReadStreamFile由用户实现
+// 该自定义函数ReadStreamFile由用户实现，用于将输入码流数据读入Device内存
 ReadStreamFile(streamName, inputAddr, inputSize);
 
 // 5.2 申请输出内存
@@ -122,7 +121,7 @@ if (ret == HI_SUCCESS) {
        printf("[%s][%d] Chn %u GetFrame Success, Decode Success \n",__FUNCTION__, __LINE__, chnId);
    } else if (decResult == 1) { // 1: Decode fail
        printf("[%s][%d] Chn %u GetFrame Success, Decode Fail \n",__FUNCTION__, __LINE__, chnId);
-   } else if (decResult == 2) { // 2:This result is returned for the second field of
+   } else if (decResult == 2) { // 2:This result is returned for the second field
        printf("[%s][%d] Chn %u GetFrame Success, No Picture \n", __FUNCTION__, __LINE__, chnId);
    } else if (decResult == 3) { // 3: Reference frame number set error
        printf("[%s][%d] Chn %u GetFrame Success, RefFrame Num Error \n",__FUNCTION__, __LINE__, chnId);

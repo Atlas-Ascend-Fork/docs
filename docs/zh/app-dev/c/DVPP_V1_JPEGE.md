@@ -86,7 +86,7 @@ acldvppSetPicDescWidth(encodeInputDesc_, inputWidth_);
 acldvppSetPicDescHeight(encodeInputDesc_, inputHeight_);
 acldvppSetPicDescWidthStride(encodeInputDesc_, encodeInWidthStride);
 acldvppSetPicDescHeightStride(encodeInputDesc_, encodeInHeightStride);
-acldvppSetPicDescSize(encodeInputDesc_, inDevBufferSizeE_);
+acldvppSetPicDescSize(encodeInputDesc_, PicBufferSize);
 
 // 5. 创建图片编码配置数据，设置编码质量
 // 编码质量范围[0, 100]，其中level 0编码质量与level 100相近，而在[1, 100]内数值越小输出图片质量越差。
@@ -104,6 +104,7 @@ ret = acldvppJpegEncodeAsync(dvppChannelDesc_, encodeInputDesc_, encodeOutBuffer
 ret = aclrtSynchronizeStream(stream_);
 
 // 8. 编码结束后，释放资源，包括编码输入/输出图片的描述信息、编码输入/输出内存、通道描述信息、通道等
+acldvppDestroyJpegeConfig(jpegeConfig_);
 acldvppDestroyPicDesc(encodeInputDesc_);
 
 if(runMode == ACL_HOST){ 
@@ -113,13 +114,13 @@ if(runMode == ACL_HOST){
     outputHostBuffer = malloc(outBufferSize);
     // 通过aclrtMemcpy接口将Device的处理结果数据传输到Host
     ret = aclrtMemcpy(outputHostBuffer, outBufferSize, encodeOutBufferDev_, outBufferSize, ACL_MEMCPY_DEVICE_TO_HOST);
-    // 释放掉输入输出的device内存
+    // 释放掉输入输出的Device内存
     (void)acldvppFree(inDevBuffer_);
     (void)acldvppFree(encodeOutBufferDev_);
     // 数据使用完成后，释放内存
     free(outputHostBuffer);
 } else { 
-    // 此时运行在device侧，处理结果也在Device侧，可以根据需要操作处理结果后，释放Device侧内存
+    // 此时运行在Device侧，处理结果也在Device侧，可以根据需要操作处理结果后，释放Device侧内存
     (void)acldvppFree(inDevBuffer_);
     (void)acldvppFree(encodeOutBufferDev_);
 }

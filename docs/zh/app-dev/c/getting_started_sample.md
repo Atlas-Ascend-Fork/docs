@@ -22,7 +22,7 @@ Vector addition result:
 
 本节按照应用开发的顺序介绍样例代码的逻辑：**资源初始化 → 创建Stream → 准备输入 → 调用Add算子 → 输出结果 → 释放资源→ 资源去初始化**。通过本节的介绍，还可以帮助您了解CANN应用开发中关键API的功能，这些关键API的接口名前缀为acl，下文简称acl接口。
 
-1. **资源初始化**。
+1. **资源初始化**
 
     ```cpp
     // 初始化系统，nullptr表示采用默认配置初始化系统，调用其它acl接口前，必须先初始化，否则可能会导致后续系统内部资源初始化出错，进而导致其它业务异常
@@ -33,7 +33,7 @@ Vector addition result:
     aclrtSetDevice(deviceId);
     ```
 
-2. **创建Stream**。
+2. **创建Stream**
 
     ```cpp
     // Stream相当于一个任务队列，任务按照进入队列的顺序依次执行
@@ -41,11 +41,11 @@ Vector addition result:
     aclrtCreateStream(&stream);
     ```
 
-3. **准备输入。**
+3. **准备输入**
 
     根据Add算子的计算公式（out = self + alpha \* other），self和other为相加的两个输入向量，alpha为系数，out为相加后的结果向量。因此在准备输入时，涉及创建两个输入Tensor、创建一个表示系数的Scalar、创建一个输出Tensor。在创建输入、输出Tensor时，涉及申请Device内存存放输入或输出数据。
 
-    1. **定义一个创建Tensor的通用接口。**
+    1. **定义一个创建Tensor的通用接口**
 
         ```cpp
         template <typename T>
@@ -67,7 +67,7 @@ Vector addition result:
         }
         ```
 
-    2. **创建输入、输出Tensor以及一个系数Scalar。**
+    2. **创建输入、输出Tensor以及一个系数Scalar**
 
         ```cpp
         std::vector<int64_t> shape{8}; // 向量长度为8
@@ -93,7 +93,7 @@ Vector addition result:
         CreateAclTensor(outHostData, shape, &outDeviceAddr, aclDataType::ACL_FLOAT, &out);
         ```
 
-4. **调用Add算子**。
+4. **调用Add算子**
 
     ```cpp
     // 调用CANN内置的算子，通常调用两段式接口
@@ -101,17 +101,17 @@ Vector addition result:
     // 第一段接口aclnnAddGetWorkspaceSize，该接口内部执行入参校验、在动态Shape场景下推导输出Shape、数据切块（Tiling）以及计算执行算子所需的workspace内存大小等任务
     uint64_t workspaceSize = 0;
     aclOpExecutor* executor = nullptr;
-    ret = aclnnAddGetWorkspaceSize(self, other, alpha, out, &workspaceSize, &executor);
+    aclnnAddGetWorkspaceSize(self, other, alpha, out, &workspaceSize, &executor);
     
     // 第二段接口aclnnAdd，执行算子计算，接口内部涉及DFX（例如Dump、溢出检测等）、调用Runtime提供的LaunchKernel接口等
     // workspaceAddr表示在Device侧申请的workspace内存地址
-    ret = aclnnAdd(workspaceAddr, workspaceSize, executor, stream);
+    aclnnAdd(workspaceAddr, workspaceSize, executor, stream);
     
     // 同步等待任务完成
     aclrtSynchronizeStream(stream);
     ```
 
-5. **输出结果。**
+5. **输出结果**
 
     将Device侧的结果数据回传到Host上。
 
@@ -121,7 +121,7 @@ Vector addition result:
     aclrtMemcpy(resultData.data(), resultData.size() * sizeof(float), outBufferAddr, size * sizeof(float), ACL_MEMCPY_DEVICE_TO_HOST);
     ```
 
-6. **释放资源。**
+6. **释放资源**
 
     ```cpp
     // 销毁Tensor和Scalar
@@ -140,7 +140,7 @@ Vector addition result:
     aclrtDestroyStream(stream);
     ```
 
-7. **资源去初始化。**
+7. **资源去初始化**
 
     ```cpp
     // 复位设备

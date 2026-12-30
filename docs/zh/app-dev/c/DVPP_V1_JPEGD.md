@@ -54,9 +54,9 @@ aclError ret = acldvppCreateChannel(dvppChannelDesc_);
 // 调用aclrtGetRunMode接口获取软件栈的运行模式，如果调用aclrtGetRunMode接口获取软件栈的运行模式为ACL_HOST，则需要通过aclrtMemcpy接口将输入图片数据传输到Device，数据传输完成后，需及时释放内存；否则直接申请并使用Device的内存
 aclrtRunMode runMode;
 ret = aclrtGetRunMode(&runMode);
+void* inputHostBuff = nullptr;
 if(runMode == ACL_HOST){
     // 申请Host内存inputHostBuff，并将输入图片读入该地址，inDevBufferSize为读入图片大小
-    void* inputHostBuff = nullptr;
     inputHostBuff = malloc(inDevBufferSize);
     // 将输入图片读入内存中，该自定义函数ReadPicFile由用户实现
     ReadPicFile(picName, inputHostBuff, inDevBufferSize);
@@ -67,15 +67,15 @@ if(runMode == ACL_HOST){
 
 } else {
     // 申请Device输入内存inDevBuffer_
-    ret = acldvppMalloc(&inDevBuffer_, inBufferSize);
+    ret = acldvppMalloc(&inDevBuffer_, inDevBufferSize);
     // 将输入图片读入内存中，该自定义函数ReadPicFile由用户实现
-    ReadPicFile(picName, inDevBuffer_, inBufferSize);
+    ReadPicFile(picName, inDevBuffer_, inDevBufferSize);
 }
 
 // 4. 申请解码输出内存decodeOutDevBuffer_
 // 预估JPEGD处理结果所需的内存大小
 uint32_t decodeOutBufferSize = 0;
-ret = acldvppJpegPredictDecSize(inputHostBuff, inDevBufferSize, PIXEL_FORMAT_YVU_SEMIPLANAR_420, &decodeOutBufferSize);
+ret = acldvppJpegPredictDecSize(inputHostBuff, inDevBufferSize, PIXEL_FORMAT_YUV_SEMIPLANAR_420, &decodeOutBufferSize);
 ret = acldvppMalloc(&decodeOutDevBuffer_, decodeOutBufferSize);
 // 及时释放内存
 free(inputHostBuff);
@@ -105,13 +105,13 @@ if(runMode == ACL_HOST){
     vpcOutHostBuffer = malloc(decodeOutBufferSize);
     // 通过aclrtMemcpy接口将Device的处理结果数据传输到Host
     ret = aclrtMemcpy(vpcOutHostBuffer, decodeOutBufferSize, decodeOutDevBuffer_, decodeOutBufferSize, ACL_MEMCPY_DEVICE_TO_HOST);
-    // 释放掉输入输出的device内存
+    // 释放掉输入输出的Device内存
     (void)acldvppFree(inDevBuffer_);
     (void)acldvppFree(decodeOutDevBuffer_);
     // 数据使用完成后，释放内存
     free(vpcOutHostBuffer);
 } else { 
-    // 此时运行在device侧，处理结果也在Device侧，可以根据需要操作处理结果后，释放Device侧内存
+    // 此时运行在Device侧，处理结果也在Device侧，可以根据需要操作处理结果后，释放Device侧内存
     (void)acldvppFree(inDevBuffer_);
     (void)acldvppFree(decodeOutDevBuffer_);
 }

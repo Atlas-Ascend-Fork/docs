@@ -13,7 +13,7 @@
 
 若视频码流分辨率与模型输入图片的分辨率不一致，需要对解码后的图片进行缩放处理，也可以在视频解码接口aclvdecSendFrame中设置输出图片的分辨率，在解码的同时完成图片的缩放，省去单独调用缩放接口的步骤，减少接口调用。
 
-总结下来，可以在视频解码接口aclvdecSendFrame中完成解码+缩放+色域转换三个功能，减少调用接口的数量，提升性能。
+总结下来，可以在视频解码接口aclvdecSendFrame中完成解码+缩放+格式转换三个功能，减少调用接口的数量，提升性能。
 
 ## 使用示例
 
@@ -23,7 +23,7 @@
 
 ```cpp
 //创建输出图片描述信息
-acldvppPicDesc picOutputDesc = acldvppCreatePicDesc();
+acldvppPicDesc* picOutputDesc = acldvppCreatePicDesc();
 
 //定义输出图片格式、宽、高、宽Stride、高Stride以及存放输出图片数据的内存
 uint32_t width = 224;

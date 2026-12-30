@@ -59,7 +59,7 @@ int  ModelSetDynamicAIPP()
 {
     // 3.1 获取标识动态AIPP输入的index
     size_t index;
-    // modelDesc_为aclmdlCreateDesc表示模型描述信息，根据1中加载成功的模型的ID，获取该模型的描述信息
+    // modelDesc_为调用aclmdlCreateDesc接口创建的模型描述信息，根据1中加载成功的模型的ID，获取该模型的描述信息
     aclError ret = aclmdlGetInputIndexByName(modelDesc_, ACL_DYNAMIC_AIPP_NAME, &index);
 
     // 3.2 设置动态AIPP参数值

@@ -18,7 +18,7 @@
 
     对于异步接口，还需调用aclrtSynchronizeStream接口阻塞应用程序运行，直到指定Stream中的所有任务都完成。
 
-    用户可以在aclrtSynchronizeStream接口之后一次性获取所有图片的异步推理结果，但如果图片数据量较大的情况下，需要等待的时间比较长，这时可以使用Callback功能，每隔一段时间下发一次Callback任务，获取前一段时间内的异步推理结果。
+    用户可以在aclrtSynchronizeStream接口之后一次性获取所有图片的异步推理结果，但在图片数据量较大的情况下，需要等待的时间比较长，这时可以使用Callback功能，每隔一段时间下发一次回调任务，获取前一段时间内的异步推理结果。
 
 5. 调用aclrtLaunchCallback接口：在Stream的任务队列中下发一个回调任务，系统内部在执行到该回调任务时，会在Stream上注册的线程（通过aclrtSubscribeReport接口注册的线程）中执行回调函数，回调函数与第1步中的回调函数保持一致。
 
@@ -83,8 +83,8 @@ for (size_t i = 0; i < g_memoryPoolSize; ++i) {
         // 自定义函数CreateInput，创建aclmdlDataset类型的数据input，用于存放模型推理的输入数据
         Result ret = CreateInput(picDevBuffer, devBufferSize, input);
         aclmdlDataset *output = nullptr;
-        // 自定义函数CreateOutput，创建aclmdlDataset类型的数据output，用于存放模型推理的输出数据，modelDesc表示模型的描述信息
-        CreateOutput(output, modelDesc);
+        // 自定义函数CreateOutput，创建aclmdlDataset类型的数据output，用于存放模型推理的输出数据，modelDesc_表示模型的描述信息
+        CreateOutput(output, modelDesc_);
         {
             std::lock_guard<std::recursive_mutex> lk(freePoolMutex_);
             freeMemoryPool_[input] = output;
