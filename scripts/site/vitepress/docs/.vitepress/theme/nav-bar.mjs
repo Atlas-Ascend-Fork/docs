@@ -1,7 +1,7 @@
 /* 顶部导航栏增强 */
 import { withBase } from 'vitepress'
 import { homeData } from '../home-data.mjs'
-import { sidebarsData, prefixesForRoute, routeOf } from './client-sidebars.js'
+import { prefixesForRoute, routeOf } from './client-sidebars.js'
 
 /** 分类 id（cat_xxx）→ 图标映射键，与 CSS 的 [data-nav="xxx"] 对应 */
 const navKeyOf = (categoryId) => String(categoryId || '').replace(/^cat_/, '')
@@ -18,19 +18,17 @@ const normRoute = (r) => String(r || '').split('#')[0].replace(/\/+$/, '') || '/
 
 /** 当前页所属分类：首页 → 'home'；内页以「侧边栏真正列出该页的手册」为准（见 client-sidebars.js 的
  *  prefixesForRoute），入口落在该手册任一路由前缀下的文档，其所属分类即当前分类。
- *  侧边栏尚未加载、或页面未登记侧边栏（如无手册整仓）时，退回按文档入口路径前缀推断。 */
+ *  侧边栏索引尚未加载、或页面未登记侧边栏（如无手册整仓）时，退回按文档入口路径前缀推断。 */
 function currentNavKey(route) {
   if (route === '/') return 'home'
   const docs = []
   for (const category of homeData.categories || []) {
     for (const d of category.documents || []) docs.push({ category, link: normRoute(d.link) })
   }
-  const data = sidebarsData.value
-  if (data) {
-    const prefixes = Object.keys(data)
-    const groups = new Set(prefixesForRoute(route).map((p) => data[p]))
+  const prefixes = prefixesForRoute(route)
+  if (prefixes.length > 0) {
     const hit = docs.find(({ link }) =>
-      prefixes.some((p) => groups.has(data[p]) && (link === p || link.startsWith(p + '/'))))
+      prefixes.some((p) => link === p || link.startsWith(p + '/')))
     if (hit) return navKeyOf(hit.category.id)
   }
   let best = null

@@ -665,7 +665,11 @@ export default defineConfig({
   rewrites: outputRewrites,
   title: homeData.banner.title || 'CANN开源文档',
   description: homeData.banner.description || '',
-  head: [['link', { rel: 'icon', type: 'image/png', href: `${base}CANN-favicon.png` }]],
+  head: [
+    ['link', { rel: 'icon', type: 'image/png', href: `${base}CANN-favicon.png` }],
+    // 侧边栏索引（见 theme/client-sidebars.js）提前到解析 HTML 时与 JS 并行下载
+    ['link', { rel: 'preload', href: `${base}sidebars.json`, as: 'fetch', crossorigin: 'anonymous' }],
+  ],
   srcExclude,
   ignoreDeadLinks: true,
   lastUpdated: false,
@@ -879,7 +883,7 @@ export default defineConfig({
     sidebar: { '/': [{ text: '', items: [] }] },
 
     outline: {
-      level: [2, 3],
+      level: 2,
       label: '本页内容',
     },
 

@@ -1,6 +1,6 @@
 <script setup>
 import DefaultTheme from 'vitepress/theme'
-import { useData, onContentUpdated, withBase } from 'vitepress'
+import { useData, onContentUpdated, withBase, useRouter } from 'vitepress'
 import { onMounted, computed, watch, nextTick } from 'vue'
 import HomeDocCatalog from './HomeDocCatalog.vue'
 import { initBreadcrumb } from './breadcrumb.mjs'
@@ -8,11 +8,12 @@ import { initNavBar, updateNavBar } from './nav-bar.mjs'
 import { renderMermaidDiagrams } from './mermaid.mjs'
 import { setupImageZoom } from './image-zoom.mjs'
 import { setupSidebarResize, refreshSidebarResize } from './sidebar-resize.mjs'
-import { loadSidebars, sidebarsData, prefixesForRoute, routeOf } from './client-sidebars.js'
+import { ensureSidebarForRoute, routeFromHref, sidebarsData, prefixesForRoute, routeOf } from './client-sidebars.js'
 import { scrollSidebarToActive } from './sidebar-nav.js'
 
 const { Layout } = DefaultTheme
 const { page, theme } = useData()
+const router = useRouter()
 
 const isHome = computed(() => page.value.relativePath === 'index.md')
 
@@ -92,6 +93,11 @@ function openContentLinksInNewTab() {
   }
 }
 
+/** 预取站内链接目标手册的目录树（已加载则无操作），使切换到其他手册时侧边栏与页面 chunk 同时就绪 */
+function prefetchTargetSidebar(href) {
+  void ensureSidebarForRoute(routeFromHref(href)).catch(() => {})
+}
+
 onMounted(() => {
   // 顶部导航栏增强（栏目图标 / 当前分类标记 / 溢出折叠 / 首页滚动转白底）
   initNavBar()
@@ -100,16 +106,26 @@ onMounted(() => {
   // 侧边栏宽度拖拽调节（创建手柄 + 恢复上次宽度）
   setupSidebarResize()
   updatePageEnhancements()
-  // 运行时加载侧边栏；加载完成后重跑页面增强并定位当前激活节点（此时侧边栏才渲染完整）
-  void loadSidebars()
+  // 运行时按需加载侧边栏：先拉索引（搜索作用域 / 顶部栏目 / 外链判定随之生效），
+  // 再拉当前路由所属手册的目录树；加载完成后重跑页面增强并定位当前激活节点（此时侧边栏才渲染完整）
+  void ensureSidebarForRoute(routeOf(page.value.relativePath))
     .then(() => {
       updatePageEnhancements()
       sidebarScrollReady = true
     })
     .catch(() => {})
+  // 侧边栏按手册拆分后，切换到尚未加载的手册需要再请求一次其目录树：
+  // 在点击跳转（router 回调早于页面 chunk 加载）与悬停链接时预取，避免新页面先出现空侧边栏
+  router.onBeforeRouteChange = (href) => {
+    prefetchTargetSidebar(href)
+  }
+  window.addEventListener('mouseover', (e) => {
+    const link = e.target instanceof Element ? e.target.closest('a[href]') : null
+    if (link) prefetchTargetSidebar(link.getAttribute('href'))
+  })
 })
 
-// 侧边栏运行时数据变化（首次加载完成）后，重跑页面增强并定位激活节点
+// 侧边栏运行时数据变化（某本手册的目录树注入后）重跑页面增强并定位激活节点
 watch(sidebarsData, () => {
   updatePageEnhancements()
   sidebarScrollReady = true

@@ -158,15 +158,52 @@ parts.push(`export const sidebars = {\n${refEntries.join(',\n')}\n}`)
 writeFileSync(SIDEBARS_PATH, header + parts.join('\n\n') + '\n', 'utf-8')
 console.log(`sidebars written to ${SIDEBARS_PATH} (${Object.keys(sidebars).length} prefixes, ${defs.length} trees)`)
 
-// 运行时数据：输出为 docs/public/sidebars.json（VitePress 会原样拷贝到输出根目录，
-// 侧边栏在客户端 fetch /sidebars.json 后注入，构建产物不再烘焙整棵目录树）。
-// 只更新本文件，不清空 public 目录
+// 运行时数据：输出到 docs/public/（VitePress 会原样拷贝到输出根目录）。
+// 侧边栏按手册拆分：每棵目录树单独一个 sidebars/<gid>.json，客户端只拉取当前路由所属手册；
+// sidebars.json 仅作索引（几 KB）：{ groups: { gid: 文件 }, sidebars: { 路由前缀: gid }, owners }，
+// 不再包含目录树本身（见 theme/client-sidebars.js）。
+// 只更新这些文件，不清空 public 目录
 const publicDir = resolve(DOCS_DIR, 'public')
+const sidebarsDir = resolve(publicDir, 'sidebars')
 mkdirSync(publicDir, { recursive: true })
 rmSync(resolve(publicDir, 'sidebars.json'), { force: true })
-const jsonPayload = {
-  groups: Object.fromEntries(defs.map(({ id, groups }) => [id, groups])),
-  sidebars: sidebarRefs,
+// 清掉上一次生成的手册文件，避免手册增删 / --repo 子集构建后残留孤儿文件
+rmSync(sidebarsDir, { recursive: true, force: true })
+mkdirSync(sidebarsDir, { recursive: true })
+for (const { id, groups } of defs) {
+  writeFileSync(resolve(sidebarsDir, `${id}.json`), JSON.stringify(groups), 'utf-8')
 }
-writeFileSync(resolve(publicDir, 'sidebars.json'), JSON.stringify(jsonPayload, null, 2) + '\n', 'utf-8')
-console.log(`sidebars.json written to ${resolve(publicDir, 'sidebars.json')}`)
+
+// 页面归属（搜索作用域 / 外链判定 / 顶部栏目）：以「侧边栏真正列出该页的手册」为准，一页可被多本手册列出（取并集）。
+// 客户端只加载单本目录树、无法遍历全部手册，故在构建期把与「最长前缀所属手册」不一致的页面
+// （跨仓库引用，如仅被「图融合和UB融合规则参考」列出的 ops-nn 下 *FusionPass 页面）登记到索引 owners；
+// 其余页面客户端按最长前缀即可推断归属，无需登记。
+const prefixesByDepth = Object.keys(sidebarRefs).sort((a, b) => b.split('/').length - a.split('/').length)
+const ownerGids = new Map()
+const collectOwners = (items, gid) => {
+  for (const item of items || []) {
+    if (item.link) {
+      const route = String(item.link).split('#')[0].replace(/\/+$/, '')
+      const gids = ownerGids.get(route)
+      if (gids) gids.add(gid)
+      else ownerGids.set(route, new Set([gid]))
+    }
+    if (item.items) collectOwners(item.items, gid)
+  }
+}
+for (const { id, groups } of defs) collectOwners(groups, id)
+const owners = {}
+for (const [route, gids] of ownerGids) {
+  const prefix = prefixesByDepth.find((k) => route.startsWith(k))
+  const gid = prefix ? sidebarRefs[prefix] : undefined
+  if (gids.size !== 1 || !gids.has(gid)) owners[route] = [...gids]
+}
+
+const jsonPayload = {
+  groups: Object.fromEntries(defs.map(({ id }) => [id, `sidebars/${id}.json`])),
+  sidebars: sidebarRefs,
+  owners,
+}
+const indexPath = resolve(publicDir, 'sidebars.json')
+writeFileSync(indexPath, JSON.stringify(jsonPayload) + '\n', 'utf-8')
+console.log(`sidebars index written to ${indexPath} (${defs.length} manuals, ${Object.keys(owners).length} cross-listed routes)`)
