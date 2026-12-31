@@ -89,9 +89,12 @@ function cleanText(text) {
  * @param {string} baseSiteRel  TOC 文件相对 DOCS_DIR 的路径
  * @param {object} [options]
  * @param {boolean} [options.removeSelfRef]
+ * @param {Set<string>} [options.ancestors] 当前递归路径上的目录文件
  */
 export function parseToc(content, baseSiteRel, options = {}) {
   const baseAbs = siteRelToAbs(baseSiteRel)
+  const ancestors = new Set(options.ancestors)
+  ancestors.add(baseAbs)
   const baseDirAbs = dirname(baseAbs)
   const lines = String(content || '').split('\n')
   const raw = []
@@ -125,6 +128,8 @@ export function parseToc(content, baseSiteRel, options = {}) {
 
   for (const entry of raw) {
     const link = resolveLink(entry.rawLink, baseDirAbs)
+    // 只忽略回到当前路径的子菜单，兄弟节点仍可复用同一份目录。
+    if (entry.isSubMenu && link && ancestors.has(link.absPath)) continue
     const current = {
       text: entry.text,
       ...(link ? { link: link.route } : {}),
@@ -133,7 +138,7 @@ export function parseToc(content, baseSiteRel, options = {}) {
     // sub_menu 节点：递归拉取子目录 TOC，合并为子项
     if (entry.isSubMenu && link) {
       const subContent = readFileSync(link.absPath, 'utf-8')
-      const subItems = parseToc(subContent, link.siteRel, { removeSelfRef: true })
+      const subItems = parseToc(subContent, link.siteRel, { removeSelfRef: true, ancestors })
       if (subItems.length > 0) current.items = subItems
     }
 
