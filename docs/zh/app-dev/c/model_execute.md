@@ -110,124 +110,149 @@
 <!-- end id7 -->
 
 ```cpp
-// 1. 根据模型的ID，获取该模型的描述信息。
-// modelDesc_为aclmdlDesc类型。
-modelDesc_ = aclmdlCreateDesc();
-aclError ret = aclmdlGetDesc(modelDesc_, modelId_);
+#include <cstdint>
+#include <cstdio>
+#include <functional>
+#include <map>
+#include <string>
+#include <utility>
+#include "acl/acl.h"
 
-// 2. 准备模型推理的输入、输出数据结构
-// (1)申请输入内存
-size_t modelInputSize;
-void *modelInputBuffer = nullptr;
-// 当前示例代码中的模型只有一个输入，所以index为0，如果模型有多个输入，则需要先调用aclmdlGetNumInputs接口获取模型输入的数量
-modelInputSize = aclmdlGetInputSizeByIndex(modelDesc_, 0);
-ret = aclrtMalloc(&modelInputBuffer, modelInputSize, ACL_MEM_MALLOC_HUGE_FIRST);
+// 自定义函数ReadBinFile：调用C++标准库std::ifstream中的函数读取图片文件，输出图片文件占用的内存大小fileSize以及图片文件存放在内存中的地址inputBuff，由用户自行实现
+// 运行模式为ACL_HOST时，内部通过aclrtMallocHost接口申请Host内存；否则通过aclrtMalloc接口申请Device内存
+bool ReadBinFile(const std::string &fileName, void *&inputBuff, uint32_t &fileSize, bool isDevice);
 
-// (2)准备模型的输入数据结构
-// 创建aclmdlDataset类型的数据，描述模型推理的输入，input_为aclmdlDataset类型
-input_ = aclmdlCreateDataset();
-aclDataBuffer *inputData = aclCreateDataBuffer(modelInputBuffer, modelInputSize);
-ret = aclmdlAddDatasetBuffer(input_, inputData);
+void RunModelExecute()
+{
+    // modelId表示模型ID，在模型加载成功后返回
+    uint32_t modelId = 0;
+    // isDevice表示软件栈的运行模式，在申请运行时资源时调用aclrtGetRunMode接口获取运行模式后设置：运行模式为ACL_DEVICE时为true，表示软件栈运行在Device侧
+    bool isDevice = false;
+    aclError ret = ACL_SUCCESS;
 
-// 3. 准备模型推理的输出数据结构
-// (1)创建aclmdlDataset类型的数据，描述模型推理的输出，output_为aclmdlDataset类型
-output_ = aclmdlCreateDataset();
+    // 1. 根据模型的ID，获取该模型的描述信息
+    aclmdlDesc *modelDesc = aclmdlCreateDesc();
+    ret = aclmdlGetDesc(modelDesc, modelId);
 
-// (2)获取模型的输出个数
-size_t outputSize = aclmdlGetNumOutputs(modelDesc_);
+    // 2. 准备模型推理的输入数据结构
+    // (1) 申请输入内存
+    // 当前示例代码中的模型只有一个输入，所以index为0，如果模型有多个输入，则需要先调用aclmdlGetNumInputs接口获取模型输入的个数
+    size_t modelInputSize = aclmdlGetInputSizeByIndex(modelDesc, 0);
+    void *modelInputBuffer = nullptr;
+    ret = aclrtMalloc(&modelInputBuffer, modelInputSize, ACL_MEM_MALLOC_HUGE_FIRST);
 
-// (3)循环为每个输出申请内存，并将每个输出添加到aclmdlDataset类型的数据中
-for (size_t i = 0; i < outputSize; ++i) {
-    size_t buffer_size = aclmdlGetOutputSizeByIndex(modelDesc_, i);
-    void *outputBuffer = nullptr;
-    ret = aclrtMalloc(&outputBuffer, buffer_size, ACL_MEM_MALLOC_HUGE_FIRST);
-    aclDataBuffer* outputData = aclCreateDataBuffer(outputBuffer, buffer_size);   
-    ret = aclmdlAddDatasetBuffer(output_, outputData);
+    // (2) 准备模型的输入数据结构
+    // 创建aclmdlDataset类型的数据，描述模型推理的输入；创建aclDataBuffer类型的数据，描述输入的内存地址和内存大小
+    aclmdlDataset *input = aclmdlCreateDataset();
+    aclDataBuffer *inputData = aclCreateDataBuffer(modelInputBuffer, modelInputSize);
+    ret = aclmdlAddDatasetBuffer(input, inputData);
+
+    // 3. 准备模型推理的输出数据结构
+    // (1) 创建aclmdlDataset类型的数据，描述模型推理的输出
+    aclmdlDataset *output = aclmdlCreateDataset();
+
+    // (2) 获取模型的输出个数
+    size_t outputNum = aclmdlGetNumOutputs(modelDesc);
+
+    // (3) 循环为每个输出申请内存，并将每个输出添加到aclmdlDataset类型的数据中
+    for (size_t i = 0; i < outputNum; ++i) {
+        size_t outputBufferSize = aclmdlGetOutputSizeByIndex(modelDesc, i);
+        void *outputBuffer = nullptr;
+        ret = aclrtMalloc(&outputBuffer, outputBufferSize, ACL_MEM_MALLOC_HUGE_FIRST);
+        aclDataBuffer *outputData = aclCreateDataBuffer(outputBuffer, outputBufferSize);
+        ret = aclmdlAddDatasetBuffer(output, outputData);
     }
 
-// 4. 模型执行
-string testFile[] = {
-        "../data/dog1_1024_683.bin",
-        "../data/dog2_1024_683.bin"
-    };
+    // 4. 模型执行
+    std::string testFile[] = {"../data/dog1_1024_683.bin", "../data/dog2_1024_683.bin"};
+    for (size_t index = 0; index < sizeof(testFile) / sizeof(testFile[0]); ++index) {
+        // 4.1 读取图片文件，输出图片文件占用的内存大小inputBuffSize以及图片文件存放在内存中的地址inputBuff
+        void *inputBuff = nullptr;
+        uint32_t inputBuffSize = 0;
+        bool readRet = ReadBinFile(testFile[index], inputBuff, inputBuffSize, isDevice);
 
-for (size_t index = 0; index < sizeof(testFile) / sizeof(testFile[0]); ++index) {
-    // 4.1 自定义函数ReadBinFile，调用C++标准库std::ifstream中的函数读取图片文件，输出图片文件占用的内存大小inputBuffSize以及图片文件存放在内存中的地址inputBuff
-    void *inputBuff = nullptr;
-    uint32_t inputBuffSize = 0;
-    auto ret1 = Utils::ReadBinFile(testFile[index], inputBuff, inputBuffSize);
-    
-    // 4.2 准备模型推理的输入数据
-    // 在申请运行时资源时调用aclrtGetRunMode接口获取软件栈的运行模式
-    // 如果运行模式为ACL_DEVICE，则g_isDevice参数值为true，表示软件栈运行在Device侧，无需传输图片数据或在Device内传输数据 ；否则，需要调用内存复制接口将数据传输到Device
-    if (!g_isDevice) {
-        // if app is running in host, need copy data from host to device
-        // modelInputBuffer、modelInputSize分别表示模型推理输入数据的内存地址、内存大小，在输入/输出数据结构准备时申请该内存
-        ret = aclrtMemcpy(modelInputBuffer, modelInputSize, inputBuff, inputBuffSize, ACL_MEMCPY_HOST_TO_DEVICE);
-        (void)aclrtFreeHost(inputBuff);
-    } else { // app is running in device
-        ret = aclrtMemcpy(modelInputBuffer, modelInputSize, inputBuff, inputBuffSize, ACL_MEMCPY_DEVICE_TO_DEVICE);
-        (void)aclrtFree(inputBuff);
-    }
-
-    // 4.3 执行模型推理
-    // modelId_表示模型ID，在模型加载成功后，会返回标识模型的ID
-    // input_、output_分别表示模型推理的输入、输出数据，在准备模型推理的输入、输出数据结构时已定义
-    ret = aclmdlExecute(modelId_, input_, output_);
-        
-
-    // 处理模型推理的输出数据，输出top5置信度的类别编号 
-    // output_表示模型执行的输出
-    for (size_t i = 0; i < aclmdlGetDatasetNumBuffers(output_); ++i) {
-    // 获取每个输出的内存地址和内存大小
-        aclDataBuffer* dataBuffer = aclmdlGetDatasetBuffer(output_, i);
-        void* data = aclGetDataBufferAddr(dataBuffer);
-
-        size_t len = aclGetDataBufferSizeV2(dataBuffer);
-
-        // 将内存中的数据转换为float类型
-        float *outData = NULL;
-        outData = reinterpret_cast<float*>(data);
-        
-        // 屏显每张图片的top5置信度的类别编号
-        multimap<float, int, greater<float> > resultMap;
-        for (int j = 0; j < len / sizeof(float); ++j) {
-            resultMap.insert(make_pair(*outData, j));
-            outData++;
+        // 4.2 准备模型推理的输入数据
+        // 如果运行模式为ACL_DEVICE，则isDevice为true，表示软件栈运行在Device侧，在Device内传输数据即可；否则需要调用内存复制接口将数据从Host侧传输到Device侧
+        // modelInputBuffer、modelInputSize分别表示模型推理输入数据的内存地址、内存大小，在准备输入数据结构时申请该内存
+        if (!isDevice) {
+            ret = aclrtMemcpy(modelInputBuffer, modelInputSize, inputBuff, inputBuffSize, ACL_MEMCPY_HOST_TO_DEVICE);
+            ret = aclrtFreeHost(inputBuff);
+        } else {
+            ret = aclrtMemcpy(modelInputBuffer, modelInputSize, inputBuff, inputBuffSize, ACL_MEMCPY_DEVICE_TO_DEVICE);
+            ret = aclrtFree(inputBuff);
         }
 
-        int cnt = 0;
-        for (auto it = resultMap.begin(); it != resultMap.end(); ++it) {
-            // print top 5
-            if (++cnt > 5) {
-                break;
+        // 4.3 执行模型推理
+        // modelId表示模型ID，input、output分别表示模型推理的输入、输出数据
+        ret = aclmdlExecute(modelId, input, output);
+
+        // 4.4 处理模型推理的输出数据，屏显每张图片的top5置信度的类别编号
+        for (size_t i = 0; i < aclmdlGetDatasetNumBuffers(output); ++i) {
+            // 获取每个输出的内存地址和内存大小
+            aclDataBuffer *dataBuffer = aclmdlGetDatasetBuffer(output, i);
+            void *data = aclGetDataBufferAddr(dataBuffer);
+            size_t len = aclGetDataBufferSizeV2(dataBuffer);
+
+            // 如果运行模式为ACL_HOST，需要申请Host内存，并将输出数据从Device侧拷贝到Host侧；否则直接处理Device侧的输出数据
+            void *outHostData = nullptr;
+            float *outData = nullptr;
+            if (!isDevice) {
+                ret = aclrtMallocHost(&outHostData, len);
+                ret = aclrtMemcpy(outHostData, len, data, len, ACL_MEMCPY_DEVICE_TO_HOST);
+                outData = reinterpret_cast<float *>(outHostData);
+            } else {
+                outData = reinterpret_cast<float *>(data);
             }
 
-            INFO_LOG("top %d: index[%d] value[%lf]", cnt, it->second, it->first);
+            // 将内存中的数据转换为float类型，按置信度降序排列
+            std::multimap<float, int, std::greater<float>> resultMap;
+            for (size_t j = 0; j < len / sizeof(float); ++j) {
+                resultMap.insert(std::make_pair(*outData, static_cast<int>(j)));
+                outData++;
+            }
+
+            // 屏显每张图片的top5置信度的类别编号及置信度
+            int cnt = 0;
+            for (auto it = resultMap.begin(); it != resultMap.end(); ++it) {
+                if (++cnt > 5) {
+                    break;
+                }
+                // it->second为类别编号，it->first为置信度
+                printf("top %d: index[%d] value[%f]\n", cnt, it->second, it->first);
+            }
+
+            // 及时释放不再使用的Host内存
+            if (!isDevice) {
+                ret = aclrtFreeHost(outHostData);
+            }
         }
     }
-}
 
-// 5. 释放模型推理的输入、输出资源
-// 释放输入资源，包括数据结构和内存
-for (size_t i = 0; i < aclmdlGetDatasetNumBuffers(input_); ++i) {
-        aclDataBuffer *dataBuffer = aclmdlGetDatasetBuffer(input_, i);
-        (void)aclDestroyDataBuffer(dataBuffer);
-}
-(void)aclmdlDestroyDataset(input_);
-input_ = nullptr;
-aclrtFree(modelInputBuffer);
+    // 5. 释放模型推理的输入、输出资源
+    // 释放输入资源，包括数据结构和内存
+    for (size_t i = 0; i < aclmdlGetDatasetNumBuffers(input); ++i) {
+        aclDataBuffer *dataBuffer = aclmdlGetDatasetBuffer(input, i);
+        ret = aclDestroyDataBuffer(dataBuffer);
+    }
+    ret = aclmdlDestroyDataset(input);
+    input = nullptr;
+    ret = aclrtFree(modelInputBuffer);
+    modelInputBuffer = nullptr;
 
-// 释放输出资源，包括数据结构和内存
-for (size_t i = 0; i < aclmdlGetDatasetNumBuffers(output_); ++i) {
-    aclDataBuffer* dataBuffer = aclmdlGetDatasetBuffer(output_, i);
-    void* data = aclGetDataBufferAddr(dataBuffer);
-    (void)aclrtFree(data);
-    (void)aclDestroyDataBuffer(dataBuffer);
-}
+    // 释放输出资源，包括数据结构和内存
+    for (size_t i = 0; i < aclmdlGetDatasetNumBuffers(output); ++i) {
+        aclDataBuffer *dataBuffer = aclmdlGetDatasetBuffer(output, i);
+        void *data = aclGetDataBufferAddr(dataBuffer);
+        ret = aclrtFree(data);
+        ret = aclDestroyDataBuffer(dataBuffer);
+    }
+    ret = aclmdlDestroyDataset(output);
+    output = nullptr;
 
-(void)aclmdlDestroyDataset(output_);
-output_ = nullptr;
+    // 销毁aclmdlDesc类型的数据，模型卸载请参见模型加载章节
+    ret = aclmdlDestroyDesc(modelDesc);
+    modelDesc = nullptr;
+}
 ```
 
 在构建模型时，若batchSize≥2（通过ATC工具的input\_shape参数设置），在推理前，需要编写一段代码，实现逻辑为：等输入数据满足batchSize（例如：batchSize=8）的要求，申请Device上的内存存放batchSize=8的数据，作为模型推理的输入。如果最后循环遍历所有的输入数据后，仍不满足batchSize的要求，则直接将剩余数据作为模型推理的输入。
@@ -235,61 +260,77 @@ output_ = nullptr;
 此处的示例代码以batchSize=8为例：
 
 ```cpp
-uint32_t batchSize = 8;
-uint32_t deviceNum = 1;
-uint32_t deviceId = 0;
+#include <cstdint>
+#include <string>
+#include <vector>
+#include "acl/acl.h"
 
-// 获取模型第一个输入的大小
-uint32_t modelInputSize = aclmdlGetInputSizeByIndex(modelDesc, 0);
+void RunBatchModelExecute()
+{
+    // modelDesc为aclmdlDesc类型的数据，在模型执行前根据模型ID调用aclmdlCreateDesc、aclmdlGetDesc接口创建并获取
+    // modelId表示模型ID，在模型加载成功后返回
+    aclmdlDesc *modelDesc = nullptr;
+    uint32_t modelId = 0;
+    // files为待推理的图片文件列表，由用户自行构造
+    std::vector<std::string> files;
 
-// 定义该变量，用于累加batch size
-uint32_t cnt = 0;
-// 定义该变量，用于描述每个文件读入内存时的位置偏移
-uint32_t pos = 0;
+    uint32_t batchSize = 8;
 
-void* p_batchDst = NULL;
-std::vector<std::string>inferFile_vec;
+    // 获取模型第一个输入的大小
+    uint32_t modelInputSize = aclmdlGetInputSizeByIndex(modelDesc, 0);
 
-for (int i = 0; i < files.size(); ++i) 
+    // 定义该变量，用于累加batch size
+    uint32_t cnt = 0;
+    // 定义该变量，用于描述每个文件读入内存时的位置偏移
+    uint32_t pos = 0;
+
+    void *p_batchDst = nullptr;
+    std::vector<std::string> inferFile_vec;
+
+    for (size_t i = 0; i < files.size(); ++i)
+    {
+        // 每8个文件，申请一次Device上的内存，存放8 Batch的输入数据
+        if (cnt % batchSize == 0)
         {
-            // 每8个文件，申请一次Device上的内存，存放8 Batch的输入数据 
-            if (cnt % batchSize == 0)
-            {
-                pos = 0;
-                inferFile_vec.clear();
-                // 申请Device上的内存
-                aclrtMalloc(&p_batchDst, modelInputSize, ACL_MEM_MALLOC_HUGE_FIRST);
-            }
-
-            // TODO: 从某个目录下读入文件，计算文件大小fileSize
-            
-            // 根据文件大小，申请内存，存放文件数据
-            aclrtMallocHost(&p_imgBuf, fileSize);
-
-            // 将数据传输到Device的内存
-            aclrtMemcpy((uint8_t *)p_batchDst + pos, fileSize, p_imgBuf, fileSize, ACL_MEMCPY_HOST_TO_DEVICE);
-            pos += fileSize;
-            // 及时释放不使用的内存
-            aclrtFreeHost(p_imgBuf);
-
-            // 将第i个文件存入vector中，同时cnt+1
-            inferFile_vec.push_back(files[i]);
-            cnt++;
-
-            // 每8 Batch的输入数据送给模型进行推理
-            if (cnt % batchSize == 0)
-            {
-                // TODO: 创建aclmdlDataset、aclDataBuffer类型的数据，用于描述模型的输入、输出数据
-                // TODO: 调用aclmdlExecute接口执行模型推理
-                // TODO: 推理结束后，调用aclrtFree接口释放Device上的内存
-            }
+            pos = 0;
+            inferFile_vec.clear();
+            // 申请Device上的内存
+            aclrtMalloc(&p_batchDst, modelInputSize, ACL_MEM_MALLOC_HUGE_FIRST);
         }
 
-// 如果最后循环遍历所有的输入数据后，仍不满足多Batch的要求，则直接将剩余数据作为模型推理的输入。
-if (cnt % batchSize != 0)
-    {
+        // 文件大小，由下方TODO中的读文件逻辑计算得到
+        uint32_t fileSize = 0;
+        // TODO: 从某个目录下读入文件，计算文件大小fileSize
+
+        // 根据文件大小，申请内存，存放文件数据
+        void *p_imgBuf = nullptr;
+        aclrtMallocHost(&p_imgBuf, fileSize);
+
+        // 将数据传输到Device的内存
+        aclrtMemcpy((uint8_t *)p_batchDst + pos, fileSize, p_imgBuf, fileSize, ACL_MEMCPY_HOST_TO_DEVICE);
+        pos += fileSize;
+        // 及时释放不使用的内存
+        aclrtFreeHost(p_imgBuf);
+
+        // 将第i个文件存入vector中，同时cnt+1
+        inferFile_vec.push_back(files[i]);
+        cnt++;
+
+        // 每8 Batch的输入数据送给模型进行推理
+        if (cnt % batchSize == 0)
+        {
             // TODO: 创建aclmdlDataset、aclDataBuffer类型的数据，用于描述模型的输入、输出数据
             // TODO: 调用aclmdlExecute接口执行模型推理
             // TODO: 推理结束后，调用aclrtFree接口释放Device上的内存
+        }
     }
+
+    // 如果最后循环遍历所有的输入数据后，仍不满足多Batch的要求，则直接将剩余数据作为模型推理的输入。
+    if (cnt % batchSize != 0)
+    {
+        // TODO: 创建aclmdlDataset、aclDataBuffer类型的数据，用于描述模型的输入、输出数据
+        // TODO: 调用aclmdlExecute接口执行模型推理
+        // TODO: 推理结束后，调用aclrtFree接口释放Device上的内存
+    }
+}
 ```

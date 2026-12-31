@@ -27,22 +27,21 @@
 
 2. 进入mindstudio\_profiler\_output目录，查看性能数据文件。
 
-    默认情况下采集到的文件如表2所示。
+    默认情况下采集到的文件如表2所示。注：“*”表示{timestamp}时间戳。
 
     **表 2**  msprof默认配置采集的性能数据文件
 
-| 文件名 | 说明 |
-| --- | --- |
-| msprof_*.json | timeline数据总表。 |
-| step_trace_*.json | 迭代轨迹数据，每轮迭代的耗时。单算子场景下无此性能数据文件。 |
-| op_summary_*.csv | AI Core和AI CPU算子数据。 |
-| op_statistic_*.csv | AI Core和AI CPU算子调用次数及耗时统计。 |
-| step_trace_*.csv | 迭代轨迹数据。单算子场景下无此性能数据文件。 |
-| task_time_*.csv | Task Scheduler任务调度信息。 |
-| fusion_op_*.csv | 模型中算子融合前后信息。单算子场景下无此性能数据文件。 |
-| api_statistic_*.csv | 用于统计CANN层的API执行耗时信息。 |
-| prof_rule_0_*.json | 调优建议。 |
-| 注：“*”表示{timestamp}时间戳。 |  |
+    | 文件名 | 说明 |
+    | --- | --- |
+    | msprof_*.json | timeline数据总表。 |
+    | step_trace_*.json | 迭代轨迹数据，每轮迭代的耗时。单算子场景下无此性能数据文件。 |
+    | op_summary_*.csv | AI Core和AI CPU算子数据。 |
+    | op_statistic_*.csv | AI Core和AI CPU算子调用次数及耗时统计。 |
+    | step_trace_*.csv | 迭代轨迹数据。单算子场景下无此性能数据文件。 |
+    | task_time_*.csv | Task Scheduler任务调度信息。 |
+    | fusion_op_*.csv | 模型中算子融合前后信息。单算子场景下无此性能数据文件。 |
+    | api_statistic_*.csv | 用于统计CANN层的API执行耗时信息。 |
+    | prof_rule_0_*.json | 调优建议。 |
 
     - json文件，需要在Chrome浏览器中输入**chrome://tracing**，将json文件拖到空白处打开，通过键盘上的快捷键（w：放大，s：缩小，a：左移，d：右移）。通过该文件可查看当前AI任务运行的时序信息，比如运行过程中接口调用时间线，如图1所示。
 
