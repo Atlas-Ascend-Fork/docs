@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# Copyright (c) 2026 Huawei Technologies Co., Ltd.
+# This program is free software, you can redistribute it and/or modify it under the terms and conditions of
+# CANN Open Software License Agreement Version 2.0 (the "License").
+# Please refer to the License for details. You may not use this file except in compliance with the License.
+# THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED,
+# INCLUDING BUT NOT LIMITED TO NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE.
+# See LICENSE in the root of the software repository for the full text of the License.
 """
 build_vitepress.py
 CANN 开源文档中心 VitePress 构建脚本（链接预处理 + prep + 全量/子集构建 + 可选本地预览），注意本构建脚本依赖docs_sources_config.yaml中配置的仓库文件已存在于构建工程本地。
@@ -570,10 +577,11 @@ def merge_batches(batch_dirs, dist_dir, want_pagefind):
         print(f'[merge] vp-icons.css 已合并：{len(icon_lines)} 行（去重后）')
     write_webconfig(dist_dir)
     if want_pagefind and pagefind_usable():
-        bin_path = pagefind_binary() or 'npx pagefind'
+        bin_path = pagefind_binary()
+        command = [bin_path] if bin_path else ['npx', 'pagefind']
         print(f'[merge] 对合并产物统一生成 pagefind 搜索索引：{dist_dir}')
         try:
-            run([bin_path, '--site', dist_dir,
+            run([*command, '--site', dist_dir,
                  '--exclude-selectors', 'div.aside, a.header-anchor',
                  '--force-language', 'zh'], VITE_DIR)
         except SystemExit:
