@@ -53,25 +53,25 @@
     <tr>
       <td style="font-size:14px">6</td>
       <td style="font-size:14px">新增/优化PTO虚拟指令集章节</td>
-      <td style="font-size:14px"><ul><li style="font-size:14px">重构中英文文档目录结构，统一文档命名。</li><li style="font-size:14px">为大部分 ISA 指令文档及 IR 文档补充产品支持情况，优化 TQUANT、TLOAD、TPUSH/TPOP、TCVT、TREM/TREMS、异步通信等重点指令说明，补充约束、示例及新特性行为。</li><li style="font-size:14px">优化 CPU 模拟器、Tile/ConvTile、快速开始等开发文档，补充架构、内存、ConvTile 及构建排障等说明。</li></ul></td>
+      <td style="font-size:14px"><ul><li style="font-size:14px">重构中英文文档目录结构，统一文档命名。</li><li style="font-size:14px">为大部分ISA指令文档及IR文档补充产品支持情况，优化TQUANT、TLOAD、TPUSH/TPOP、TCVT、TREM/TREMS、异步通信等重点指令说明，补充约束、示例及新特性行为。</li><li style="font-size:14px">优化CPU模拟器、Tile/ConvTile、快速开始等开发文档，补充架构、内存、ConvTile及构建排障等说明。</li></ul></td>
       <td style="white-space: nowrap; font-size:14px"><a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/compiler/ptoisa/docs/programming_model/machine_model.md">PTO虚拟指令集</a></td>
     </tr>
     <tr>
       <td style="font-size:14px">7</td>
       <td style="font-size:14px">优化PTOAS章节</td>
-      <td style="font-size:14px"><ul><li style="font-size:14px">新增编译选项说明：支持后端参数透传（-mllvm、-Xbisheng、--bisheng-arg），补充 VMI 快速数学和布局搜索预算选项。</li><li style="font-size:14px">优化自动同步说明，补充运行时地址分配、多槽轮转循环及行访问循环等自动同步规则。</li></ul></td>
+      <td style="font-size:14px"><ul><li style="font-size:14px">新增编译选项说明：支持后端参数透传（-mllvm、-Xbisheng、--bisheng-arg），补充VMI快速数学和布局搜索预算选项。</li><li style="font-size:14px">优化自动同步说明，补充运行时地址分配、多槽轮转循环及行访问循环等自动同步规则。</li></ul></td>
       <td style="white-space: nowrap; font-size:14px"><a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/compiler/ptoas/overview/what_is_ptoas.md">PTOAS</a></td>
     </tr>
     <tr>
       <td style="font-size:14px">8</td>
       <td style="font-size:14px">优化AscendNPU IR章节</td>
-      <td style="font-size:14px"><ul><li style="font-size:14px">重构多缓冲配置说明：新增 --multibuffer-mode 按内存层次配置多缓冲数量的说明，并补充旧多缓冲限制选项的废弃及迁移方式。</li><li style="font-size:14px">新增自定义算子自动展平、Sub-Block 切分及相关属性说明。</li><li style="font-size:14px">新增 PipelineV2 说明，更新 CV 流水线模式及选项。</li><li style="font-size:14px">重构 PlanMemory 多级内存分配策略说明，补充各层级复用规则与示例。</li></ul></td>
+      <td style="font-size:14px"><ul><li style="font-size:14px">重构多缓冲配置说明：新增--multibuffer-mode按内存层次配置多缓冲数量的说明，并补充旧多缓冲限制选项的废弃及迁移方式。</li><li style="font-size:14px">新增自定义算子自动展平、Sub-Block切分及相关属性说明。</li><li style="font-size:14px">新增PipelineV2说明，更新CV流水线模式及选项。</li><li style="font-size:14px">重构PlanMemory多级内存分配策略说明，补充各层级复用规则与示例。</li></ul></td>
       <td style="white-space: nowrap; font-size:14px"><a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/compiler/AscendNPUIR/docs/source/zh_cn/introduction/introduction.md">AscendNPU IR</a></td>
     </tr>
     <tr>
       <td style="font-size:14px">9</td>
       <td style="font-size:14px">新增/优化毕昇编译器章节</td>
-      <td style="font-size:14px"><ul><li style="font-size:14px">新增“接口简介”章节，介绍编译器对外提供的编译接口及使用约束。</li><li style="font-size:14px">优化“编译选项”章节，调整章节位置并按工具链职能重新分类组织，修正并统一选项说明。</li><li style="font-size:14px">优化“异构编译指南”章节，聚焦 AI Core/AI CPU 异构编译步骤并补充关键使用须知。</li></ul></td>
+      <td style="font-size:14px"><ul><li style="font-size:14px">新增“接口简介”章节，介绍编译器对外提供的编译接口及使用约束。</li><li style="font-size:14px">优化“编译选项”章节，调整章节位置并按工具链职能重新分类组织，修正并统一选项说明。</li><li style="font-size:14px">优化“异构编译指南”章节，聚焦AI Core/AI CPU异构编译步骤并补充关键使用须知。</li></ul></td>
       <td style="white-space: nowrap; font-size:14px"><a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/compiler/BishengCompiler/atlas_bisheng_10_0002.html">毕昇编译器</a></td>
     </tr>
     <tr>
@@ -276,7 +276,7 @@
       <td style="font-size:14px">5</td>
       <td style="font-size:14px">新增ATC命令行工具内容</td>
       <td style="font-size:14px"><ul><li style="font-size:14px">接口参考 > Python语言接口 > pyatc接口：新增Python场景的ATC命令行工具。</li><li style="font-size:14px">图基础数据结构和接口 > options参数名说明 > ge.tiling_schedule_optimize：修改该参数级别，由原来global session级修改为all所有级别。</li></ul></td>
-      <td style="white-space: nowrap; font-size:14px"><a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/910/API/ascendgraphapi/atlasgeapi_07_1058.html">GE图引擎 API</a></td>
+      <td style="white-space: nowrap; font-size:14px"><a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/910/API/ascendgraphapi/atlasgeapi_07_1058.html">GE图引擎API</a></td>
     </tr>
     <tr>
       <td style="font-size:14px">6</td>
@@ -332,8 +332,8 @@
     <tr>
       <td style="font-size:14px">1</td>
       <td style="font-size:14px">调整快速安装文档位置</td>
-      <td style="font-size:14px">《CANN 快速开始》调整至“环境准备”节点下，并变更为《CANN 快速安装》。</td>
-      <td style="white-space: nowrap; font-size:14px"><a href="https://www.hiascend.com/cann/download?versionId=734&ids=d806%2Ch0501%2Ch0601%2Ch0702&currentTab=0">CANN 快速安装</a></td>
+      <td style="font-size:14px">《CANN快速开始》调整至“环境准备”节点下，并变更为《CANN快速安装》。</td>
+      <td style="white-space: nowrap; font-size:14px"><a href="https://www.hiascend.com/cann/download?versionId=734&ids=d806%2Ch0501%2Ch0601%2Ch0702&currentTab=0">CANN快速安装</a></td>
     </tr>
     <tr>
       <td style="font-size:14px">2</td>
@@ -368,7 +368,7 @@
     <tr>
       <td style="font-size:14px">7</td>
       <td style="font-size:14px">新增HCCL Atlas 350配置与AIV开发内容</td>
-      <td style="font-size:14px"><ul><li style="font-size:14px">《HCCL集合通信库》的“相关参考>集群信息配置”章节下，新增“rank table配置资源信息（Atlas 350 加速卡）”章节。</li><li style="font-size:14px">《HCCL集合通信库》的“通信算子开发”章节下，新增“AIV算子开发”章节。</li></ul></td>
+      <td style="font-size:14px"><ul><li style="font-size:14px">《HCCL集合通信库》的“相关参考>集群信息配置”章节下，新增“rank table配置资源信息（Atlas 350加速卡）”章节。</li><li style="font-size:14px">《HCCL集合通信库》的“通信算子开发”章节下，新增“AIV算子开发”章节。</li></ul></td>
       <td style="white-space: nowrap; font-size:14px"><a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/900/API/hcclug/hcclug_000001.html">HCCL集合通信库</a></td>
     </tr>
     <tr>
