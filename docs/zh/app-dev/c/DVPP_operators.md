@@ -28,6 +28,7 @@ aclnnStatus acldvppXxx(void *workspace, uint64_t workspaceSize, aclOpExecutor *e
 #include <vector>
 #include <string>
 #include <cstdint>
+#include <cstdio>
 #include <functional>
 
 #include "acl/acl.h"
@@ -53,10 +54,11 @@ class ScopeGuard {
     ~ScopeGuard() {
         if (!dismissed_) {
             if (on_exit_scope_ != nullptr) {
-            try {
-                on_exit_scope_();
-            } catch (std::bad_function_call &) { }
-                catch (...) { }
+                try {
+                    on_exit_scope_();
+                } catch (std::bad_function_call &) {
+                } catch (...) {
+                }
             }
         }
     }
@@ -119,8 +121,16 @@ int32_t encode_jpeg(aclrtStream stream) {
     std::vector<float> outputPic(encode_size, 0.0);
     size_t inputPicSize = inWidth * inHeight * inChannel;
 
-    std::shared_ptr<FILE> srcFp(fopen("./1920x1080_nv12.yuv", "rb"), fclose);
-    fread(inputPic.data(), 1, inputPicSize, srcFp.get());
+    // 先判断文件是否打开成功，再交给shared_ptr管理，避免fopen失败时shared_ptr析构调用fclose(nullptr)
+    FILE *srcFile = fopen("./1920x1080_nv12.yuv", "rb");
+    if (srcFile == nullptr) {  // 打开文件失败
+        return -1;
+    }
+    std::shared_ptr<FILE> srcFp(srcFile, fclose);
+    size_t readSize = fread(inputPic.data(), 1, inputPicSize, srcFp.get());
+    if (readSize != inputPicSize) {  // 读取到的数据大小与预期不符
+        return -1;
+    }
 
     // 2. 创建输入输出，将vector转成aclTensor
     void* selfDeviceAddr = nullptr;
@@ -160,7 +170,11 @@ int32_t encode_jpeg(aclrtStream stream) {
     //  获取输出的值，将Device内存中的结果数据拷贝至Host侧
     aclrtMemcpy(outputPic.data(), outputPicSize, outDeviceAddr, outputPicSize, ACL_MEMCPY_DEVICE_TO_HOST);
 
-    std::shared_ptr<FILE> dstFp(fopen("./1920x1080_nv12.jpg", "wb+"), fclose);
+    FILE *dstFile = fopen("./1920x1080_nv12.jpg", "wb+");
+    if (dstFile == nullptr) {  // 打开文件失败
+        return -1;
+    }
+    std::shared_ptr<FILE> dstFp(dstFile, fclose);
     fwrite(outputPic.data(), 1, outputPicSize, dstFp.get());
 
     return 0;
